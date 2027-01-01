@@ -25,6 +25,9 @@ catfish extra
 celluloid extra
 chromium extra
 claude-code chaotic-aur cachyos
+cosmic-player extra
+cosmic-terminal extra
+cosmic-wallpapers extra
 cpuid chaotic-aur
 cups extra
 cups-filters extra

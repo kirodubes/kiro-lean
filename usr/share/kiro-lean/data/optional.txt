@@ -194,6 +194,9 @@ mate-user-share
 mate-backgrounds
 mate-sensors-applet
 mate-netbook
+cosmic-terminal
+cosmic-player
+cosmic-wallpapers
 
 ### Themes and cursors
 bibata-cursor-theme
