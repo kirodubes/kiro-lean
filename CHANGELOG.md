@@ -18,6 +18,7 @@
 - An extra kernel can go together with its headers; the boot menu follows with systemd-boot, GRUB and Limine.
 - Premium apps are never removed, not even along with another app.
 - On a lean system the button checks again, and a window says that everything was cleaned already.
+- When a job is done, a window says so and offers to open the summary.
 - A summary after every removal and every Put back: a web page with what went or came back, the space it freed and what
   stayed and why. "Last summary" on the first page opens it again. Without a web browser the app offers
   to install one: Firefox, Brave, Chromium or Vivaldi.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-lean\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:42+0100\n"
+"POT-Creation-Date: 2027-01-01 13:49+0100\n"
 "PO-Revision-Date: 2027-01-01 14:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: none\n"
@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
-"20)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
 
 #: usr/share/kiro-lean/kln_gui.py:83
 #, python-brace-format
@@ -62,8 +61,8 @@ msgid ""
 "Your files and your own settings in your home folder stay. System-wide "
 "settings of these apps in /etc go. You can put the apps back later."
 msgstr ""
-"Fișierele tale și setările personale din dosarul personal rămân. Setările de "
-"sistem ale acestor aplicații din /etc sunt eliminate. Poți restaura "
+"Fișierele tale și setările personale din dosarul personal rămân. Setările de"
+" sistem ale acestor aplicații din /etc sunt eliminate. Poți restaura "
 "aplicațiile mai târziu."
 
 #: usr/share/kiro-lean/kln_gui.py:186
@@ -87,7 +86,7 @@ msgid "Size: {size}."
 msgstr "Dimensiune: {size}."
 
 #: usr/share/kiro-lean/kln_gui.py:201 usr/share/kiro-lean/kln_gui.py:257
-#: usr/share/kiro-lean/kln_gui.py:293 usr/share/kiro-lean/kln_gui.py:630
+#: usr/share/kiro-lean/kln_gui.py:634
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -95,7 +94,7 @@ msgstr "Anulează"
 msgid "Change this choice"
 msgstr "Schimbă alegerea"
 
-#: usr/share/kiro-lean/kln_gui.py:203 usr/share/kiro-lean/kln_gui.py:437
+#: usr/share/kiro-lean/kln_gui.py:203 usr/share/kiro-lean/kln_gui.py:440
 msgid "Remove"
 msgstr "Elimină"
 
@@ -105,8 +104,8 @@ msgstr "Nu va mai rămâne niciun browser web pe acest sistem."
 
 #: usr/share/kiro-lean/kln_gui.py:212
 msgid ""
-"Keep one if you want to go online. You can also put one back later with Kiro "
-"Lean."
+"Keep one if you want to go online. You can also put one back later with Kiro"
+" Lean."
 msgstr ""
 "Păstrează unul dacă vrei să accesezi internetul. Poți restaura unul și mai "
 "târziu cu Kiro Lean."
@@ -153,8 +152,8 @@ msgstr "Aceste depozite nu sunt active în /etc/pacman.conf:"
 
 #: usr/share/kiro-lean/kln_gui.py:254
 msgid ""
-"Turn them on in ArchLinux Tweak Tool, on the Pacman page, and press Put back "
-"again."
+"Turn them on in ArchLinux Tweak Tool, on the Pacman page, and press Put back"
+" again."
 msgstr ""
 "Activează-le în ArchLinux Tweak Tool, pe pagina Pacman, apoi apasă din nou "
 "„Restaurare”."
@@ -177,42 +176,47 @@ msgstr "Ce browser web vrei?"
 
 #: usr/share/kiro-lean/kln_gui.py:278
 msgid ""
-"There is no web browser on this system, and the summary is a web page. "
-"Choose one to install; the summary opens when it is ready."
+"The summary is a web page, like the pages you visit on the internet. Only a "
+"web browser can show it, and there is none left on this system."
 msgstr ""
-"Acest sistem nu are browser web, iar rezumatul este o pagină web. Alege unul "
-"de instalat; rezumatul se va deschide după instalare."
+"Rezumatul este o pagină web, ca cele pe care le vizitezi pe internet. Îl "
+"poți vedea doar într-un browser, dar pe acest sistem nu a mai rămas "
+"niciunul."
 
-#: usr/share/kiro-lean/kln_gui.py:294
+#: usr/share/kiro-lean/kln_gui.py:280
+msgid ""
+"Choose one and Kiro Lean installs it. The summary then opens by itself. You "
+"can remove the browser again later."
+msgstr ""
+"Alege un browser, iar Kiro Lean îl instalează. Rezumatul se va deschide "
+"automat. Îl poți elimina din nou mai târziu."
+
+#: usr/share/kiro-lean/kln_gui.py:295
+msgid "Not now"
+msgstr "Nu acum"
+
+#: usr/share/kiro-lean/kln_gui.py:296
 msgid "Install"
 msgstr "Instalează"
 
-#: usr/share/kiro-lean/kln_gui.py:302 usr/share/kiro-lean/kln_gui.py:575
-msgid "Nothing left to remove"
-msgstr "Nu a mai rămas nimic de eliminat"
-
-#: usr/share/kiro-lean/kln_gui.py:315 usr/share/kiro-lean/kln_gui.py:413
-msgid "Put apps back"
-msgstr "Restaurează aplicațiile"
-
-#: usr/share/kiro-lean/kln_gui.py:316
+#: usr/share/kiro-lean/kln_gui.py:319
 msgid "OK"
 msgstr "OK"
 
-#: usr/share/kiro-lean/kln_gui.py:343
+#: usr/share/kiro-lean/kln_gui.py:346
 msgid "Looking at your system…"
 msgstr "Se verifică sistemul…"
 
-#: usr/share/kiro-lean/kln_gui.py:361
+#: usr/share/kiro-lean/kln_gui.py:364
 msgid "Kiro Lean cannot work out what to remove"
 msgstr "Kiro Lean nu poate determina ce să elimine"
 
-#: usr/share/kiro-lean/kln_gui.py:363
+#: usr/share/kiro-lean/kln_gui.py:366
 #, python-brace-format
 msgid "Free {size}"
 msgstr "Eliberează {size}"
 
-#: usr/share/kiro-lean/kln_gui.py:364
+#: usr/share/kiro-lean/kln_gui.py:367
 #, python-brace-format
 msgid "{count} app goes."
 msgid_plural "{count} apps go."
@@ -220,42 +224,42 @@ msgstr[0] "Se elimină {count} aplicație."
 msgstr[1] "Se elimină {count} aplicații."
 msgstr[2] "Se elimină {count} de aplicații."
 
-#: usr/share/kiro-lean/kln_gui.py:368
+#: usr/share/kiro-lean/kln_gui.py:371
 msgid "Everything extra was removed."
 msgstr "Tot ce era în plus a fost eliminat."
 
-#: usr/share/kiro-lean/kln_gui.py:370
+#: usr/share/kiro-lean/kln_gui.py:373
 #, python-brace-format
 msgid "Everything extra was removed, except what other apps need: {apps}."
 msgstr ""
 "Tot ce era în plus a fost eliminat, cu excepția celor necesare altor "
 "aplicații: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:391
+#: usr/share/kiro-lean/kln_gui.py:394
 msgid "Lean"
 msgstr "Redusă"
 
-#: usr/share/kiro-lean/kln_gui.py:392
+#: usr/share/kiro-lean/kln_gui.py:395
 msgid "Customize"
 msgstr "Personalizare"
 
-#: usr/share/kiro-lean/kln_gui.py:393 usr/share/kiro-lean/kln_gui.py:459
+#: usr/share/kiro-lean/kln_gui.py:396 usr/share/kiro-lean/kln_gui.py:462
 msgid "Put back"
 msgstr "Restaurare"
 
-#: usr/share/kiro-lean/kln_gui.py:394
+#: usr/share/kiro-lean/kln_gui.py:397
 msgid "Help"
 msgstr "Ajutor"
 
-#: usr/share/kiro-lean/kln_gui.py:403
+#: usr/share/kiro-lean/kln_gui.py:406
 msgid "Make it lean"
 msgstr "Redu sistemul"
 
-#: usr/share/kiro-lean/kln_gui.py:404
+#: usr/share/kiro-lean/kln_gui.py:407
 msgid "Make it ultra lean"
 msgstr "Redu la maximum"
 
-#: usr/share/kiro-lean/kln_gui.py:405
+#: usr/share/kiro-lean/kln_gui.py:408
 msgid ""
 "Found your favorite apps? Remove the rest, and put them back whenever you "
 "like."
@@ -263,78 +267,82 @@ msgstr ""
 "Ți-ai găsit aplicațiile preferate? Elimină restul și restaurează-le oricând "
 "vrei."
 
-#: usr/share/kiro-lean/kln_gui.py:410
+#: usr/share/kiro-lean/kln_gui.py:413
 msgid "You see the full list first, and you can put everything back."
 msgstr "Vezi mai întâi lista completă și poți restaura totul."
 
-#: usr/share/kiro-lean/kln_gui.py:416
+#: usr/share/kiro-lean/kln_gui.py:416 usr/share/kiro-lean/kln_gui.py:524
+msgid "Put apps back"
+msgstr "Restaurează aplicațiile"
+
+#: usr/share/kiro-lean/kln_gui.py:419
 msgid "Choose yourself"
 msgstr "Alege tu"
 
-#: usr/share/kiro-lean/kln_gui.py:417
+#: usr/share/kiro-lean/kln_gui.py:420
 msgid "Last summary"
 msgstr "Ultimul rezumat"
 
-#: usr/share/kiro-lean/kln_gui.py:419
+#: usr/share/kiro-lean/kln_gui.py:422
 msgid "How does it work?"
 msgstr "Cum funcționează?"
 
-#: usr/share/kiro-lean/kln_gui.py:425
+#: usr/share/kiro-lean/kln_gui.py:428
 msgid "These apps are still on your system. Tick what you want to remove."
 msgstr ""
 "Aceste aplicații sunt încă pe sistem. Bifează-le pe cele pe care vrei să le "
 "elimini."
 
-#: usr/share/kiro-lean/kln_gui.py:429
+#: usr/share/kiro-lean/kln_gui.py:432
 msgid "Clear"
 msgstr "Șterge"
 
-#: usr/share/kiro-lean/kln_gui.py:430
+#: usr/share/kiro-lean/kln_gui.py:433
 msgid "Lean choice"
 msgstr "Opțiunea Redusă"
 
-#: usr/share/kiro-lean/kln_gui.py:431 usr/share/kiro-lean/kln_gui.py:686
+#: usr/share/kiro-lean/kln_gui.py:434 usr/share/kiro-lean/kln_gui.py:690
 msgid "Import a choice"
 msgstr "Importă o alegere"
 
-#: usr/share/kiro-lean/kln_gui.py:432 usr/share/kiro-lean/kln_gui.py:665
+#: usr/share/kiro-lean/kln_gui.py:435 usr/share/kiro-lean/kln_gui.py:669
 msgid "Save my choice"
 msgstr "Salvează alegerea"
 
-#: usr/share/kiro-lean/kln_gui.py:446
+#: usr/share/kiro-lean/kln_gui.py:449
 msgid "Show the hidden menu entries again"
 msgstr "Afișează din nou elementele ascunse din meniu"
 
-#: usr/share/kiro-lean/kln_gui.py:452
+#: usr/share/kiro-lean/kln_gui.py:455
 msgid "Everything"
 msgstr "Tot"
 
-#: usr/share/kiro-lean/kln_gui.py:453
+#: usr/share/kiro-lean/kln_gui.py:456
 msgid "Tick the whole list"
 msgstr "Bifează toată lista"
 
-#: usr/share/kiro-lean/kln_gui.py:455
+#: usr/share/kiro-lean/kln_gui.py:458
 msgid "Back to lean"
 msgstr "Înapoi la Redusă"
 
-#: usr/share/kiro-lean/kln_gui.py:456
+#: usr/share/kiro-lean/kln_gui.py:459
 msgid "Tick only what Ultra lean removed on top of Lean"
 msgstr ""
 "Bifează doar aplicațiile eliminate de Ultraredusă în plus față de Redusă."
 
-#: usr/share/kiro-lean/kln_gui.py:458
+#: usr/share/kiro-lean/kln_gui.py:461
 msgid "Putting apps back also updates your system."
 msgstr "Restaurarea aplicațiilor actualizează și sistemul."
 
-#: usr/share/kiro-lean/kln_gui.py:469
+#: usr/share/kiro-lean/kln_gui.py:472
 msgid "Details"
 msgstr "Detalii"
 
-#: usr/share/kiro-lean/kln_gui.py:470
+#: usr/share/kiro-lean/kln_gui.py:473 usr/share/kiro-lean/kln_gui.py:860
 msgid "Open summary"
 msgstr "Deschide rezumatul"
 
-#: usr/share/kiro-lean/kln_gui.py:519
+#: usr/share/kiro-lean/kln_gui.py:522
 #, python-brace-format
 msgid "{count} app is gone and can come back."
 msgid_plural "{count} apps are gone and can come back."
@@ -342,15 +350,19 @@ msgstr[0] "{count} aplicație a fost eliminată și poate fi restaurată."
 msgstr[1] "{count} aplicații au fost eliminate și pot fi restaurate."
 msgstr[2] "{count} de aplicații au fost eliminate și pot fi restaurate."
 
-#: usr/share/kiro-lean/kln_gui.py:530
+#: usr/share/kiro-lean/kln_gui.py:526 usr/share/kiro-lean/kln_gui.py:579
+msgid "Nothing left to remove"
+msgstr "Nu a mai rămas nimic de eliminat"
+
+#: usr/share/kiro-lean/kln_gui.py:534
 msgid "Kernels, each with its headers"
 msgstr "Nuclee, fiecare cu antetele sale"
 
-#: usr/share/kiro-lean/kln_gui.py:534
+#: usr/share/kiro-lean/kln_gui.py:538
 msgid "Kernels"
 msgstr "Kerneli"
 
-#: usr/share/kiro-lean/kln_gui.py:538
+#: usr/share/kiro-lean/kln_gui.py:542
 msgid ""
 "This is everything that was removed, by Lean, Ultra lean or yourself. Tick "
 "what you want again."
@@ -358,52 +370,52 @@ msgstr ""
 "Aici găsești tot ce a fost eliminat prin Redusă, Ultraredusă sau de tine. "
 "Bifează ce vrei să restaurezi."
 
-#: usr/share/kiro-lean/kln_gui.py:540
+#: usr/share/kiro-lean/kln_gui.py:544
 msgid "Everything ticks the whole list."
 msgstr "„Tot” bifează întreaga listă."
 
-#: usr/share/kiro-lean/kln_gui.py:542
+#: usr/share/kiro-lean/kln_gui.py:546
 msgid "Back to lean ticks only what Ultra lean removed on top of Lean."
 msgstr ""
-"„Înapoi la Redusă” bifează doar aplicațiile eliminate de Ultraredusă în plus "
-"față de Redusă."
+"„Înapoi la Redusă” bifează doar aplicațiile eliminate de Ultraredusă în plus"
+" față de Redusă."
 
-#: usr/share/kiro-lean/kln_gui.py:544
+#: usr/share/kiro-lean/kln_gui.py:548
 msgid "Nothing to put back: no app was removed with Kiro Lean."
 msgstr "Nimic de restaurat: Kiro Lean nu a eliminat nicio aplicație."
 
-#: usr/share/kiro-lean/kln_gui.py:551
+#: usr/share/kiro-lean/kln_gui.py:555
 msgid "Firefox, VLC, printing, Bluetooth and the basic tools stay."
 msgstr "Firefox, VLC, imprimarea, Bluetooth și instrumentele de bază rămân."
 
-#: usr/share/kiro-lean/kln_gui.py:551 usr/share/kiro-lean/kln_gui.py:557
+#: usr/share/kiro-lean/kln_gui.py:555 usr/share/kiro-lean/kln_gui.py:561
 msgid "This system is lean"
 msgstr "Acest sistem este redus"
 
-#: usr/share/kiro-lean/kln_gui.py:552
+#: usr/share/kiro-lean/kln_gui.py:556
 msgid "Yes, this system is lean now"
 msgstr "Da, sistemul este acum redus"
 
-#: usr/share/kiro-lean/kln_gui.py:553
+#: usr/share/kiro-lean/kln_gui.py:557
 msgid ""
 "Only your desktop and the core of the system stay. No browser, no Bluetooth."
 msgstr ""
 "Rămân doar mediul desktop și componentele de bază ale sistemului. Fără "
 "browser, fără Bluetooth."
 
-#: usr/share/kiro-lean/kln_gui.py:554 usr/share/kiro-lean/kln_gui.py:558
+#: usr/share/kiro-lean/kln_gui.py:558 usr/share/kiro-lean/kln_gui.py:562
 msgid "This system is ultra lean"
 msgstr "Acest sistem este ultraredus"
 
-#: usr/share/kiro-lean/kln_gui.py:554
+#: usr/share/kiro-lean/kln_gui.py:558
 msgid "Yes, this system is ultra lean now"
 msgstr "Da, sistemul este acum ultraredus"
 
-#: usr/share/kiro-lean/kln_gui.py:576 usr/share/kiro-lean/kln_gui.py:585
+#: usr/share/kiro-lean/kln_gui.py:580 usr/share/kiro-lean/kln_gui.py:589
 msgid "Everything was cleaned already."
 msgstr "Tot ce era în plus fusese deja eliminat."
 
-#: usr/share/kiro-lean/kln_gui.py:588
+#: usr/share/kiro-lean/kln_gui.py:592
 #, python-brace-format
 msgid "{count} menu entry is hidden now: {names}."
 msgid_plural "{count} menu entries are hidden now: {names}."
@@ -411,36 +423,36 @@ msgstr[0] "Acum este ascunsă {count} intrare din meniu: {names}."
 msgstr[1] "Acum sunt ascunse {count} intrări din meniu: {names}."
 msgstr[2] "Acum sunt ascunse {count} de intrări din meniu: {names}."
 
-#: usr/share/kiro-lean/kln_gui.py:593
+#: usr/share/kiro-lean/kln_gui.py:597
 msgid "Checking your system…"
 msgstr "Se verifică sistemul…"
 
-#: usr/share/kiro-lean/kln_gui.py:652 usr/share/kiro-lean/kln_gui.py:663
+#: usr/share/kiro-lean/kln_gui.py:656 usr/share/kiro-lean/kln_gui.py:667
 #, python-brace-format
 msgid ""
 "Saved in {path}. Keep a copy on another disk for your next installation."
 msgstr ""
 "Salvat în {path}. Păstrează o copie pe alt disc pentru următoarea instalare."
 
-#: usr/share/kiro-lean/kln_gui.py:661
+#: usr/share/kiro-lean/kln_gui.py:665
 #, python-brace-format
 msgid "Not saved: {error}"
 msgstr "Nu s-a salvat: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:665
+#: usr/share/kiro-lean/kln_gui.py:669
 msgid "Save"
 msgstr "Salvează"
 
-#: usr/share/kiro-lean/kln_gui.py:672
+#: usr/share/kiro-lean/kln_gui.py:676
 #, python-brace-format
 msgid "Cannot read this file: {error}"
 msgstr "Nu se poate citi acest fișier: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:676
+#: usr/share/kiro-lean/kln_gui.py:680
 msgid "Nothing in this file can be removed here."
 msgstr "Nimic din acest fișier nu poate fi eliminat aici."
 
-#: usr/share/kiro-lean/kln_gui.py:678
+#: usr/share/kiro-lean/kln_gui.py:682
 #, python-brace-format
 msgid ""
 "Your choice is in the list: {apps} to remove. Press Remove when it looks "
@@ -449,7 +461,7 @@ msgstr ""
 "Alegerea ta este în listă: {apps} de eliminat. Apasă „Elimină” când totul "
 "arată bine."
 
-#: usr/share/kiro-lean/kln_gui.py:681
+#: usr/share/kiro-lean/kln_gui.py:685
 #, python-brace-format
 msgid "{count} name skipped: not installed, or not offered here."
 msgid_plural "{count} names skipped: not installed, or not offered here."
@@ -459,23 +471,23 @@ msgstr[1] ""
 "{count} nume omise: aplicațiile nu sunt instalate sau nu sunt disponibile "
 "aici."
 msgstr[2] ""
-"{count} de nume omise: aplicațiile nu sunt instalate sau nu sunt disponibile "
-"aici."
+"{count} de nume omise: aplicațiile nu sunt instalate sau nu sunt disponibile"
+" aici."
 
-#: usr/share/kiro-lean/kln_gui.py:686
+#: usr/share/kiro-lean/kln_gui.py:690
 msgid "Open"
 msgstr "Deschide"
 
-#: usr/share/kiro-lean/kln_gui.py:722
+#: usr/share/kiro-lean/kln_gui.py:726
 msgid "These apps stay:"
 msgstr "Aceste aplicații rămân:"
 
-#: usr/share/kiro-lean/kln_gui.py:740
+#: usr/share/kiro-lean/kln_gui.py:744
 #, python-brace-format
 msgid "Done: {size} freed."
 msgstr "Gata: s-au eliberat {size}."
 
-#: usr/share/kiro-lean/kln_gui.py:747
+#: usr/share/kiro-lean/kln_gui.py:751
 #, python-brace-format
 msgid "{count} menu entry hidden."
 msgid_plural "{count} menu entries hidden."
@@ -483,25 +495,25 @@ msgstr[0] "A fost ascunsă {count} intrare din meniu."
 msgstr[1] "Au fost ascunse {count} intrări din meniu."
 msgstr[2] "Au fost ascunse {count} de intrări din meniu."
 
-#: usr/share/kiro-lean/kln_gui.py:753
+#: usr/share/kiro-lean/kln_gui.py:757
 #, python-brace-format
 msgid "Your settings are in {folder}."
 msgstr "Setările tale sunt în {folder}."
 
-#: usr/share/kiro-lean/kln_gui.py:755
+#: usr/share/kiro-lean/kln_gui.py:759
 #, python-brace-format
 msgid ""
-"Settings left in place, the app was still open or a file could not be moved: "
-"{apps}."
+"Settings left in place, the app was still open or a file could not be moved:"
+" {apps}."
 msgstr ""
 "Setările au rămas pe loc: aplicația era încă deschisă sau un fișier nu a "
 "putut fi mutat: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:762
+#: usr/share/kiro-lean/kln_gui.py:766
 msgid "Removing the apps…"
 msgstr "Se elimină aplicațiile…"
 
-#: usr/share/kiro-lean/kln_gui.py:768
+#: usr/share/kiro-lean/kln_gui.py:772
 #, python-brace-format
 msgid "{count} menu entry is back."
 msgid_plural "{count} menu entries are back."
@@ -509,30 +521,30 @@ msgstr[0] "A revenit în meniu {count} intrare."
 msgstr[1] "Au revenit în meniu {count} intrări."
 msgstr[2] "Au revenit în meniu {count} de intrări."
 
-#: usr/share/kiro-lean/kln_gui.py:790
+#: usr/share/kiro-lean/kln_gui.py:794
 #, python-brace-format
 msgid "Done: {apps} back."
 msgstr "Gata: {apps} au fost restaurate."
 
-#: usr/share/kiro-lean/kln_gui.py:793
+#: usr/share/kiro-lean/kln_gui.py:797
 #, python-brace-format
 msgid "Your own settings are back too: {apps}."
 msgstr "Au revenit și setările tale personale: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:795
+#: usr/share/kiro-lean/kln_gui.py:799
 #, python-brace-format
 msgid "Not found in your repositories: {apps}."
 msgstr "Nu s-au găsit în depozitele tale: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:803
+#: usr/share/kiro-lean/kln_gui.py:807
 msgid "Putting the apps back…"
 msgstr "Se restaurează aplicațiile…"
 
-#: usr/share/kiro-lean/kln_gui.py:838
+#: usr/share/kiro-lean/kln_gui.py:842
 msgid "Cancelled: nothing was changed."
 msgstr "Anulat: nu s-a modificat nimic."
 
-#: usr/share/kiro-lean/kln_gui.py:840
+#: usr/share/kiro-lean/kln_gui.py:844
 msgid ""
 "Another program is installing or removing software. Try again when it is "
 "ready."
@@ -540,24 +552,24 @@ msgstr ""
 "Alt program instalează sau elimină software. Încearcă din nou după ce "
 "termină."
 
-#: usr/share/kiro-lean/kln_gui.py:842
+#: usr/share/kiro-lean/kln_gui.py:846
 msgid ""
 "No connection to the repositories: nothing was changed. Try again later."
 msgstr ""
-"Nu există conexiune la depozite: nu s-a schimbat nimic. Încearcă din nou mai "
-"târziu."
+"Nu există conexiune la depozite: nu s-a schimbat nimic. Încearcă din nou mai"
+" târziu."
 
-#: usr/share/kiro-lean/kln_gui.py:845
+#: usr/share/kiro-lean/kln_gui.py:849
 #, python-brace-format
 msgid "Stopped: see the details. They are saved in {path}."
 msgstr "Oprit: consultă detaliile. Sunt salvate în {path}."
 
-#: usr/share/kiro-lean/kln_gui.py:864
+#: usr/share/kiro-lean/kln_gui.py:872
 #, python-brace-format
 msgid "Downloading {package}…"
 msgstr "Se descarcă {package}…"
 
-#: usr/share/kiro-lean/kln_gui.py:868
+#: usr/share/kiro-lean/kln_gui.py:876
 msgid ""
 "Almost done: finishing the system. This can take some minutes, do not turn "
 "off your computer."
@@ -618,8 +630,8 @@ msgid ""
 "{product} saves you time, a little support keeps the work going. Thank you "
 "for being here."
 msgstr ""
-"Instrumentele noastre sunt create de o singură persoană, pentru comunitate — "
-"și rămân gratuite. Dacă {product} îți economisește timp, sprijinul tău ne "
+"Instrumentele noastre sunt create de o singură persoană, pentru comunitate —"
+" și rămân gratuite. Dacă {product} îți economisește timp, sprijinul tău ne "
 "ajută să continuăm. Mulțumim că ești aici."
 
 #: usr/share/kiro-lean/kln_header.py:129
@@ -649,8 +661,8 @@ msgid ""
 "selection, and its installer lets you leave out even more."
 msgstr ""
 "Linux oferă o mulțime de aplicații gratuite excelente, iar Kiro le pune în "
-"valoare: instalează-l și descoperă ce există. KiroTux include o selecție mai "
-"restrânsă, iar în programul de instalare poți renunța la și mai multe "
+"valoare: instalează-l și descoperă ce există. KiroTux include o selecție mai"
+" restrânsă, iar în programul de instalare poți renunța la și mai multe "
 "aplicații."
 
 #: usr/share/kiro-lean/kln_help.py:16
@@ -672,8 +684,8 @@ msgid ""
 "Lean removes the extra apps and keeps what most people use: Firefox, VLC, "
 "printing, Bluetooth and the basic tools."
 msgstr ""
-"Redusă elimină aplicațiile opționale și păstrează ce folosesc cei mai mulți: "
-"Firefox, VLC, imprimarea, Bluetooth și instrumentele de bază."
+"Redusă elimină aplicațiile opționale și păstrează ce folosesc cei mai mulți:"
+" Firefox, VLC, imprimarea, Bluetooth și instrumentele de bază."
 
 #: usr/share/kiro-lean/kln_help.py:21
 msgid ""
@@ -722,8 +734,8 @@ msgid ""
 "put back works as before. Only its system-wide settings in /etc go."
 msgstr ""
 "Fișierele tale rămân. Rămân și setările personale ale aplicațiilor, așa că "
-"aplicațiile restaurate funcționează ca înainte. Se elimină doar setările lor "
-"de sistem din /etc."
+"aplicațiile restaurate funcționează ca înainte. Se elimină doar setările lor"
+" de sistem din /etc."
 
 #: usr/share/kiro-lean/kln_help.py:31
 msgid "How do I get my apps back?"
@@ -733,7 +745,8 @@ msgstr "Cum îmi restaurez aplicațiile?"
 msgid ""
 "Open Put back. It lists everything that was removed. Everything ticks the "
 "whole list. Back to lean ticks only what Ultra lean removed on top of Lean. "
-"You need an internet connection, and your system is updated at the same time."
+"You need an internet connection, and your system is updated at the same "
+"time."
 msgstr ""
 "Deschide „Restaurare”. Acolo găsești tot ce a fost eliminat. „Tot” bifează "
 "întreaga listă. „Înapoi la Redusă” bifează doar aplicațiile eliminate de "
@@ -745,8 +758,8 @@ msgid ""
 "On KiroTux the list also shows the apps that you left out in the installer, "
 "so you can still add them."
 msgstr ""
-"Pe KiroTux, lista include și aplicațiile la care ai renunțat în programul de "
-"instalare, ca să le poți adăuga mai târziu."
+"Pe KiroTux, lista include și aplicațiile la care ai renunțat în programul de"
+" instalare, ca să le poți adăuga mai târziu."
 
 #: usr/share/kiro-lean/kln_help.py:36
 msgid "Why does an app stay that I wanted to remove?"
@@ -991,3 +1004,10 @@ msgstr "Redu sistemul dintr-un clic sau alege ce aplicații să păstrezi"
 #: po/kiro-lean.desktop.in:10
 msgid "lean;remove;uninstall;apps;clean;space;"
 msgstr "redus;elimină;dezinstalează;aplicații;curățare;spațiu;"
+
+#~ msgid ""
+#~ "There is no web browser on this system, and the summary is a web page. "
+#~ "Choose one to install; the summary opens when it is ready."
+#~ msgstr ""
+#~ "Acest sistem nu are browser web, iar rezumatul este o pagină web. Alege unul"
+#~ " de instalat; rezumatul se va deschide după instalare."

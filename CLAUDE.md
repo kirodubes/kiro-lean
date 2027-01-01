@@ -20,7 +20,7 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
 - **Hidden menu entries** (Erik, 2027-01-01: only with Ultra lean): `MENU_ENTRIES` in `kln_home.py`, files with our mark in the
   user's own `~/.local/share/applications`, never system-wide. Put back deletes only files with that mark.
 - **Busy pacman:** the helper waits up to 60 s before it touches a service; `pamac-tray` locks pacman right after login.
-- **Every click gets a clear answer** (Erik, 2027-01-01): nothing left to remove opens the `AlreadyDone` window. Put back is one list
+- **Every click gets a clear answer** (Erik, 2027-01-01): nothing left to remove opens the `Answer` window, as does the end of every job. Put back is one list
   for all removals; "Everything" and "Back to lean" only set its ticks.
 - **Personal list** (Erik, 2027-01-01): Ctrl + click on Ultra lean uses `~/.config/kiro-lean/my-choice.txt` when it exists, else the list
   in the package, `data/my-choice.txt` (Erik makes it, we copy it in). Ctrl + click on Save my choice writes the first. Not mentioned in the app, the README or the news. Same checks as every removal.

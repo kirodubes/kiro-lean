@@ -275,8 +275,10 @@ class ChooseBrowser(Gtk.Window):
         box = _margins(_vbox(12), 20)
         self.set_child(box)
         box.append(_label(_("Which web browser do you want?"), "kln-title"))
-        box.append(_label(_("There is no web browser on this system, and the summary is a web page. Choose one to install; "
-                            "the summary opens when it is ready.")))
+        box.append(_label(_("The summary is a web page, like the pages you visit on the internet. Only a web browser can "
+                            "show it, and there is none left on this system.")))
+        box.append(_label(_("Choose one and Kiro Lean installs it. The summary then opens by itself. You can remove the "
+                            "browser again later.")))
         first, self._checks = None, {}
         for package, name in BROWSERS.items():
             check = Gtk.CheckButton(label=name, group=first, active=first is None)
@@ -290,16 +292,16 @@ class ChooseBrowser(Gtk.Window):
             self.close()
             on_choice(next(p for p, check in self._checks.items() if check.get_active()))
 
-        buttons.append(_button(_("Cancel"), self.close))
+        buttons.append(_button(_("Not now"), self.close))
         buttons.append(_button(_("Install"), install, "suggested-action"))
         box.append(buttons)
 
 
-class AlreadyDone(Gtk.Window):
-    """A click with nothing left to remove gets an answer that cannot be missed."""
+class Answer(Gtk.Window):
+    """An answer that cannot be missed: after a job, and after a click with nothing left to remove."""
 
-    def __init__(self, parent, icon, title, lines, on_back):
-        super().__init__(title=_("Nothing left to remove"), transient_for=parent, modal=True, default_width=480)
+    def __init__(self, parent, icon, title, lines, action=None, heading="Kiro Lean"):
+        super().__init__(title=heading, transient_for=parent, modal=True, default_width=480)
         box = _margins(_vbox(14), 24)
         self.set_child(box)
         picture = Gtk.Image.new_from_icon_name(icon)
@@ -311,8 +313,9 @@ class AlreadyDone(Gtk.Window):
             box.append(label)
         buttons = _hbox()
         buttons.set_halign(Gtk.Align.CENTER)
-        if on_back:
-            buttons.append(_button(_("Put apps back"), lambda: (self.close(), on_back())))
+        if action:
+            name, run = action
+            buttons.append(_button(name, lambda: (self.close(), run())))
         close = _button(_("OK"), self.close, "suggested-action")
         buttons.append(close)
         box.append(buttons)
@@ -518,8 +521,9 @@ class Body(Gtk.Box):
         if gone:
             lines.insert(1, ngettext("{count} app is gone and can come back.", "{count} apps are gone and can come back.",
                                      gone).format(count=gone))
-        back = (lambda: self._stack.set_visible_child_name("back")) if gone or kln_home.hidden_entries() else None
-        AlreadyDone(self._window, level.icon, title, lines, back).present()
+        back = (_("Put apps back"), lambda: self._stack.set_visible_child_name("back"))
+        Answer(self._window, level.icon, title, lines, back if gone or kln_home.hidden_entries() else None,
+               _("Nothing left to remove")).present()
 
     def _show(self, database, lean, with_spare, ultra, gone):
         ticks, back_ticks = ({p: check.get_active() for p, check in page.checks.items()}
@@ -572,8 +576,8 @@ class Body(Gtk.Box):
                 self._confirm(plan, entries=entries)
             else:
                 kln_home.hide_entries()
-                AlreadyDone(self._window, self._ultra.icon, _("Nothing left to remove"),
-                            [_("Everything was cleaned already.")], None).present()
+                Answer(self._window, self._ultra.icon, _("Nothing left to remove"),
+                       [_("Everything was cleaned already.")]).present()
                 self.refresh()
 
         _in_thread(lambda: self._plan(names, self._database), done)
@@ -755,11 +759,11 @@ class Body(Gtk.Box):
                     notes.append(_("Settings left in place, the app was still open or a file could not be moved: "
                                    "{apps}.").format(apps=", ".join(left)))
             kln_summary.write_removal(self._job_folder, plan, before, kln_packages.installed(), hidden, folder)
-            return " ".join(notes)
+            return notes
 
         before = self._database
 
-        self._run("remove", plan.remove, len(plan.remove) + len(plan.along), _("Removing the apps…"), after)
+        self._run("remove", plan.remove, len(plan.remove) + len(plan.along), _("Removing the apps…"), after, ultra=hide)
 
     def _put_back(self):
         names = self._back.names(True)
@@ -796,13 +800,13 @@ class Body(Gtk.Box):
             kln_summary.write_return(self._job_folder, names, before, database, restored)
             if then and kln_packages.has_browser():
                 to_window(kln_header.open_url, then.as_uri())
-            return " ".join(notes)
+            return notes
 
         before = self._database
 
-        self._run("install", names, 0, _("Putting the apps back…"), after)
+        self._run("install", names, 0, _("Putting the apps back…"), after, quiet=then is not None)
 
-    def _run(self, command, names, total, text, after):
+    def _run(self, command, names, total, text, after, ultra=False, quiet=False):
         self._output.get_buffer().set_text("")
         self._total, self._done, self._job = total, 0, text
         self._progress.set_fraction(0)
@@ -846,10 +850,14 @@ class Body(Gtk.Box):
             return after(), True
 
         def done(result):
-            text, finished = result if isinstance(result, tuple) else (result, False)
+            notes, finished = result if isinstance(result, tuple) else ([result], False)
             self._stack.set_sensitive(True)
             self._window.working = False
-            self._say(text, report=finished)
+            self._say(" ".join(notes), report=finished)
+            # After installing a browser the summary opens by itself
+            if finished and not quiet:
+                Answer(self._window, self._ultra.icon if ultra else self._lean.icon, notes[0], notes[1:],
+                       (_("Open summary"), self._open_summary)).present()
             self.refresh()
 
         _in_thread(work, done)
