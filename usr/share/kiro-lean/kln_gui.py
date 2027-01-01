@@ -1,5 +1,6 @@
 """The window body: the Lean, Customize and Put back pages, the confirmation and the progress panel."""
 
+import re
 import shutil
 import subprocess
 import threading
@@ -10,6 +11,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gio, GLib, Gtk, Pango
 
 import kln_header
+import kln_help
 import kln_home
 import kln_packages
 import log
@@ -17,6 +19,10 @@ from kln_i18n import _, ngettext
 from kln_spinner import Spinner, to_window
 
 HELPER = "/usr/lib/kiro-lean/kln-helper"
+# What pacman prints per package (the helper runs it in English), and the start of its last, slow part
+DOWNLOADING = re.compile(r"^ ?(\S+) downloading\.\.\.")
+WORKING = re.compile(r"^(?:removing|installing|upgrading|reinstalling|downgrading) (\S+?)\.\.\.")
+FINISHING = ":: Running post-transaction hooks"
 TWEAK_TOOL = "archlinux-tweak-tool"
 CURSOR = "bibata-cursor-theme"
 # pkexec's own exit codes: the password window was closed, or the password was wrong
@@ -345,6 +351,7 @@ class Body(Gtk.Box):
         self._stack.add_titled(self._lean_page(), "lean", _("Lean"))
         self._stack.add_titled(self._customize_page(), "customize", _("Customize"))
         self._stack.add_titled(self._back_page(), "back", _("Put back"))
+        self._stack.add_titled(kln_help.build(), "help", _("Help"))
         self.append(self._panel())
         self.refresh()
 
@@ -355,6 +362,8 @@ class Body(Gtk.Box):
         page.set_valign(Gtk.Align.CENTER)
         self._lean = Level("kiro-lean", _("Make Kiro lean"), lambda: self._make(self._lean, self._with_spare))
         self._ultra = Level("kiro-lean-ultra", _("Make Kiro ultra lean"), lambda: self._make(self._ultra, hide=True))
+        page.append(_label(_("Kiro comes with many apps. Remove the ones you do not need, and put them back whenever you "
+                             "like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
         levels.append(self._ultra)
@@ -366,6 +375,7 @@ class Body(Gtk.Box):
         self._lean_back.set_visible(False)
         row.append(self._lean_back)
         row.append(_button(_("Choose yourself"), lambda: self._stack.set_visible_child_name("customize")))
+        row.append(_button(_("How does it work?"), lambda: self._stack.set_visible_child_name("help")))
         page.append(row)
         return _scrolled(page)
 
@@ -699,7 +709,7 @@ class Body(Gtk.Box):
 
     def _run(self, command, names, total, text, after):
         self._output.get_buffer().set_text("")
-        self._total, self._done = total, 0
+        self._total, self._done, self._job = total, 0, text
         self._progress.set_fraction(0)
         self._stack.set_sensitive(False)
         self._window.working = True
@@ -739,6 +749,14 @@ class Body(Gtk.Box):
         buffer = self._output.get_buffer()
         buffer.insert(buffer.get_end_iter(), line)
         self._output.scroll_to_iter(buffer.get_end_iter(), 0, False, 0, 0)
+        download, work = DOWNLOADING.match(line), WORKING.match(line)
+        if download:
+            package = re.sub(r"-[^-]+-[^-]+-[^-]+$", "", download.group(1))
+            self._status.set_label(_("Downloading {package}…").format(package=package))
+        elif work:
+            self._status.set_label(f"{self._job} {work.group(1)}")
+        elif line.startswith(FINISHING):
+            self._status.set_label(_("Almost done: finishing the system. This can take some minutes, do not turn off your computer."))
         if self._total and line.startswith("removing "):
             self._done += 1
             self._progress.set_fraction(min(1, self._done / self._total))

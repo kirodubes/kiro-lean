@@ -40,7 +40,7 @@ SETTINGS = {
 # Test programs, a VPN helper and Qt's developer tools (they come with VirtualBox), whose packages other apps need: Ultra
 # lean takes them out of this user's menu only
 MENU_ENTRIES = ("vkcube", "vkcubepp", "qv4l2", "qvidcap", "stoken-gui", "stoken-gui-small",
-                "assistant", "designer", "linguist", "qdbusviewer")
+                "assistant", "designer", "linguist", "qdbusviewer", "yad-settings", "yad-icon-browser")
 SYSTEM_MENU = Path("/usr/share/applications")
 USER_MENU = HOME / ".local/share/applications"
 _MARK = "# Hidden by Kiro Lean (Ultra lean). Put back in Kiro Lean shows it again, or delete this file."

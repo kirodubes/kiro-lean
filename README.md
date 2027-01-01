@@ -17,6 +17,7 @@ Make an installed Kiro or KiroTux system lean with one click, or choose yourself
   Streamline profiles from ArchLinux Tweak Tool work too. Kernels are not in the file.
 - **Put back**: reinstalls what you removed and turns its services on again. It first checks that the needed
   repositories are in `/etc/pacman.conf`.
+- **Help**: answers the questions people ask, in plain words.
 
 ## What it does not do
 
