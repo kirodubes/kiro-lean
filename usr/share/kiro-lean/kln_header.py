@@ -1,4 +1,4 @@
-"""Top row shared with the other Kiro tweak tools: title, version, language, Support, Quit."""
+"""Top row shared with the other Kiro tweak tools: title, language, Support, Quit."""
 
 import os
 import shutil
@@ -135,22 +135,6 @@ def _show_support_dialog(window):
     dlg.present()
 
 
-def _system_version():
-    """'Kiro v27.01.07' or 'KiroTux v27.01.03', or nothing on another system."""
-    values = {}
-    for path in ("/etc/dev-rel", "/etc/os-release"):
-        try:
-            with open(path, encoding="utf-8") as file:
-                pairs = [line.strip().split("=", 1) for line in file if "=" in line]
-        except OSError:
-            continue
-        values.update({key: value.strip('"') for key, value in pairs})
-    if values.get("IMAGE_ID") != "kiro":
-        return ""
-    name = "KiroTux" if values.get("ISO_CODENAME") == "kirotux" else "Kiro"
-    return f"{name} {values.get('ISO_RELEASE', '')}".strip()
-
-
 def build_header(window):
     """The top row and the language note under it, as one box."""
     outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -162,9 +146,6 @@ def build_header(window):
     title = Gtk.Label(label="Kiro Lean", xalign=0)
     title.set_name("title")
     title.set_hexpand(True)
-    lbl_version = Gtk.Label(label=_system_version())
-    lbl_version.add_css_class("info-label")
-    lbl_version.set_valign(Gtk.Align.CENTER)
     btn_support = Gtk.Button(label=_("♥ Support"))
     btn_support.set_tooltip_text(_("Support Kiro's development"))
     btn_support.add_css_class("support-button")
@@ -172,7 +153,7 @@ def build_header(window):
     btn_quit = Gtk.Button(label=_("Quit"))
     btn_quit.connect("clicked", lambda _w: window.close())
     language_dropdown, language_note, btn_restart = _language_controls()
-    for w in (title, lbl_version, language_dropdown, btn_restart, btn_support, btn_quit):
+    for w in (title, language_dropdown, btn_restart, btn_support, btn_quit):
         header.append(w)
     outer.append(header)
     outer.append(language_note)
