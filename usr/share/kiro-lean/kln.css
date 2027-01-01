@@ -22,3 +22,4 @@ label.info-label {
 .kln-go { font-size: 1.3em; font-weight: bold; padding: 12px 36px; }
 /* an empty tick box is as good as invisible in some dark themes */
 checkbutton > check:not(:checked) { box-shadow: inset 0 0 0 1px alpha(currentColor, 0.5); }
+.kln-warning { background-color: alpha(#e5a50a, 0.22); border-left: 4px solid #e5a50a; padding: 10px 14px; }

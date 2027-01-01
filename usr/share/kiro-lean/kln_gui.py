@@ -136,6 +136,12 @@ class Confirm(Gtk.Window):
         total = len(plan.remove) + len(plan.along)
         box.append(_label(ngettext("{count} package goes and frees {size}", "{count} packages go and free {size}",
                                    total).format(count=total, size=kln_packages.human(plan.size)), "kln-title"))
+        if plan.last_browser:
+            warning = _vbox(2)
+            warning.add_css_class("kln-warning")
+            warning.append(_label(_("No web browser will be left on this system."), "kln-section"))
+            warning.append(_label(_("Keep one if you want to go online. You can also put one back later with Kiro Lean.")))
+            box.append(warning)
         content = _vbox(14)
         self._part(content, _("Your choice"), [(p, database[p][1]) for p in plan.remove])
         self._part(content, _("Goes along, nothing else uses it"), [(p, database[p][1]) for p in plan.along])

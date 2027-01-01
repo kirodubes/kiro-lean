@@ -48,6 +48,7 @@ class Plan:
     along: list = field(default_factory=list)
     kept: dict = field(default_factory=dict)
     size: int = 0
+    last_browser: bool = False
 
 
 def _lines(path):
@@ -128,6 +129,40 @@ def kernel_parts(kernel, database):
     return [kernel + part for part in KERNEL_PARTS if kernel + part in database]
 
 
+def _menu_folders():
+    home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+    system = (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
+    flatpak = [home / "flatpak/exports/share", "/var/lib/flatpak/exports/share"]
+    return list(dict.fromkeys(Path(folder, "applications") for folder in (home, *system, *flatpak) if folder))
+
+
+def _is_browser(path):
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    # Only the entry itself: its extra actions ("New private window") come after it
+    entry = text.split("\n[Desktop Action", 1)[0]
+    keys = dict(line.split("=", 1) for line in entry.splitlines() if "=" in line and not line.startswith("#"))
+    return ("WebBrowser" in keys.get("Categories", "").split(";") and "x-scheme-handler/http" in keys.get("MimeType", "")
+            and keys.get("NoDisplay", "").lower() != "true" and keys.get("Hidden", "").lower() != "true")
+
+
+def takes_last_browser(packages):
+    """True when there is a web browser now, from any source, and none after these packages are gone."""
+    browsers = [path for folder in _menu_folders() for path in folder.glob("**/*.desktop") if _is_browser(path)]
+    if not browsers:
+        return False
+    going, names = set(packages), set()
+    for folder in LOCAL_DB.glob("*-*-*"):
+        # The folder is name-version-release
+        if folder.name.rsplit("-", 2)[0] in going:
+            names.update(Path(line).name for line in _lines(folder / "files")
+                         if line.startswith("usr/share/applications/") and line.endswith(".desktop"))
+    # By name: a user's own copy of firefox.desktop is no browser once Firefox is gone
+    return all(path.name in names for path in browsers)
+
+
 def _print_removal(names):
     # LC_ALL=C: pacman translates its messages, and the reason an app must stay is read from them
     try:
@@ -164,6 +199,7 @@ def make_plan(names, database=None):
         if not core.intersection(closure):
             plan.along = sorted(set(closure) - set(plan.remove))
             plan.size = sum(database[p][0] for p in set(closure))
+            plan.last_browser = takes_last_browser(closure)
             break
         guilty = {}
         for name in plan.remove:

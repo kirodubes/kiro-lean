@@ -18,6 +18,7 @@ Make an installed Kiro or KiroTux system lean with one click, or choose yourself
 - It never removes anything before you have seen the full list, including the packages that go along.
 - It never offers the core of the system, and it refuses a removal that would take a part of the core with it.
 - It never removes a premium app.
+- It does not leave you without a web browser unnoticed: it warns first.
 - It does not touch your files. Your own settings stay in your home folder. If you tick it, the settings of well-known
   apps (browsers, GIMP, OBS Studio and others) move to `~/.config/kiro-lean/backup/<date>/`, and come back when you put
   the app back. System-wide settings of a removed app in `/etc` do go.

@@ -112,6 +112,45 @@ class Kernels(unittest.TestCase):
         self.assertTrue(all(self.look("0-old", {"1-lts": "linux-lts", "2": "linux"}).values()))
 
 
+class Browsers(unittest.TestCase):
+    """The warning before the last web browser goes."""
+
+    ENTRY = ("[Desktop Entry]\nName=X\nCategories=Network;WebBrowser;\n"
+             "MimeType=text/html;x-scheme-handler/http;\n\n[Desktop Action private]\nNoDisplay=true\n")
+
+    def last(self, entries, packages, going):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in entries.items():
+                path = Path(tmp) / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+            for package, file in packages.items():
+                (Path(tmp) / "db" / f"{package}-1.0-1").mkdir(parents=True)
+                (Path(tmp) / "db" / f"{package}-1.0-1" / "files").write_text(
+                    f"%FILES%\nusr/share/applications/\nusr/share/applications/{file}\n")
+            folders = [Path(tmp) / "sys", Path(tmp) / "home", Path(tmp) / "flatpak"]
+            with mock.patch.object(kp, "_menu_folders", return_value=folders), \
+                    mock.patch.object(kp, "LOCAL_DB", Path(tmp) / "db"):
+                return kp.takes_last_browser(going)
+
+    def test_warns_only_for_the_last(self):
+        entries = {"sys/firefox.desktop": self.ENTRY, "sys/brave-browser.desktop": self.ENTRY}
+        packages = {"firefox": "firefox.desktop", "brave-bin": "brave-browser.desktop"}
+        self.assertFalse(self.last(entries, packages, ["brave-bin"]))
+        self.assertTrue(self.last(entries, packages, ["brave-bin", "firefox"]))
+
+    def test_other_sources_count(self):
+        entries = {"sys/firefox.desktop": self.ENTRY, "flatpak/io.gitlab.librewolf.desktop": self.ENTRY}
+        self.assertFalse(self.last(entries, {"firefox": "firefox.desktop"}, ["firefox"]))
+
+    def test_own_copy_is_no_browser(self):
+        entries = {"sys/firefox.desktop": self.ENTRY, "home/firefox.desktop": self.ENTRY}
+        self.assertTrue(self.last(entries, {"firefox": "firefox.desktop"}, ["firefox"]))
+
+    def test_no_browser_before_is_no_warning(self):
+        self.assertFalse(self.last({"sys/gimp.desktop": "[Desktop Entry]\nName=G\n"}, {"gimp": "gimp.desktop"}, ["gimp"]))
+
+
 class Files(unittest.TestCase):
     """Choice files and the settings backup."""
 
