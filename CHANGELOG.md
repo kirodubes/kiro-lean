@@ -8,6 +8,8 @@
 - Customize page with every optional app, its description and size, and the kernels that are not running.
 - Save a choice in a file and import it on the next installation; Streamline profiles of ArchLinux Tweak Tool work too.
 - Put back reinstalls what was removed and turns its services on again.
+- An extra kernel can go together with its headers; the boot menu follows with systemd-boot, GRUB and Limine.
+- Premium apps are never removed, not even along with another app.
 - Optional: move the settings of well-known apps to `~/.config/kiro-lean/backup/`.
 
 ### Technical Details
@@ -17,6 +19,10 @@
 - Lean is read from the Kiro ISO Builder (`LEAN_KEEP`), so the word means the same in both apps.
 - `pacman -Rs --print` decides what really goes. An app that something else needs stays, with the reason.
 - The root helper repeats every check, because a choice file can hold any name.
+- `kln-limine` edits a hand-made Limine menu and renumbers `default_entry`: a wrong number stops Limine from booting by
+  itself. Where Limine's own pacman hook is installed, that does the work.
+- Tested in virtual machines: Kiro (Lean frees 5.0 GB, everything put back, saved choice on a second installation),
+  KiroTux Ohmychadwm, Niri DMS and Plasma. The package lists of 22 ISOs: Lean takes no core package on any of them.
 
 ### Files Modified
 

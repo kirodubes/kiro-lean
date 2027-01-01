@@ -101,6 +101,7 @@ kiro-hwd
 kiro-keybindings
 kiro-keyring
 kiro-kvantum
+kiro-lean
 kiro-mirrorlist
 kiro-sddm-simplicity
 kiro-shells
