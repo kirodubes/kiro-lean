@@ -125,12 +125,14 @@ check_allowed() {
     done
 }
 
-enabled_units() {
-    local unit state
+# units_of STATE-QUESTION ANSWER packages: the units of these packages for which systemctl gives that answer
+units_of() {
+    local question="$1" answer="$2" unit state
+    shift 2
     { pacman -Qlq -- "$@" | grep -E '^/usr/lib/systemd/system/[^/]+\.(service|socket|timer|path)$' || true; } |
         sed 's|.*/||' | sort -u | while read -r unit; do
-            state="$(systemctl is-enabled "${unit}" 2>/dev/null || true)"
-            if [[ "${state}" == "enabled" ]]; then echo "${unit}"; fi
+            state="$(systemctl "${question}" "${unit}" 2>/dev/null || true)"
+            if [[ "${state}" == "${answer}" ]]; then echo "${unit}"; fi
         done
 }
 
@@ -159,7 +161,7 @@ cursor_fallback() {
 
 remove_pkgs() {
     check_allowed spare_kernel "$@"
-    local present=() gone=() units=() kernels=() pkg unit hit
+    local present=() gone=() units=() running=() kernels=() pkg unit hit
     for pkg in "$@"; do
         if pacman -Qq -- "${pkg}" >/dev/null 2>&1; then present+=("${pkg}"); fi
         if spare_kernel "${pkg}"; then kernels+=("${pkg}"); fi
@@ -177,11 +179,15 @@ remove_pkgs() {
         exit 3
     fi
 
-    mapfile -t units < <(enabled_units "${gone[@]}")
-    for unit in "${units[@]}"; do systemctl disable --now "${unit}" || true; done
+    # Running without being enabled: a timer its package starts itself (plocate) stayed behind as "failed"
+    mapfile -t units < <(units_of is-enabled enabled "${gone[@]}")
+    mapfile -t running < <(units_of is-active active "${gone[@]}")
+    for unit in "${units[@]}"; do systemctl disable "${unit}" || true; done
+    for unit in "${units[@]}" "${running[@]}"; do systemctl stop "${unit}" || true; done
     log_section "Removing ${CYAN}${#gone[@]}${RESET} packages"
     if ! pacman -Rns --noconfirm -- "${present[@]}"; then
-        for unit in "${units[@]}"; do systemctl enable --now "${unit}" || true; done
+        for unit in "${units[@]}"; do systemctl enable "${unit}" || true; done
+        for unit in "${running[@]}"; do systemctl start "${unit}" || true; done
         log_error "pacman stopped: nothing was removed"
         exit 4
     fi
