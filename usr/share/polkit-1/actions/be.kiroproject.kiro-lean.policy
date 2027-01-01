@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Kiro</vendor>
+  <vendor_url>https://kiroproject.be</vendor_url>
+  <action id="be.kiroproject.kiro-lean.helper">
+    <description>Remove apps or put them back with Kiro Lean</description>
+    <message>Kiro Lean needs your password to change the apps on this system</message>
+    <icon_name>kiro-lean</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/kiro-lean/kln-helper</annotate>
+  </action>
+</policyconfig>

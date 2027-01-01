@@ -1,0 +1,21 @@
+# kiro-lean
+
+GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every ISO except Kiro-NixOS.
+
+- **Entry point:** `usr/share/kiro-lean/kiro-lean.py`, started by `usr/bin/kiro-lean`. Modules are prefixed `kln_`.
+- **Lists are generated:** never edit `usr/share/kiro-lean/data/`; run `repo.sh` (up.sh does). Lean comes from the Kiro ISO
+  Builder's `LEAN_KEEP`: change it there.
+- **Never offered:** a package that is TIER 1 or 2 on any ISO, unless the KiroTux installer page lists it. Also never
+  `archlinux-logout` and `kiro-keybindings`: the window manager editions bind keys to them.
+- **The Lean button** removes only what the builder's Lean removes. Kiro's tweak tools, kernels and a desktop's own apps go
+  through Customize only.
+- **Root work:** only `usr/lib/kiro-lean/kln-helper` (`remove`, `install`). It repeats the checks of `kln_packages.py`; change
+  both together.
+- **Kernels:** the running kernel always stays. Running kernel unknown (updated, not restarted): all stay. A Limine menu that
+  does not update by itself: all stay. GRUB's menu is rewritten by the helper.
+- **Home folder:** never delete anything there. `kln_home.SETTINGS` is hand-made; `~/.claude` is left out on purpose.
+- `kln_packages.py` and `kln_home.py` import no GTK, so they can be tested.
+- Removed apps are also written to `/etc/kiro-extras-removed`, which kiro-audit reads.
+- Wording: "lean", never "bloat".
+- After changing a visible text: `po/make-mo.sh`, then translate the new entries.
+- **Tests:** `python3 -m unittest discover tests`, `ruff check .`

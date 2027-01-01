@@ -1,0 +1,231 @@
+#!/bin/bash
+set -euo pipefail
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+#   Purpose:
+#   - Root helper for Kiro Lean, started through pkexec.
+#   - Two subcommands: remove and install, each followed by packages.
+#   - Accepts only packages in data/optional.txt, and refuses a removal
+#     that would take a package in data/protected.txt with it. The one
+#     exception: a kernel that is not running, with its own headers.
+#   - Records what it removed, and which services it turned off, in
+#     /var/lib/kiro-lean/removed, so that install can undo it.
+#
+#   Why: the GTK window runs as the user; only these steps need root,
+#   and polkit can grant exactly this file and nothing else. The checks
+#   are repeated here because a choice file can hold any name.
+#
+#####################################################################
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+#####################################################################
+# Colors
+#####################################################################
+if command -v tput >/dev/null 2>&1 && [[ -t 1 ]]; then
+    RED="$(tput setaf 1)"
+    GREEN="$(tput setaf 2)"
+    YELLOW="$(tput setaf 3)"
+    BLUE="$(tput setaf 4)"
+    CYAN="$(tput setaf 6)"
+    RESET="$(tput sgr0)"
+else
+    RED="" GREEN="" YELLOW="" BLUE="" CYAN="" RESET=""
+fi
+#####################################################################
+# Logging
+#####################################################################
+banner() {
+    local line="############################################################################"
+    printf '\n%s%s%s\n%s\n%s%s%s\n\n' "$1" "${line}" "${RESET}" "$2" "$1" "${line}" "${RESET}"
+}
+log_section() { banner "${GREEN}" "$1"; }
+log_info()    { banner "${BLUE}" "$1"; }
+log_warn()    { banner "${YELLOW}" "$1"; }
+log_error()   { banner "${RED}" "$1"; }
+log_success() { banner "${GREEN}" "$1"; }
+#####################################################################
+# Error handling
+#####################################################################
+on_error() {
+    echo "${RED}ERROR on line $1: $2${RESET}" >&2
+    # The app reads this output live: only pause when a person runs it in a terminal
+    if [[ -t 1 ]]; then sleep 10; fi
+}
+trap 'on_error "$LINENO" "$BASH_COMMAND"' ERR
+#####################################################################
+# Functions
+#####################################################################
+# pacman's answers are read below, so they must not be translated
+export LC_ALL=C
+DATA_DIR="$(dirname -- "$(dirname -- "${SCRIPT_DIR}")")/share/kiro-lean/data"
+STATE_DIR="/var/lib/kiro-lean"
+STATE_FILE="${STATE_DIR}/removed"
+# kiro-audit reads this file: an app listed here was the user's choice, not a broken install
+AUDIT_RECORD="/etc/kiro-extras-removed"
+CURSOR_PACKAGE="bibata-cursor-theme"
+CURSOR_FALLBACK="capitaine-cursors"
+CURSOR_FILES=(
+    /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+    /etc/skel/.config/gtk-3.0/settings.ini
+    /etc/skel/.config/gtk-4.0/settings.ini
+    /etc/dconf/db/local.d/10-kiro-x11.conf
+    /etc/sddm.conf.d/kde_settings.conf
+    /usr/share/icons/default/index.theme
+)
+
+line_add() {
+    local file="$1" line="$2"
+    touch "${file}"
+    grep -qxF -- "${line}" "${file}" || echo "${line}" >> "${file}"
+}
+
+line_del() {
+    local file="$1" line="$2"
+    [[ -f "${file}" ]] || return 0
+    grep -vxF -- "${line}" "${file}" > "${file}.new" || true
+    chmod 644 "${file}.new"
+    mv -- "${file}.new" "${file}"
+}
+
+kernel_of() { cat "/usr/lib/modules/$1/pkgbase" 2>/dev/null || true; }
+
+# A kernel that is not running, or a part of it. Without a known running kernel (updated, not restarted): none.
+spare_kernel() {
+    local running kernel file part
+    running="$(kernel_of "$(uname -r)")"
+    [[ -n "${running}" ]] || return 1
+    for file in /usr/lib/modules/*/pkgbase; do
+        kernel="$(cat "${file}")"
+        [[ "${kernel}" != "${running}" ]] || continue
+        for part in "" -headers -nvidia -nvidia-open -zfs; do
+            if [[ "$1" == "${kernel}${part}" && "$1" != "${running}" && "$1" != "${running}-headers" ]]; then return 0; fi
+        done
+    done
+    return 1
+}
+
+recorded() { [[ -f "${STATE_FILE}" ]] && grep -qxF -- "pkg:$1" "${STATE_FILE}"; }
+
+check_allowed() {
+    local also="$1" pkg
+    shift
+    [[ $# -gt 0 ]] || { log_error "No packages given"; exit 2; }
+    for pkg in "$@"; do
+        if [[ ! "${pkg}" =~ ^[a-z0-9@_][a-z0-9@._+-]*$ ]] ||
+            { ! grep -qxF -- "${pkg}" "${DATA_DIR}/optional.txt" && ! "${also}" "${pkg}"; }; then
+            log_error "Not allowed: ${pkg}"
+            exit 2
+        fi
+    done
+}
+
+enabled_units() {
+    local unit state
+    { pacman -Qlq -- "$@" | grep -E '^/usr/lib/systemd/system/[^/]+\.(service|socket|timer|path)$' || true; } |
+        sed 's|.*/||' | sort -u | while read -r unit; do
+            state="$(systemctl is-enabled "${unit}" 2>/dev/null || true)"
+            if [[ "${state}" == "enabled" ]]; then echo "${unit}"; fi
+        done
+}
+
+# systemd-boot and rEFInd follow the installed kernels by themselves, a GRUB menu is a file that must be rewritten
+update_grub() {
+    if command -v grub-mkconfig >/dev/null 2>&1 && [[ -f /boot/grub/grub.cfg ]]; then
+        log_section "Updating the GRUB menu"
+        grub-mkconfig -o /boot/grub/grub.cfg
+    fi
+}
+
+cursor_fallback() {
+    local file
+    [[ -d "/usr/share/icons/${CURSOR_FALLBACK}" ]] || return 0
+    for file in "${CURSOR_FILES[@]}"; do
+        if [[ -f "${file}" ]]; then sed -i -E "s/Bibata-[A-Za-z-]+/${CURSOR_FALLBACK}/g" "${file}"; fi
+    done
+    if command -v dconf >/dev/null 2>&1; then dconf update || true; fi
+}
+
+remove_pkgs() {
+    check_allowed spare_kernel "$@"
+    local present=() gone=() units=() kernels=() pkg unit hit
+    for pkg in "$@"; do
+        if pacman -Qq -- "${pkg}" >/dev/null 2>&1; then present+=("${pkg}"); fi
+        if spare_kernel "${pkg}"; then kernels+=("${pkg}"); fi
+    done
+    [[ ${#present[@]} -gt 0 ]] || { log_info "Nothing to remove"; return 0; }
+
+    mapfile -t gone < <(pacman -Rs --print --print-format '%n' -- "${present[@]}")
+    [[ ${#gone[@]} -gt 0 ]] || { log_error "pacman cannot remove this choice"; exit 3; }
+    hit="$(printf '%s\n' "${gone[@]}" | grep -xFf <(grep -v '^#' "${DATA_DIR}/protected.txt") || true)"
+    # A chosen kernel is on the protected list too, and may go
+    for pkg in "${kernels[@]}"; do hit="$(grep -vxF -- "${pkg}" <<< "${hit}" || true)"; done
+    if [[ -n "${hit}" ]]; then
+        log_error "Refused, these belong to the core of the system: ${hit//$'\n'/ }"
+        exit 3
+    fi
+
+    mapfile -t units < <(enabled_units "${gone[@]}")
+    for unit in "${units[@]}"; do systemctl disable --now "${unit}" || true; done
+    log_section "Removing ${CYAN}${#gone[@]}${RESET} packages"
+    if ! pacman -Rns --noconfirm -- "${present[@]}"; then
+        for unit in "${units[@]}"; do systemctl enable --now "${unit}" || true; done
+        log_error "pacman stopped: nothing was removed"
+        exit 4
+    fi
+
+    install -dm755 "${STATE_DIR}"
+    for unit in "${units[@]}"; do line_add "${STATE_FILE}" "unit:${unit}"; done
+    for pkg in "${present[@]}"; do
+        line_add "${STATE_FILE}" "pkg:${pkg}"
+        if grep -qxF -- "${pkg}" "${DATA_DIR}/optional.txt"; then line_add "${AUDIT_RECORD}" "${pkg}"; fi
+        if [[ "${pkg}" == "${CURSOR_PACKAGE}" ]]; then cursor_fallback; fi
+    done
+    if [[ ${#kernels[@]} -gt 0 ]]; then update_grub; fi
+}
+
+install_pkgs() {
+    check_allowed recorded "$@"
+    local found=() missing=() pkg unit
+    pacman -Sy
+    for pkg in "$@"; do
+        if pacman -Si -- "${pkg}" >/dev/null 2>&1; then found+=("${pkg}"); else missing+=("${pkg}"); fi
+    done
+    if [[ ${#missing[@]} -gt 0 ]]; then log_warn "Not in your repositories: ${missing[*]}"; fi
+    [[ ${#found[@]} -gt 0 ]] || { log_error "Nothing to install"; exit 4; }
+    # Together with the system update: Arch does not support installing against newer databases without it
+    log_section "Installing ${CYAN}${#found[@]}${RESET} packages"
+    pacman -Su --needed --noconfirm -- "${found[@]}"
+    for pkg in "${found[@]}"; do
+        line_del "${STATE_FILE}" "pkg:${pkg}"
+        line_del "${AUDIT_RECORD}" "${pkg}"
+    done
+    for pkg in "${found[@]}"; do
+        if grep -qxF -- "${pkg}" /usr/lib/modules/*/pkgbase; then update_grub; break; fi
+    done
+    [[ -f "${STATE_FILE}" ]] || return 0
+    while read -r unit; do
+        if [[ -e "/usr/lib/systemd/system/${unit}" ]]; then
+            systemctl enable --now "${unit}" || true
+            line_del "${STATE_FILE}" "unit:${unit}"
+        fi
+    done < <(sed -n 's/^unit://p' "${STATE_FILE}")
+}
+#####################################################################
+# Main
+#####################################################################
+main() {
+    local cmd="${1:-}"
+    shift || true
+    case "${cmd}" in
+        remove)  remove_pkgs "$@" ;;
+        install) install_pkgs "$@" ;;
+        *) log_error "Unknown command: ${cmd:-none}"; exit 2 ;;
+    esac
+    log_success "$(basename "$0") done"
+}
+
+main "$@"

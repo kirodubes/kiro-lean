@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Kiro Lean
+GenericName=Remove apps you do not need
+Comment=Make Kiro lean with one click, or choose which apps stay
+Exec=kiro-lean
+Icon=kiro-lean
+Terminal=false
+Type=Application
+Categories=Settings;System;X-Kiro-Apps;
+Keywords=lean;remove;uninstall;apps;clean;space;

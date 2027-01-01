@@ -1,0 +1,163 @@
+"""python3 -m unittest discover tests, from the repo folder. Nothing on the system is changed."""
+
+import importlib.util
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "usr/share/kiro-lean"))
+os.environ["KLN_LANGUAGE"] = "en"
+
+import kln_home  # noqa: E402
+import kln_packages as kp  # noqa: E402
+
+BUILDER = Path.home() / "KIRO-ISO-CALAMARES/kiro-iso-builder"
+
+
+class Lists(unittest.TestCase):
+    """The generated lists."""
+
+    def test_nothing_is_both_offered_and_protected(self):
+        self.assertFalse(kp.offered() & kp.protected())
+
+    def test_lean_is_offered(self):
+        self.assertTrue(set(kp.lean_names()) <= kp.offered())
+
+    def test_never_offered(self):
+        self.assertFalse(kp.offered() & {"archlinux-logout", "kiro-keybindings", "variety", "adw-gtk-theme",
+                                         "kiro-lean", "linux-cachyos", "pacman", "sddm-git"})
+
+    def test_titles_are_translatable(self):
+        self.assertTrue({t for t, _p in kp.categories()} <= set(kp.TITLES))
+
+    @unittest.skipUnless(BUILDER.is_dir(), "needs the Kiro ISO Builder source")
+    def test_lean_is_the_builders_lean(self):
+        spec = importlib.util.spec_from_file_location("gen", REPO / "gen-lists.py")
+        gen = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gen)
+        keep, _editions = gen.builder_lean()
+        optional = {p for p, tier in gen.tiers(gen.KIRO_LIST).items() if tier == "3"}
+        lean = {line.split()[0] for line in kp._lines(kp.DATA / "lean.txt") if not line.startswith("#")}
+        self.assertEqual(lean, optional - keep)
+
+
+class Plans(unittest.TestCase):
+    """make_plan with pacman's answers played back."""
+
+    def plan(self, names, answers, database, kernels=None):
+        with mock.patch.object(kp, "_print_removal", side_effect=answers), \
+                mock.patch.object(kp, "kernels", return_value=kernels or {}):
+            return kp.make_plan(names, {n: (size, "") for n, size in database.items()})
+
+    def test_needed_app_stays(self):
+        text = ":: removing tuned-ppd breaks dependency 'tuned-ppd' required by caelestia-shell\n"
+        plan = self.plan(["tuned-ppd", "gimp"], [(1, "", text), (0, "gimp\nbabl\n", "")],
+                         {"tuned-ppd": 1, "gimp": 10, "babl": 5})
+        self.assertEqual((plan.remove, plan.along, plan.size), (["gimp"], ["babl"], 15))
+        self.assertIn("tuned-ppd", plan.kept)
+
+    def test_core_package_blocks_only_its_app(self):
+        plan = self.plan(["gimp", "peek"],
+                         [(0, "gimp\npeek\nsddm-git\n", ""), (0, "gimp\n", ""), (0, "peek\nsddm-git\n", ""),
+                          (0, "gimp\n", "")], {"gimp": 1, "peek": 1, "sddm-git": 1})
+        self.assertEqual(plan.remove, ["gimp"])
+        self.assertIn("peek", plan.kept)
+
+    def test_unknown_name_is_ignored(self):
+        self.assertEqual(self.plan(["pacman", "sddm-git"], [], {"pacman": 1, "sddm-git": 1}).remove, [])
+
+    def test_unclear_answer_stops(self):
+        with self.assertRaises(kp.PlanError):
+            self.plan(["gimp"], [(1, "", "error: something else")], {"gimp": 1})
+
+    def test_kernel_goes_with_its_headers(self):
+        names = {"linux-cachyos": 5, "linux-cachyos-headers": 2, "linux-lts": 5}
+        plan = self.plan(["linux-cachyos", "linux-lts"], [(0, "linux-cachyos\nlinux-cachyos-headers\n", "")], names,
+                         {"linux-cachyos": "", "linux-lts": "Running now"})
+        self.assertEqual(plan.remove, ["linux-cachyos", "linux-cachyos-headers"])
+
+
+class Kernels(unittest.TestCase):
+    """Which kernels may go."""
+
+    def look(self, release, installed):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, kernel in installed.items():
+                (Path(tmp) / name).mkdir()
+                (Path(tmp) / name / "pkgbase").write_text(kernel + "\n")
+            with mock.patch.object(kp, "MODULES", Path(tmp)), mock.patch.object(kp, "LIMINE", ()), \
+                    mock.patch.object(kp.os, "uname", return_value=mock.Mock(release=release)):
+                return kp.kernels(dict.fromkeys(installed.values()))
+
+    def test_running_stays(self):
+        found = self.look("1-lts", {"1-lts": "linux-lts", "2": "linux"})
+        self.assertEqual(found["linux"], "")
+        self.assertTrue(found["linux-lts"])
+
+    def test_updated_running_kernel_locks_all(self):
+        self.assertTrue(all(self.look("0-old", {"1-lts": "linux-lts", "2": "linux"}).values()))
+
+
+class Files(unittest.TestCase):
+    """Choice files and the settings backup."""
+
+    def test_choice_round_trip_and_streamline(self):
+        database = {"gimp": (1, ""), "peek": (1, "")}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "choice.txt"
+            path.write_text(kp.choice_text(["peek", "gimp"]))
+            self.assertEqual(kp.read_choice(path, database), (["gimp", "peek"], 0))
+            path.write_text("# Streamline package list\n\ngimp\npacman\n--root=/x\ninkscape\n")
+            self.assertEqual(kp.read_choice(path, database), (["gimp"], 3))
+            path.write_text("")
+            self.assertEqual(kp.read_choice(path, database), ([], 0))
+
+    def test_settings_go_and_come_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home / ".config/GIMP/3.0").mkdir(parents=True)
+            (home / ".config/GIMP/3.0/gimprc").write_text("mine")
+            with mock.patch.object(kln_home, "HOME", home), \
+                    mock.patch.object(kln_home, "BACKUP", home / ".config/kiro-lean/backup"), \
+                    mock.patch.object(kln_home, "_running", return_value=set()):
+                folder, left = kln_home.back_up(["gimp"])
+                self.assertEqual(left, [])
+                self.assertFalse((home / ".config/GIMP").exists())
+                self.assertTrue((folder / "gimp/.config/GIMP/3.0/gimprc").is_file())
+                self.assertEqual(kln_home.put_back(["gimp"]), ["gimp"])
+                self.assertEqual((home / ".config/GIMP/3.0/gimprc").read_text(), "mine")
+                self.assertFalse(folder.exists())
+
+    def test_open_app_keeps_its_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home / ".config/chromium").mkdir(parents=True)
+            with mock.patch.object(kln_home, "HOME", home), \
+                    mock.patch.object(kln_home, "BACKUP", home / "backup"), \
+                    mock.patch.object(kln_home, "_running", return_value={"chromium"}):
+                self.assertEqual(kln_home.back_up(["chromium"]), (None, ["chromium"]))
+
+
+class Helper(unittest.TestCase):
+    """The root helper refuses before it does anything; run here as a normal user."""
+
+    def refuses(self, *args):
+        result = subprocess.run([REPO / "usr/lib/kiro-lean/kln-helper", *args], capture_output=True, text=True,
+                                check=False)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
+    def test_refuses(self):
+        for args in (("remove", "pacman"), ("remove", "gimp", "sddm-git"), ("remove", "--root=/tmp"), ("remove",),
+                     ("install", "pacman"), ("upgrade",), (), ("remove", "### Fonts"),
+                     ("remove", (Path("/usr/lib/modules") / os.uname().release / "pkgbase").read_text().strip())):
+            with self.subTest(args=args):
+                self.refuses(*args)
+
+
+if __name__ == "__main__":
+    unittest.main()

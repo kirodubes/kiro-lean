@@ -1,0 +1,39 @@
+# Kiro Lean
+
+Make an installed Kiro or KiroTux system lean with one click, or choose yourself which apps stay.
+
+## What it does
+
+- **Lean**: one button. Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay, the extra apps go.
+  It is the same choice as *Lean* in the Kiro ISO Builder.
+- **Customize**: every optional app with its description and size. Untick what you do not need. Kernels are in the list
+  too: an extra kernel goes together with its headers. The kernel that is running always stays.
+- **Save my choice / Import a choice**: a plain text file with one package name per line, for your next installation.
+  Streamline profiles from ArchLinux Tweak Tool work too. Kernels are not in the file.
+- **Put back**: reinstalls what you removed and turns its services on again.
+
+## What it does not do
+
+- It never removes anything before you have seen the full list, including the packages that go along.
+- It never offers the core of the system, and it refuses a removal that would take a part of the core with it.
+- It does not touch your files. Your own settings stay in your home folder. If you tick it, the settings of well-known
+  apps (browsers, GIMP, OBS Studio and others) move to `~/.config/kiro-lean/backup/<date>/`, and come back when you put
+  the app back. System-wide settings of a removed app in `/etc` do go.
+
+## Which systems
+
+Kiro, every KiroTux edition, and the ISOs you build with the Kiro ISO Builder. Not Kiro-NixOS: it has no pacman.
+
+## Install
+
+```
+sudo pacman -S kiro-lean
+```
+
+It is in `nemesis_repo`, which every Kiro system has. Start it from the menu or with `kiro-lean`.
+
+## How it works
+
+The window runs as your user. Removing and installing goes through `/usr/lib/kiro-lean/kln-helper`, which asks for your
+password and accepts only the packages in `/usr/share/kiro-lean/data/optional.txt`, plus a kernel that is not running.
+What was removed is written in `/var/lib/kiro-lean/removed`.

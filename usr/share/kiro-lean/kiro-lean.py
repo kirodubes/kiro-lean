@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Kiro Lean: make an installed Kiro or KiroTux lean."""
+
+# ── Force Python UTF-8 mode on a non-UTF-8 locale ─────────────────────────
+# Never crash on a non-UTF-8 system locale (e.g. latin-1 fr_BE). Under such a
+# locale Python encodes stdout and subprocess output with latin-1, so any
+# non-ASCII glyph raises a Unicode error. UTF-8 mode forces UTF-8 regardless of
+# LANG. Re-exec only when the locale's encoding is not UTF-8 — a normal UTF-8
+# desktop is left untouched; the guard is loop-safe (the re-exec'd process is
+# UTF-8 already).
+import codecs
+import os
+import sys
+
+if codecs.lookup(sys.getfilesystemencoding()).name != "utf-8":
+    os.environ["PYTHONUTF8"] = "1"
+    os.execv(sys.executable, [sys.executable, "-X", "utf8", *sys.argv])
+
+# Spawned shells inherit our locale; if it is not UTF-8 their output renders as
+# mojibake. Keep the user's locale when it is already UTF-8, otherwise fall back
+# to C.UTF-8 so child output stays readable.
+_cur_locale = os.environ.get("LC_ALL") or os.environ.get("LC_CTYPE") or os.environ.get("LANG") or ""
+if "utf-8" not in _cur_locale.lower() and "utf8" not in _cur_locale.lower():
+    os.environ["LANG"] = "C.UTF-8"
+    os.environ["LC_ALL"] = "C.UTF-8"
+
+# The theme goes in through GTK_THEME before GTK opens the display, as in archlinux-tweak-tool: set later,
+# gresource themes (Arc) never load and the window stays light while the desktop is dark
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kln_theme  # noqa: E402
+
+kln_theme.apply()
+
+import gi  # noqa: E402
+
+gi.require_version("Gtk", "4.0")
+from gi.repository import GLib, Gtk  # noqa: E402
+
+DEFAULT_WIDTH = 900
+DEFAULT_HEIGHT = 760
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE_DIR)
+
+import kln_config  # noqa: E402
+import kln_gui  # noqa: E402
+import log  # noqa: E402
+
+
+class LeanApp(Gtk.Application):
+    """GTK4 application entry point for kiro-lean."""
+
+    def __init__(self):
+        # without this the window class is "python3" and panels show a generic icon
+        GLib.set_prgname("kiro-lean")
+        Gtk.Window.set_default_icon_name("kiro-lean")
+        super().__init__(application_id="com.kiro.kiro-lean")
+        self.connect("activate", self.on_activate)
+
+    def on_activate(self, _app):
+        # A second launch activates this running instance again: raise its window, don't add a second one
+        window = self.get_active_window() or Main(self)
+        window.present()
+
+
+class Main(Gtk.ApplicationWindow):
+    """Main application window."""
+
+    def __init__(self, app):
+        super().__init__(application=app, title="Kiro Lean")
+        self.working = False
+        self._prefs = kln_config.load_prefs()
+        w = max(self._prefs.get("window_width", 0), DEFAULT_WIDTH)
+        h = max(self._prefs.get("window_height", 0), DEFAULT_HEIGHT)
+        self.set_default_size(w, h)
+        self.connect("close-request", self._on_close)
+        self._load_css()
+        self._build_headerbar()
+        self.set_child(kln_gui.Body(self))
+        log.log_timing("GUI built")
+
+    def _build_headerbar(self):
+        header = Gtk.HeaderBar()
+        header.set_show_title_buttons(True)
+        self.set_titlebar(header)
+
+    def _load_css(self):
+        css_path = os.path.join(BASE_DIR, "kln.css")
+        if not os.path.isfile(css_path):
+            return
+        provider = Gtk.CssProvider()
+        provider.load_from_path(css_path)
+        Gtk.StyleContext.add_provider_for_display(
+            self.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
+
+    def _on_close(self, _window):
+        # pacman goes on without the window, but the settings backup after it would be skipped
+        if self.working:
+            return True
+        w, h = self.get_default_size()
+        kln_config.update_prefs({"window_width": w, "window_height": h})
+        return False
+
+
+def main():
+    """Parse the debug flags and run the application."""
+    if "--debug" in sys.argv:
+        log.DEBUG = True
+    if "--dev" in sys.argv:
+        log.DEV = True
+    log.log_section("Kiro Lean")
+    app = LeanApp()
+    app.run(None)
+
+
+if __name__ == "__main__":
+    main()
