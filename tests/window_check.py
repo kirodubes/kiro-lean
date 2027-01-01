@@ -142,6 +142,11 @@ settle(0.2)
 check("no browser to choose", len(windows()) == 1)
 close_all()
 
+body._show_summaries()
+settle(0.2)
+check("no list of summaries", len(windows()) == 1 and len(kln_summary.everything()) == 1)
+close_all()
+
 # Put back: a missing repository, then the real thing
 body._select_back()
 state["repos"] = {"chaotic-aur": ["gimp"]}
@@ -157,6 +162,7 @@ body._put_back()
 settle(until=lambda: not window.working)
 settle(0.3)
 check("no window after Put back", len(windows()) == 1)
+check("no link to the previous summary", "../" in kln_summary.latest().read_text())
 check("hidden menu entries stayed", not kln_home.hidden_entries())
 close_all()
 

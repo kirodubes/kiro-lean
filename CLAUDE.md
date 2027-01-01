@@ -22,8 +22,6 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
 - **Busy pacman:** the helper waits up to 60 s before it touches a service; `pamac-tray` locks pacman right after login.
 - **Every click gets a clear answer** (Erik, 2027-01-01): nothing left to remove opens the `Answer` window, as does the end of every job. Put back is one list
   for all removals; "Everything" and "Back to lean" only set its ticks.
-- **Personal list** (Erik, 2027-01-01): Ctrl + click on Ultra lean uses `~/.config/kiro-lean/my-choice.txt` when it exists, else the list
-  in the package, `data/my-choice.txt` (Erik makes it, we copy it in). Ctrl + click on Save my choice writes the first. Not mentioned in the app, the README or the news. Same checks as every removal.
 - **Root work:** only `usr/lib/kiro-lean/kln-helper` (`remove`, `install`). It repeats the checks of `kln_packages.py`; change
   both together.
 - **Kernels:** the running kernel always stays. Running kernel unknown (updated, not restarted): all stay. The

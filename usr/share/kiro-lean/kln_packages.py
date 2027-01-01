@@ -24,7 +24,6 @@ TITLES = (
     N_("Desktop extras"), N_("AI tools"), N_("Kiro tools"), N_("KiroTux Plasma settings"), N_("Apps of your desktop"),
 )
 
-# A choice file with a fixed place, made with Ctrl + click on Save my choice; without it the list that comes with the app
 PERSONAL = Path.home() / ".config/kiro-lean/my-choice.txt"
 PERSONAL_SHIPPED = DATA / "my-choice.txt"
 MODULES = Path("/usr/lib/modules")
@@ -294,7 +293,7 @@ def read_choice(path, database=None):
 
 
 def read_personal(database):
-    """What the personal list (Ctrl + click on Ultra lean) removes here, or None without such a list."""
+    """The packages of the stored choice that may go here, or None without one."""
     lines = _lines(PERSONAL) or _lines(PERSONAL_SHIPPED)
     if not lines:
         return None

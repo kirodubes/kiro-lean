@@ -5,6 +5,7 @@ Same look as the build summary of the Kiro ISO Builder. No computer name in it: 
 
 import datetime
 import html
+import re
 from pathlib import Path
 
 import kln_i18n
@@ -59,7 +60,15 @@ def _part(title, rows, note="", css="", folded=False):
     return f'<section class="{css}"><h2>{head}</h2>{text}{_table(rows)}</section>'
 
 
-def _page(title, tiles, parts, closing):
+def _previous(job):
+    """A link to the summary before this one, or nothing."""
+    older = sorted(p for p in LOGS.glob("*/summary.html") if p.parent.name < job.name)
+    if not older:
+        return ""
+    return f'<a href="../{older[-1].parent.name}/summary.html">{html.escape(_("Previous summary"))}</a> · '
+
+
+def _page(job, title, tiles, parts, closing):
     now = datetime.datetime.now()
     boxes = "".join(f'<div class="tile"><b>{html.escape(str(value))}</b>{html.escape(name)}</div>' for name, value in tiles)
     lang = (kln_i18n.ACTIVE or kln_i18n.SYSTEM).replace("_", "-")
@@ -67,8 +76,8 @@ def _page(title, tiles, parts, closing):
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             f"<title>Kiro Lean: {html.escape(title)}</title><style>{_CSS}</style></head><body><main>"
             f'<h1>{html.escape(title)}</h1><div class="sub">Kiro Lean · {now:%Y-%m-%d %H:%M}</div>'
-            f'<div class="tiles">{boxes}</div>{"".join(parts)}<footer>{html.escape(closing)} '
-            f'<a href="{OUTPUT}">{html.escape(_("Complete output"))}</a></footer></main></body></html>\n')
+            f'<div class="tiles">{boxes}</div>{"".join(parts)}<footer>{html.escape(closing)}<br>'
+            f'{_previous(job)}<a href="{OUTPUT}">{html.escape(_("Complete output"))}</a></footer></main></body></html>\n')
 
 
 def new_job(command):
@@ -82,6 +91,23 @@ def _save(page, job):
     path = job / "summary.html"
     path.write_text(page, encoding="utf-8")
     return path
+
+
+def everything():
+    """[(page, when, what)] of all summaries, newest first; what is the title and the numbers of the page itself."""
+    out = []
+    for path in sorted(LOGS.glob("*/summary.html"), reverse=True):
+        try:
+            when = datetime.datetime.strptime(path.parent.name[:19], "%Y-%m-%d_%H-%M-%S")
+            text = path.read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            continue
+        title = re.search(r"<h1>(.*?)</h1>", text, re.S)
+        tiles = re.findall(r'<div class="tile"><b>(.*?)</b>(.*?)</div>', text, re.S)
+        # The package counts say little in a list
+        parts = [title.group(1) if title else "", *(f"{number} {name}" for number, name in tiles[:-2])]
+        out.append((path, f"{when:%Y-%m-%d %H:%M}", html.unescape(" · ".join(part for part in parts if part))))
+    return out
 
 
 def latest():
@@ -111,7 +137,7 @@ def write_removal(job, plan, before, after, entries, backup):
     ]
     tiles = [(_("freed"), kln_packages.human(freed)), (_("apps removed"), len(chosen)),
              (_("packages before"), len(before)), (_("packages now"), len(after))]
-    return _save(_page(_("What was removed"), tiles, parts,
+    return _save(_page(job, _("What was removed"), tiles, parts,
                        _("Do you miss something? Open Kiro Lean, Put back.")), job)
 
 
@@ -126,4 +152,4 @@ def write_return(job, names, before, after, restored):
         _part(_("Your own settings are back too"), [(p, "", "") for p in restored]),
     ]
     tiles = [(_("apps back"), len(back)), (_("packages before"), len(before)), (_("packages now"), len(after))]
-    return _save(_page(_("What came back"), tiles, parts, _("Your system was updated at the same time.")), job)
+    return _save(_page(job, _("What came back"), tiles, parts, _("Your system was updated at the same time.")), job)

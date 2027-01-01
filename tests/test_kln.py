@@ -132,7 +132,7 @@ class Kernels(unittest.TestCase):
 
 
 class Personal(unittest.TestCase):
-    """The personal list behind Ctrl + click."""
+    """A stored choice keeps to the same rules."""
 
     def test_only_what_may_go(self):
         database = dict.fromkeys(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium"], (1, ""))

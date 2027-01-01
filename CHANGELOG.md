@@ -20,7 +20,7 @@
 - On a lean system the button checks again, and a window says that everything was cleaned already.
 - When a job is done, a window says so and offers to open the summary.
 - A summary after every removal and every Put back: a web page with what went or came back, the space it freed and what
-  stayed and why. "Last summary" on the first page opens it again. Without a web browser the app offers
+  stayed and why. "Summaries" on the first page lists them all, and every page links to the one before it. Without a web browser the app offers
   to install one: Firefox, Brave, Chromium or Vivaldi.
 - In 14 languages.
 - Every job has its own folder in `~/.config/kiro-lean/logs/` with the complete output, also when it failed or was

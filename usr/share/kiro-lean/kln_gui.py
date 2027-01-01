@@ -297,6 +297,30 @@ class ChooseBrowser(Gtk.Window):
         box.append(buttons)
 
 
+class Summaries(Gtk.Window):
+    """Every summary that was saved, newest first."""
+
+    def __init__(self, parent, pages, on_open):
+        super().__init__(title=_("Summaries"), transient_for=parent, modal=True, default_width=620, default_height=460)
+        box = _margins(_vbox(12), 18)
+        self.set_child(box)
+        box.append(_label(_("What Kiro Lean did on this system"), "kln-title"))
+        rows = _vbox(10)
+        for path, when, what in pages:
+            row = _hbox(12)
+            text = _vbox(0)
+            text.set_hexpand(True)
+            text.append(_label(when))
+            text.append(_label(what, "info-label"))
+            row.append(text)
+            row.append(_button(_("Open"), lambda page=path: (self.close(), on_open(page))))
+            rows.append(row)
+        box.append(_scrolled(rows))
+        close = _button(_("Close"), self.close)
+        close.set_halign(Gtk.Align.END)
+        box.append(close)
+
+
 class Answer(Gtk.Window):
     """An answer that cannot be missed: after a job, and after a click with nothing left to remove."""
 
@@ -417,7 +441,7 @@ class Body(Gtk.Box):
         self._lean_back.set_visible(False)
         row.append(self._lean_back)
         row.append(_button(_("Choose yourself"), lambda: self._stack.set_visible_child_name("customize")))
-        self._summary_button = _button(_("Last summary"), self._open_summary)
+        self._summary_button = _button(_("Summaries"), self._show_summaries)
         row.append(self._summary_button)
         row.append(_button(_("How does it work?"), lambda: self._stack.set_visible_child_name("help")))
         page.append(row)
@@ -691,8 +715,11 @@ class Body(Gtk.Box):
 
     # ── Jobs ──────────────────────────────────────────────────────────────
 
-    def _open_summary(self):
-        path = kln_summary.latest()
+    def _show_summaries(self):
+        Summaries(self._window, kln_summary.everything(), self._open_summary).present()
+
+    def _open_summary(self, path=None):
+        path = path or kln_summary.latest()
         if not path:
             return
         if kln_packages.has_browser():
