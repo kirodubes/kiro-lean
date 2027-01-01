@@ -28,7 +28,7 @@ _FUNDING = [
 _BROWSERS = ("firefox", "chromium", "brave", "librewolf", "vivaldi", "opera", "google-chrome-stable", "falkon",
              "qutebrowser", "epiphany", "thorium-browser")
 
-def _open_url(_parent, url):
+def open_url(url):
     # Not Gtk.UriLauncher: it asks the xdg-desktop-portal, which in a bare X11 WM session often has no working
     # OpenURI backend, and then nothing opens and nothing is reported (2026-12-17, Get Premium on Ko-fi on awesome).
     try:
@@ -123,7 +123,7 @@ def _show_support_dialog(window):
         content.append(label)
         content.append(sub)
         btn.set_child(content)
-        btn.connect("clicked", lambda _w, u=url: _open_url(dlg, u))
+        btn.connect("clicked", lambda _w, u=url: open_url(u))
         box.append(btn)
 
     close = Gtk.Button(label=_("Close"))

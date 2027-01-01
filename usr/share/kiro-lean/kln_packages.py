@@ -24,6 +24,8 @@ TITLES = (
     N_("Desktop extras"), N_("AI tools"), N_("Kiro tools"), N_("KiroTux Plasma settings"), N_("Apps of your desktop"),
 )
 
+# A choice file with a fixed place; made with Ctrl + click on Save my choice
+PERSONAL = Path.home() / ".config/kiro-lean/my-choice.txt"
 MODULES = Path("/usr/lib/modules")
 # What belongs to one kernel and goes with it
 KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
@@ -168,9 +170,18 @@ def _is_browser(path):
             and keys.get("NoDisplay", "").lower() != "true" and keys.get("Hidden", "").lower() != "true")
 
 
+def _browsers():
+    return [path for folder in _menu_folders() for path in folder.glob("**/*.desktop") if _is_browser(path)]
+
+
+def has_browser():
+    """True when a web browser is installed, from any source."""
+    return bool(_browsers())
+
+
 def takes_last_browser(packages):
     """True when there is a web browser now, from any source, and none after these packages are gone."""
-    browsers = [path for folder in _menu_folders() for path in folder.glob("**/*.desktop") if _is_browser(path)]
+    browsers = _browsers()
     if not browsers:
         return False
     going, names = set(packages), set()
@@ -279,6 +290,15 @@ def read_choice(path, database=None):
     allowed = offered()
     good = [n for n in names if _NAME.match(n) and n in allowed and n in database]
     return good, len(names) - len(good)
+
+
+def read_personal(database):
+    """What the personal list (Ctrl + click on Ultra lean) removes here, or None without such a list."""
+    lines = _lines(PERSONAL)
+    if not lines:
+        return None
+    spare = {name for name, stays in kernels(database).items() if not stays}
+    return [line for line in lines if line in database and (line in spare or line in offered())]
 
 
 def human(size):

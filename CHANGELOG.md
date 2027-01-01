@@ -18,6 +18,11 @@
 - An extra kernel can go together with its headers; the boot menu follows with systemd-boot, GRUB and Limine.
 - Premium apps are never removed, not even along with another app.
 - On a lean system the button checks again, and a window says that everything was cleaned already.
+- A summary after every removal and every Put back: a web page with what went or came back, the space it freed and what
+  stayed and why. "Last summary" on the first page opens it again. Without a web browser the app offers
+  to install one: Firefox, Brave, Chromium or Vivaldi.
+- Every job has its own folder in `~/.config/kiro-lean/logs/` with the complete output, also when it failed or was
+  cancelled.
 - A Help page with the questions people ask, and the first page says in one sentence what the app is for.
 - The status line shows which app is being downloaded, removed or installed, and that the last part can take minutes.
 - Ultra lean also hides "YAD settings" and "Icon Browser".

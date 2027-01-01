@@ -8,12 +8,13 @@ import threading
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gio, GLib, Gtk, Pango
+from gi.repository import Gdk, Gio, GLib, Gtk, Pango
 
 import kln_header
 import kln_help
 import kln_home
 import kln_packages
+import kln_summary
 import log
 from kln_i18n import _, ngettext
 from kln_spinner import Spinner, to_window
@@ -23,6 +24,8 @@ HELPER = "/usr/lib/kiro-lean/kln-helper"
 DOWNLOADING = re.compile(r"^ ?(\S+) downloading\.\.\.")
 WORKING = re.compile(r"^(?:removing|installing|upgrading|reinstalling|downgrading) (\S+?)\.\.\.")
 FINISHING = ":: Running post-transaction hooks"
+# Offered when there is none left; all four are in optional.txt, so the helper may install them
+BROWSERS = {"firefox": "Firefox", "brave-bin": "Brave", "chromium": "Chromium", "vivaldi": "Vivaldi"}
 TWEAK_TOOL = "archlinux-tweak-tool"
 CURSOR = "bibata-cursor-theme"
 # pkexec's own exit codes: the password window was closed, or the password was wrong
@@ -68,6 +71,12 @@ def _scrolled(child):
 def _clear(box):
     while box.get_first_child():
         box.remove(box.get_first_child())
+
+
+def _ctrl(widget):
+    """Ctrl is held down."""
+    state = widget.get_display().get_default_seat().get_keyboard().get_modifier_state()
+    return bool(state & Gdk.ModifierType.CONTROL_MASK)
 
 
 def _apps(count):
@@ -258,6 +267,34 @@ class MissingRepos(Gtk.Window):
         self.close()
 
 
+class ChooseBrowser(Gtk.Window):
+    """The summary is a web page: without a browser, offer to install one."""
+
+    def __init__(self, parent, on_choice):
+        super().__init__(title=_("No web browser"), transient_for=parent, modal=True, default_width=460)
+        box = _margins(_vbox(12), 20)
+        self.set_child(box)
+        box.append(_label(_("Which web browser do you want?"), "kln-title"))
+        box.append(_label(_("There is no web browser on this system, and the summary is a web page. Choose one to install; "
+                            "the summary opens when it is ready.")))
+        first, self._checks = None, {}
+        for package, name in BROWSERS.items():
+            check = Gtk.CheckButton(label=name, group=first, active=first is None)
+            first = first or check
+            self._checks[package] = check
+            box.append(check)
+        buttons = _hbox()
+        buttons.set_halign(Gtk.Align.END)
+
+        def install():
+            self.close()
+            on_choice(next(p for p, check in self._checks.items() if check.get_active()))
+
+        buttons.append(_button(_("Cancel"), self.close))
+        buttons.append(_button(_("Install"), install, "suggested-action"))
+        box.append(buttons)
+
+
 class AlreadyDone(Gtk.Window):
     """A click with nothing left to remove gets an answer that cannot be missed."""
 
@@ -361,7 +398,7 @@ class Body(Gtk.Box):
         page = _margins(_vbox(26), 24)
         page.set_valign(Gtk.Align.CENTER)
         self._lean = Level("kiro-lean", _("Make it lean"), lambda: self._make(self._lean, self._with_spare))
-        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), lambda: self._make(self._ultra, hide=True))
+        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), self._make_ultra)
         page.append(_label(_("Found your favorite apps? Remove the rest, and put them back whenever you like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
@@ -374,6 +411,8 @@ class Body(Gtk.Box):
         self._lean_back.set_visible(False)
         row.append(self._lean_back)
         row.append(_button(_("Choose yourself"), lambda: self._stack.set_visible_child_name("customize")))
+        self._summary_button = _button(_("Last summary"), self._open_summary)
+        row.append(self._summary_button)
         row.append(_button(_("How does it work?"), lambda: self._stack.set_visible_child_name("help")))
         page.append(row)
         return _scrolled(page)
@@ -425,8 +464,11 @@ class Body(Gtk.Box):
         self._spinner = Spinner()
         self._status = _label(hexpand=True)
         self._details = Gtk.ToggleButton(label=_("Details"))
+        self._report = _button(_("Open summary"), self._open_summary)
+        self._report.set_visible(False)
         row.append(self._spinner)
         row.append(self._status)
+        row.append(self._report)
         row.append(self._details)
         self._progress = Gtk.ProgressBar()
         self._output = Gtk.TextView(editable=False, monospace=True, cursor_visible=False,
@@ -508,9 +550,30 @@ class Body(Gtk.Box):
         self._ultra.show_plan(ultra, _("Only your desktop and the core of the system stay. No browser, no Bluetooth."),
                               _("This system is ultra lean"), _("Yes, this system is ultra lean now"))
         self._lean_back.set_visible(bool(gone) or hidden)
+        self._summary_button.set_visible(kln_summary.latest() is not None)
         self._answer(self._lean, _("This system is lean"), len(gone))
         self._answer(self._ultra, _("This system is ultra lean"), len(gone))
         log.log_timing("Lists shown")
+
+    def _make_ultra(self):
+        names = kln_packages.read_personal(self._database) if _ctrl(self) else None
+        if names is None:
+            self._make(self._ultra, hide=True)
+            return
+
+        def done(plan):
+            entries = list(kln_home.menu_entries().values())
+            if isinstance(plan, str):
+                self._say(plan)
+            elif plan.remove:
+                self._confirm(plan, entries=entries)
+            else:
+                kln_home.hide_entries()
+                AlreadyDone(self._window, self._ultra.icon, _("Nothing left to remove"),
+                            [_("Everything was cleaned already.")], None).present()
+                self.refresh()
+
+        _in_thread(lambda: self._plan(names, self._database), done)
 
     def _make(self, level, with_spare=None, hide=False):
         if level.plan and level.plan.remove:
@@ -579,6 +642,13 @@ class Body(Gtk.Box):
 
     def _save(self):
         names = self._choice()
+        if _ctrl(self):
+            kernels = [p for p in self._apps.names(True) + list(self._back.checks) if p not in kln_packages.offered()]
+            kln_packages.PERSONAL.parent.mkdir(parents=True, exist_ok=True)
+            kln_packages.PERSONAL.write_text(kln_packages.choice_text(names + kernels), encoding="utf-8")
+            self._say(_("Saved in {path}. Keep a copy on another disk for your next installation.").format(
+                path=kln_packages.PERSONAL))
+            return
 
         def write(path):
             try:
@@ -614,11 +684,21 @@ class Body(Gtk.Box):
 
     # ── Jobs ──────────────────────────────────────────────────────────────
 
-    def _say(self, text, working=False):
+    def _open_summary(self):
+        path = kln_summary.latest()
+        if not path:
+            return
+        if kln_packages.has_browser():
+            kln_header.open_url(path.as_uri())
+        else:
+            ChooseBrowser(self._window, lambda package: self._install_checked([package], then=path)).present()
+
+    def _say(self, text, working=False, report=False):
         self._panel_box.set_visible(True)
         self._spinner.set_spinning(working)
         self._progress.set_visible(working)
         self._status.set_label(text)
+        self._report.set_visible(report)
         self._details.set_visible(self._output.get_buffer().get_char_count() > 0)
 
     def _remove_choice(self):
@@ -659,11 +739,11 @@ class Body(Gtk.Box):
             self._lean.asked = self._ultra.asked = True
             if CURSOR in plan.remove:
                 kln_home.cursor_fallback()
-            if hide:
-                hidden = len(kln_home.hide_entries())
-                if hidden:
-                    notes.append(ngettext("{count} menu entry hidden.", "{count} menu entries hidden.",
-                                          hidden).format(count=hidden))
+            hidden = kln_home.hide_entries() if hide else []
+            if hidden:
+                notes.append(ngettext("{count} menu entry hidden.", "{count} menu entries hidden.",
+                                      len(hidden)).format(count=len(hidden)))
+            folder = None
             if backup:
                 folder, left = kln_home.back_up(backup)
                 if folder:
@@ -671,7 +751,10 @@ class Body(Gtk.Box):
                 if left:
                     notes.append(_("Settings left in place, the app was still open or a file could not be moved: "
                                    "{apps}.").format(apps=", ".join(left)))
+            kln_summary.write_removal(self._job_folder, plan, before, kln_packages.installed(), hidden, folder)
             return " ".join(notes)
+
+        before = self._database
 
         self._run("remove", plan.remove, len(plan.remove) + len(plan.along), _("Removing the apps…"), after)
 
@@ -685,24 +768,34 @@ class Body(Gtk.Box):
             if not names:
                 self.refresh()
                 return
+        self._install_checked(names)
+
+    def _install_checked(self, names, then=None):
+        """Install names when their repositories are active; then is a page to open after it."""
         missing = kln_packages.missing_repos(names)
         if missing:
             waiting = {p for packages in missing.values() for p in packages}
             MissingRepos(self._window, missing, [p for p in names if p not in waiting], self._install).present()
         else:
-            self._install(names)
+            self._install(names, then)
 
-    def _install(self, names):
+    def _install(self, names, then=None):
 
         def after():
-            missing = [p for p in names if p not in kln_packages.installed()]
+            database = kln_packages.installed()
+            missing = [p for p in names if p not in database]
             notes = [_("Done: {apps} back.").format(apps=_apps(len(names) - len(missing)))]
             restored = kln_home.put_back([p for p in names if p not in missing])
             if restored:
                 notes.append(_("Your own settings are back too: {apps}.").format(apps=", ".join(restored)))
             if missing:
                 notes.append(_("Not found in your repositories: {apps}.").format(apps=", ".join(missing)))
+            kln_summary.write_return(self._job_folder, names, before, database, restored)
+            if then and kln_packages.has_browser():
+                to_window(kln_header.open_url, then.as_uri())
             return " ".join(notes)
+
+        before = self._database
 
         self._run("install", names, 0, _("Putting the apps back…"), after)
 
@@ -715,16 +808,29 @@ class Body(Gtk.Box):
         self._say(text, working=True)
         self._details.set_visible(True)
         log.log_subsection(f"{command}: {' '.join(names)}")
+        self._job_folder = kln_summary.new_job(command)
 
         def work():
+            with open(self._job_folder / kln_summary.OUTPUT, "w", encoding="utf-8") as output:
+                output.write(f"kiro-lean {command} {' '.join(names)}\n\n")
+                code = job(output)
+                output.write(f"\nexit code: {code}\n")
+            return answer(code)
+
+        def job(output):
             try:
                 process = subprocess.Popen(["pkexec", HELPER, command, *names], text=True, errors="replace",
                                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             except OSError as error:
                 return str(error)
             for line in process.stdout:
+                output.write(line)
                 to_window(self._line, line)
-            code = process.wait()
+            return process.wait()
+
+        def answer(code):
+            if isinstance(code, str):
+                return code
             if code in CANCELLED:
                 return _("Cancelled: nothing was changed.")
             if code == PACMAN_BUSY:
@@ -733,13 +839,14 @@ class Body(Gtk.Box):
                 return _("No connection to the repositories: nothing was changed. Try again later.")
             if code != 0:
                 to_window(self._details.set_active, True)
-                return _("Stopped: see the details.")
-            return after()
+                return _("Stopped: see the details. They are saved in {path}.").format(path=self._job_folder)
+            return after(), True
 
         def done(result):
+            text, finished = result if isinstance(result, tuple) else (result, False)
             self._stack.set_sensitive(True)
             self._window.working = False
-            self._say(result)
+            self._say(text, report=finished)
             self.refresh()
 
         _in_thread(work, done)

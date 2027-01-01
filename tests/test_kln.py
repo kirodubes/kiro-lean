@@ -3,6 +3,7 @@
 import importlib.machinery
 import importlib.util
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,7 @@ os.environ["KLN_LANGUAGE"] = "en"
 
 import kln_home  # noqa: E402
 import kln_packages as kp  # noqa: E402
+import kln_summary  # noqa: E402
 
 BUILDER = Path.home() / "KIRO-ISO-CALAMARES/kiro-iso-builder"
 
@@ -25,6 +27,12 @@ class Lists(unittest.TestCase):
 
     def test_nothing_is_both_offered_and_protected(self):
         self.assertFalse(kp.offered() & kp.protected())
+
+    def test_browsers_to_choose_from_may_be_installed(self):
+        text = (REPO / "usr/share/kiro-lean/kln_gui.py").read_text()
+        names = set(re.findall(r'"([a-z-]+)": "', re.search(r"^BROWSERS = (.*)$", text, re.M).group(1)))
+        self.assertEqual(len(names), 4)
+        self.assertTrue(names <= kp.offered())
 
     def test_lean_is_offered(self):
         self.assertTrue(set(kp.lean_names()) <= kp.offered())
@@ -123,6 +131,19 @@ class Kernels(unittest.TestCase):
         self.assertTrue(all(self.look("0-old", {"1-lts": "linux-lts", "2": "linux"}).values()))
 
 
+class Personal(unittest.TestCase):
+    """The personal list behind Ctrl + click."""
+
+    def test_only_what_may_go(self):
+        database = dict.fromkeys(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium"], (1, ""))
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(kp, "PERSONAL", Path(tmp) / "mine.txt"), \
+                mock.patch.object(kp, "kernels", return_value={"linux": "Running now", "linux-lts": ""}):
+            self.assertIsNone(kp.read_personal(database))
+            kp.PERSONAL.write_text(kp.choice_text(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium", "peek"]))
+            self.assertEqual(kp.read_personal(database), ["gimp", "linux-lts"])
+
+
 class Browsers(unittest.TestCase):
     """The warning before the last web browser goes."""
 
@@ -160,6 +181,23 @@ class Browsers(unittest.TestCase):
 
     def test_no_browser_before_is_no_warning(self):
         self.assertFalse(self.last({"sys/gimp.desktop": "[Desktop Entry]\nName=G\n"}, {"gimp": "gimp.desktop"}, ["gimp"]))
+
+
+class Summary(unittest.TestCase):
+    """The web page after a job."""
+
+    def test_removal_and_return(self):
+        before = {"gimp": (2_000_000_000, "Editor <b>"), "babl": (1_000_000, "lib"), "fd": (1, "find")}
+        plan = kp.Plan(remove=["gimp"], along=["babl"], kept={"fd": "hwdetect needs it"}, size=1)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(kln_summary, "LOGS", Path(tmp) / "s"):
+            self.assertIsNone(kln_summary.latest())
+            page = kln_summary.write_removal(kln_summary.new_job("remove"), plan, before, {"fd": (1, "find")}, ["Vulkan Cube"], None).read_text()
+            for text in ("2.0 GB", "Editor &lt;b&gt;", "babl", "hwdetect needs it", "Vulkan Cube"):
+                self.assertIn(text, page)
+            self.assertNotIn(os.uname().nodename, page)
+            page = kln_summary.write_return(kln_summary.new_job("install"), ["gimp", "peek"], {"fd": (1, "")}, before, ["gimp"]).read_text()
+            self.assertIn("peek", page)
+            self.assertIsNotNone(kln_summary.latest())
 
 
 class Repos(unittest.TestCase):
