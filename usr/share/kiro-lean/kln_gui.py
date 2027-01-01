@@ -130,19 +130,30 @@ class AppList(Gtk.Box):
 class Confirm(Gtk.Window):
     """Everything that will go, before anything goes."""
 
-    def __init__(self, parent, plan, database, on_yes):
+    def __init__(self, parent, plan, database, kernels, on_yes, on_change, with_spare=None):
         super().__init__(title=_("Remove these apps?"), transient_for=parent, modal=True,
                          default_width=620, default_height=620)
         box = _margins(_vbox(12), 18)
         self.set_child(box)
-        total = len(plan.remove) + len(plan.along)
-        box.append(_label(ngettext("{count} package goes and frees {size}", "{count} packages go and free {size}",
-                                   total).format(count=total, size=kln_packages.human(plan.size)), "kln-title"))
-        if plan.last_browser:
-            warning = _vbox(2)
+        title = _label(self._summary(plan), "kln-title")
+        box.append(title)
+        way_back = _("It is your way back in when an update breaks the kernel you use now.")
+        extra = None
+        if with_spare:
+            spare = [p for p in with_spare.remove if p in kernels]
+            extra = Gtk.CheckButton(child=_label(_("Also remove the spare kernel {kernels} ({size})").format(
+                kernels=", ".join(spare), size=kln_packages.human(with_spare.size - plan.size))))
+            extra.connect("toggled", lambda _widget: title.set_label(
+                self._summary(with_spare if extra.get_active() else plan)))
+            box.append(extra)
+            box.append(_label(way_back, "info-label"))
+        notes = self._notes(plan, kernels, way_back)
+        if notes:
+            warning = _vbox(4)
             warning.add_css_class("kln-warning")
-            warning.append(_label(_("No web browser will be left on this system."), "kln-section"))
-            warning.append(_label(_("Keep one if you want to go online. You can also put one back later with Kiro Lean.")))
+            for head, text in notes:
+                warning.append(_label(head, "kln-section"))
+                warning.append(_label(text))
             box.append(warning)
         content = _vbox(14)
         self._part(content, _("Your choice"), [(p, database[p][1]) for p in plan.remove])
@@ -168,11 +179,33 @@ class Confirm(Gtk.Window):
         def yes():
             backup = known if self._backup and self._backup.get_active() else []
             self.close()
-            on_yes(plan, backup)
+            on_yes(with_spare if extra and extra.get_active() else plan, backup)
 
         buttons.append(_button(_("Cancel"), self.close))
+        buttons.append(_button(_("Change this choice"), lambda: (self.close(), on_change(plan))))
         buttons.append(_button(_("Remove"), yes, "destructive-action"))
         box.append(buttons)
+
+    @staticmethod
+    def _notes(plan, kernels, way_back):
+        """[(head, text)] of what people would miss."""
+        notes = []
+        if plan.last_browser:
+            notes.append((_("No web browser will be left on this system."),
+                          _("Keep one if you want to go online. You can also put one back later with Kiro Lean.")))
+        if "bluez" in plan.remove:
+            notes.append((_("Bluetooth goes."), _("A Bluetooth mouse, keyboard or headset stops working.")))
+        if "firewalld" in plan.remove:
+            notes.append((_("The firewall goes."), _("Nothing filters connections to this computer any more.")))
+        if any(p in kernels for p in plan.remove):
+            notes.append((_("The spare kernel goes."), way_back))
+        return notes
+
+    @staticmethod
+    def _summary(plan):
+        total = len(plan.remove) + len(plan.along)
+        return ngettext("{count} package goes and frees {size}", "{count} packages go and free {size}",
+                        total).format(count=total, size=kln_packages.human(plan.size))
 
     @staticmethod
     def _part(content, title, rows):
@@ -217,15 +250,64 @@ class MissingRepos(Gtk.Window):
         self.close()
 
 
+class Level(Gtk.Box):
+    """One feather on the first page: what it frees, its button, and a clear answer once it is done."""
+
+    def __init__(self, icon, button, clicked):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=14, hexpand=True, valign=Gtk.Align.START)
+        self.plan, self.asked = None, False
+        picture = Gtk.Image.new_from_icon_name(icon)
+        picture.set_pixel_size(96)
+        self._title = self._centred("kln-big")
+        self._text = self._centred(None)
+        self._button = _button(button, clicked, "suggested-action")
+        self._button.add_css_class("kln-go")
+        self._button.set_halign(Gtk.Align.CENTER)
+        for widget in (picture, self._title, self._text, self._button):
+            self.append(widget)
+        self.wait(_("Looking at your system…"))
+
+    @staticmethod
+    def _centred(css):
+        label = _label("", css, justify=Gtk.Justification.CENTER, max_width_chars=36)
+        label.set_xalign(0.5)
+        return label
+
+    def wait(self, text):
+        """Show that the system is being looked at."""
+        self._title.set_label(text)
+        self._text.set_label("")
+        self._button.set_sensitive(False)
+
+    def show_plan(self, plan, what, done, yes):
+        """Show a Plan, or the text of an error; what describes it, done and yes are the answer when nothing is left."""
+        self.plan = None if isinstance(plan, str) else plan
+        if self.plan is None:
+            title, text = _("Kiro Lean cannot work out what to remove"), plan
+        elif plan.remove:
+            title = _("Free {size}").format(size=kln_packages.human(plan.size))
+            text = ngettext("{count} app goes.", "{count} apps go.", len(plan.remove)).format(
+                count=len(plan.remove)) + " " + what
+        else:
+            title = yes if self.asked else done
+            text = _("Everything extra was removed.")
+            if plan.kept:
+                text = _("Everything extra was removed, except what other apps need: {apps}.").format(
+                    apps=", ".join(sorted(plan.kept)))
+        self._title.set_label(title)
+        self._text.set_label(text)
+        self.asked = False
+        self._button.set_sensitive(True)
+
+
 class Body(Gtk.Box):
     """The pages with their switcher, and the panel that shows a running job."""
 
     def __init__(self, window):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self._window = window
-        self._database, self._lean_plan, self._kernels = {}, None, {}
+        self._database, self._kernels, self._with_spare = {}, {}, None
         self._total = self._done = 0
-        self._asked = False
         self.append(kln_header.build_header(window))
         self._stack = Gtk.Stack(vexpand=True)
         switcher = _margins(Gtk.StackSwitcher(stack=self._stack, halign=Gtk.Align.CENTER), 10)
@@ -240,36 +322,31 @@ class Body(Gtk.Box):
     # ── Pages ─────────────────────────────────────────────────────────────
 
     def _lean_page(self):
-        page = _margins(_vbox(18), 24)
+        page = _margins(_vbox(26), 24)
         page.set_valign(Gtk.Align.CENTER)
-        page.set_halign(Gtk.Align.CENTER)
-        picture = Gtk.Image.new_from_icon_name("kiro-lean")
-        picture.set_pixel_size(112)
-        page.append(picture)
-        self._lean_title = _label(_("Looking at your system…"), "kln-big", justify=Gtk.Justification.CENTER)
-        self._lean_title.set_xalign(0.5)
-        self._lean_text = _label("", max_width_chars=60, justify=Gtk.Justification.CENTER)
-        self._lean_text.set_xalign(0.5)
-        self._lean_button = _button(_("Make Kiro lean"), self._make_lean, "suggested-action")
-        self._lean_button.add_css_class("kln-go")
-        self._lean_button.set_halign(Gtk.Align.CENTER)
-        self._lean_button.set_sensitive(False)
+        self._lean = Level("kiro-lean", _("Make Kiro lean"), lambda: self._make(self._lean, self._with_spare))
+        self._ultra = Level("kiro-lean-ultra", _("Make Kiro ultra lean"), lambda: self._make(self._ultra))
+        levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
+        levels.append(self._lean)
+        levels.append(self._ultra)
+        page.append(levels)
+        page.append(_label(_("You see the full list first, and you can put everything back."), halign=Gtk.Align.CENTER))
+        row = _hbox(12)
+        row.set_halign(Gtk.Align.CENTER)
         self._lean_back = _button(_("Put apps back"), lambda: self._stack.set_visible_child_name("back"))
-        self._lean_back.set_halign(Gtk.Align.CENTER)
         self._lean_back.set_visible(False)
-        own = _button(_("Choose yourself"), lambda: self._stack.set_visible_child_name("customize"), "flat")
-        own.set_halign(Gtk.Align.CENTER)
-        for widget in (self._lean_title, self._lean_text, self._lean_button, self._lean_back, own):
-            page.append(widget)
+        row.append(self._lean_back)
+        row.append(_button(_("Choose yourself"), lambda: self._stack.set_visible_child_name("customize")))
+        page.append(row)
         return _scrolled(page)
 
     def _customize_page(self):
         page = _margins(_vbox(10), 14)
-        page.append(_label(_("Untick what you do not need.")))
-        self._apps = AppList(self._count_choice, True)
+        page.append(_label(_("These apps are still on your system. Tick what you want to remove.")))
+        self._apps = AppList(self._count_choice, False)
         page.append(_scrolled(self._apps))
         row = _hbox()
-        row.append(_button(_("Keep all"), lambda: self._apps.set_all(True)))
+        row.append(_button(_("Clear"), lambda: self._apps.set_all(False)))
         row.append(_button(_("Lean choice"), self._tick_lean))
         row.append(_button(_("Import a choice"), self._import))
         self._save_button = _button(_("Save my choice"), self._save)
@@ -321,15 +398,27 @@ class Body(Gtk.Box):
         """Look at the system again; ticks the user set stay as they are."""
         def look():
             database = kln_packages.installed()
-            try:
-                plan = kln_packages.make_plan(kln_packages.lean_names(), database)
-            except kln_packages.PlanError as error:
-                log.log_error(str(error))
-                plan = str(error)
-            return database, plan, kln_packages.removed(database)
+            lean = self._plan(kln_packages.lean_names(), database)
+            spare = [name for name, stays in kln_packages.kernels(database).items() if not stays]
+            with_spare = None
+            if spare and not isinstance(lean, str) and lean.remove:
+                with_spare = self._plan(lean.remove + spare, database)
+                if isinstance(with_spare, str) or not set(spare).intersection(with_spare.remove):
+                    with_spare = None
+            ultra = self._plan(kln_packages.ultra_names(database), database)
+            return database, lean, with_spare, ultra, kln_packages.removed(database)
         _in_thread(look, lambda result: self._show(*result))
 
-    def _show(self, database, plan, gone):
+    @staticmethod
+    def _plan(names, database):
+        """The Plan, or the text of what went wrong."""
+        try:
+            return kln_packages.make_plan(names, database)
+        except kln_packages.PlanError as error:
+            log.log_error(str(error))
+            return str(error)
+
+    def _show(self, database, lean, with_spare, ultra, gone):
         ticks, back_ticks = ({p: check.get_active() for p, check in page.checks.items()}
                              for page in (self._apps, self._back))
         self._database = database
@@ -344,45 +433,26 @@ class Body(Gtk.Box):
         self._back_text.set_label(_("Tick the apps you want again.") if gone else
                                   _("Nothing to put back: no app was removed with Kiro Lean."))
         self._count_back()
-        self._show_lean(plan, len(gone))
+        self._with_spare = with_spare
+        self._lean.show_plan(lean, _("Firefox, VLC, printing, Bluetooth and the basic tools stay."), _("This system is lean"),
+                             _("Yes, this system is lean now"))
+        self._ultra.show_plan(ultra, _("Only your desktop and the core of the system stay. No browser, no Bluetooth."),
+                              _("This system is ultra lean"), _("Yes, this system is ultra lean now"))
+        self._lean_back.set_visible(bool(gone))
         log.log_timing("Lists shown")
 
-    def _make_lean(self):
-        if self._lean_plan and self._lean_plan.remove:
-            self._confirm(self._lean_plan)
+    def _make(self, level, with_spare=None):
+        if level.plan and level.plan.remove:
+            self._confirm(level.plan, with_spare)
             return
         # Nothing to remove as far as we know: look again and say so, a click always gets an answer
-        self._asked = True
-        self._lean_button.set_sensitive(False)
-        self._lean_title.set_label(_("Checking your system…"))
-        self._lean_text.set_label("")
+        level.asked = True
+        level.wait(_("Checking your system…"))
         # Long enough to see that something happens
         GLib.timeout_add(900, lambda: self.refresh() or False)
 
-    def _show_lean(self, plan, gone):
-        stays = _("Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay.")
-        self._lean_plan = None if isinstance(plan, str) else plan
-        if self._lean_plan is None:
-            self._lean_title.set_label(_("Kiro Lean cannot work out what to remove"))
-            self._lean_text.set_label(plan)
-        elif plan.remove:
-            self._lean_title.set_label(_("Free {size} with one click").format(size=kln_packages.human(plan.size)))
-            self._lean_text.set_label(ngettext(
-                "{count} extra app goes.", "{count} extra apps go.", len(plan.remove)).format(
-                    count=len(plan.remove)) + " " + stays + " " + _("You see the list first, and you can put it all back."))
-        else:
-            self._lean_title.set_label(_("Yes, this system is lean now") if self._asked else _("This system is lean"))
-            text = _("All extra apps were removed.")
-            if plan.kept:
-                text = _("All extra apps were removed, except what other apps need: {apps}.").format(
-                    apps=", ".join(sorted(plan.kept)))
-            self._lean_text.set_label(text)
-        self._asked = False
-        self._lean_button.set_sensitive(True)
-        self._lean_back.set_visible(gone > 0 and not (self._lean_plan and plan.remove))
-
     def _count_choice(self):
-        names = self._apps.names(False)
+        names = self._apps.names(True)
         parts = [part for p in names if p in self._kernels for part in kln_packages.kernel_parts(p, self._database)]
         size = sum(self._database[p][0] for p in names + parts)
         self._choice_label.set_label(f"{_apps(len(names))}, {kln_packages.human(size)}" if names else "")
@@ -391,14 +461,14 @@ class Body(Gtk.Box):
 
     def _choice(self):
         # Not the kernels: the next computer may run on the one that was removed here
-        return [p for p in self._apps.names(False) + list(self._back.checks) if p in kln_packages.offered()]
+        return [p for p in self._apps.names(True) + list(self._back.checks) if p in kln_packages.offered()]
 
     def _count_back(self):
         self._back_button.set_sensitive(bool(self._back.names(True)))
 
     def _tick_lean(self):
-        self._apps.set_all(True)
-        self._apps.set_all(False, set(kln_packages.lean_names()))
+        self._apps.set_all(False)
+        self._apps.set_all(True, set(kln_packages.lean_names()))
 
     # ── Choice files ──────────────────────────────────────────────────────
 
@@ -442,8 +512,8 @@ class Body(Gtk.Box):
             except (OSError, UnicodeDecodeError) as error:
                 self._say(_("Cannot read this file: {error}").format(error=error))
                 return
-            self._apps.set_all(True)
-            self._apps.set_all(False, set(names))
+            self._apps.set_all(False)
+            self._apps.set_all(True, set(names))
             text = _("Nothing in this file can be removed here.")
             if names:
                 text = _("Your choice is in the list: {apps} to remove. Press Remove when it looks right.").format(
@@ -472,7 +542,7 @@ class Body(Gtk.Box):
         return True
 
     def _remove_choice(self):
-        names = self._apps.names(False)
+        names = self._apps.names(True)
         self._remove_button.set_sensitive(False)
 
         def work():
@@ -492,16 +562,22 @@ class Body(Gtk.Box):
 
         _in_thread(work, done)
 
-    def _confirm(self, plan):
+    def _confirm(self, plan, with_spare=None):
         if self._free():
-            Confirm(self._window, plan, self._database, self._remove).present()
+            Confirm(self._window, plan, self._database, self._kernels, self._remove, self._change,
+                    with_spare).present()
+
+    def _change(self, plan):
+        self._apps.set_all(False)
+        self._apps.set_all(True, set(plan.remove))
+        self._stack.set_visible_child_name("customize")
 
     def _remove(self, plan, backup):
         def after():
             """Runs off the GTK thread once the apps are gone."""
             notes = [_("Done: {size} freed.").format(size=kln_packages.human(plan.size))]
             # The page gives the answer in big letters as well, when nothing extra is left
-            self._asked = True
+            self._lean.asked = self._ultra.asked = True
             if CURSOR in plan.remove:
                 kln_home.cursor_fallback()
             if backup:

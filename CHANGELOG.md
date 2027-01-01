@@ -5,6 +5,7 @@
 ### What Changed
 
 - First version: make an installed Kiro or KiroTux lean with one click, or choose which apps stay.
+- The Lean confirmation asks about the spare kernel (off by default); a lean system offers it as a button.
 - Customize page with every optional app, its description and size, and the kernels that are not running.
 - Save a choice in a file and import it on the next installation; Streamline profiles of ArchLinux Tweak Tool work too.
 - Put back reinstalls what was removed and turns its services on again.

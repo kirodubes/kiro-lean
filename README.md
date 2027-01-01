@@ -6,7 +6,7 @@ Make an installed Kiro or KiroTux system lean with one click, or choose yourself
 
 - **Lean**: one button. Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay, the extra apps go.
   It is the same choice as *Lean* in the Kiro ISO Builder.
-- **Customize**: every optional app with its description and size. Untick what you do not need. Kernels are in the list
+- **Customize**: every optional app with its description and size. Tick what you want to remove. Kernels are in the list
   too: an extra kernel goes together with its headers. The kernel that is running always stays. The boot menu follows:
   systemd-boot, GRUB and Limine.
 - **Save my choice / Import a choice**: a plain text file with one package name per line, for your next installation.

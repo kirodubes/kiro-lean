@@ -121,12 +121,18 @@ def kernels(database):
     running = _kernel_of(os.uname().release)
     if running not in names:
         return dict.fromkeys(names, _("Restart first: the running kernel was updated"))
-    return {n: _("Running now") if n == running else "" for n in names}
+    return {n: _("Running now, stays") if n == running else "" for n in names}
 
 
 def kernel_parts(kernel, database):
     """The installed packages that go together with this kernel, such as its headers."""
     return [kernel + part for part in KERNEL_PARTS if kernel + part in database]
+
+
+def ultra_names(database):
+    """What Ultra lean removes here: everything that Customize offers, and the kernels that are not running."""
+    spare = [name for name, stays in kernels(database).items() if not stays]
+    return spare + [name for _title, packages in categories() for name in packages]
 
 
 def _menu_folders():
