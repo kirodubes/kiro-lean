@@ -33,9 +33,6 @@ vlc-plugins-extra
 vlc-plugins-video-output
 xcolor
 
-### Wallpapers
-kiro-atelier-wallpapers
-
 ### Editors and office
 baobab
 catfish

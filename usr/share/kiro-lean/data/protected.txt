@@ -88,6 +88,7 @@ iwd
 jfsutils
 kiro-arc-dawn
 kiro-arc-kde
+kiro-atelier-wallpapers
 kiro-bash-config
 kiro-bootloader-grub
 kiro-calamares-config

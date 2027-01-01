@@ -19,7 +19,7 @@ INSTALLER_RECORD = Path("/etc/kiro-extras-removed")
 
 # The titles in optional.txt, listed here so that they get translated
 TITLES = (
-    N_("System services"), N_("Themes and cursors"), N_("Web browsers"), N_("Media and graphics"), N_("Wallpapers"),
+    N_("System services"), N_("Themes and cursors"), N_("Web browsers"), N_("Media and graphics"),
     N_("Editors and office"), N_("Terminal tools"), N_("System information"), N_("Accessibility"), N_("Bluetooth"),
     N_("Printing and scanning"), N_("Backup"), N_("Package tools"), N_("Archive tools"), N_("Fonts"),
     N_("Desktop extras"), N_("AI tools"), N_("Kiro tools"), N_("KiroTux Plasma settings"), N_("Apps of your desktop"),
@@ -32,8 +32,10 @@ KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
 # What people got with a donation: never removed, not even along with something else (Erik, 2027-01-01)
 PREMIUM = re.compile(r"^(.+-premium|kirotux-wallpapers.*|kiro-atelier)$")
 
-# Kiro's shells have PAGER=most: without it man and git log stop working
-ULTRA_KEEP = ("most",)
+# Kiro's shells have PAGER=most: without it man and git log stop working. The others are the look of KiroTux Plasma, and
+# Ultra lean promises that the desktop stays; Customize still offers all of them
+ULTRA_KEEP = ("most", "kiro-plasma-system-settings", "kiro-plasma-window-management", "kiro-plasma-keybindings",
+              "kiro-plasma-dolphin", "kiro-plasma-konsole", "kiro-plasma-servicemenus")
 
 _NAME = re.compile(r"^[a-z0-9@._+-]+$")
 _BREAKS = re.compile(r"removing (\S+) breaks dependency .* required by (\S+)")

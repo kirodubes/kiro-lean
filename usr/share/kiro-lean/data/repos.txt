@@ -82,7 +82,6 @@ inxi extra
 kate extra
 kcalc extra
 kiro-assistant nemesis_repo
-kiro-atelier-wallpapers nemesis_repo
 kiro-gdrive nemesis_repo
 kiro-iso-builder nemesis_repo
 kiro-plasma-dolphin nemesis_repo

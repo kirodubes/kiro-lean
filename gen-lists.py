@@ -32,8 +32,9 @@ RULE = re.compile(r"^#{5,}\s*$")
 TIER = re.compile(r"TIER (\d)")
 CATEGORY = re.compile(r"^###\s+(\S.*)$")
 
-# The window manager editions bind their shortcuts to these two
-NEVER = {"archlinux-logout", "kiro-keybindings"}
+# The window manager editions bind their shortcuts to the first two. The desktop and the login screen show a picture from
+# the third: without it both were blank
+NEVER = {"archlinux-logout", "kiro-keybindings", "kiro-atelier-wallpapers"}
 
 # Category names of the Kiro ISO list -> the title the app shows (kln_packages.TITLES translates them)
 TITLES = {
@@ -41,7 +42,7 @@ TITLES = {
     "ICONS / CURSORS / THEMES": "Themes and cursors",
     "WEB BROWSERS": "Web browsers",
     "MEDIA / GRAPHICS": "Media and graphics",
-    "WALLPAPER": "Wallpapers",
+    "WALLPAPER": "Desktop extras",
     "PRODUCTIVITY / EDITORS": "Editors and office",
     "CLI UTILITIES": "Terminal tools",
     "SYSTEM INFO / DIAGNOSTICS": "System information",

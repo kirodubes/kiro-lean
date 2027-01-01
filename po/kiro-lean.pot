@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:55+0100\n"
+"POT-Creation-Date: 2027-01-01 11:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -474,10 +474,6 @@ msgid "Themes and cursors"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_packages.py:22
-msgid "Wallpapers"
-msgstr ""
-
-#: usr/share/kiro-lean/kln_packages.py:22
 msgid "Web browsers"
 msgstr ""
 
@@ -541,25 +537,25 @@ msgstr ""
 msgid "KiroTux Plasma settings"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:123
+#: usr/share/kiro-lean/kln_packages.py:128
 msgid "Restart first: the running kernel was updated"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:124
+#: usr/share/kiro-lean/kln_packages.py:129
 msgid "Running now, stays"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:200
+#: usr/share/kiro-lean/kln_packages.py:205
 #, python-brace-format
 msgid "{package} needs it"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:217
+#: usr/share/kiro-lean/kln_packages.py:222
 #, python-brace-format
 msgid "This choice would also remove a core part of the system: {packages}"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:220
+#: usr/share/kiro-lean/kln_packages.py:225
 #, python-brace-format
 msgid "{package} would go with it"
 msgstr ""

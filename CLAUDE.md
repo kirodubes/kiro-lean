@@ -6,7 +6,8 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
 - **Lists are generated:** never edit `usr/share/kiro-lean/data/`; run `repo.sh` (up.sh does). Lean comes from the Kiro ISO
   Builder's `LEAN_KEEP`: change it there.
 - **Never offered:** a package that is TIER 1 or 2 on any ISO, unless the KiroTux installer page lists it. Also never
-  `archlinux-logout` and `kiro-keybindings`: the window manager editions bind keys to them.
+  `archlinux-logout` and `kiro-keybindings`: the window manager editions bind keys to them, and `kiro-atelier-wallpapers`:
+  the desktop and the SDDM login screen show a picture from it (both went blank on 2027-01-01).
 - **Premium apps are never removed** (Erik, 2027-01-01), not offered and not along with something else: `PREMIUM` in
   `kln_packages.py` and in the helper.
 - **A tick means "do this one"** on Customize (remove) and on Put back (Erik, 2027-01-01), unlike the installer and the
@@ -14,7 +15,7 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
 - **The Lean button** removes only what the builder's Lean removes. Kiro's tweak tools and a desktop's own apps go through
   Customize only. The spare kernel is asked in the Lean confirmation, off by default.
 - **Ultra lean** (Erik, 2027-01-01: "everything selected") = all of Customize + the kernels that are not running, without
-  `ULTRA_KEEP`: `most` is the PAGER in Kiro's shells.
+  `ULTRA_KEEP`: `most` is the PAGER in Kiro's shells, the `kiro-plasma-*` packages are the look of KiroTux Plasma.
 - **Root work:** only `usr/lib/kiro-lean/kln-helper` (`remove`, `install`). It repeats the checks of `kln_packages.py`; change
   both together.
 - **Kernels:** the running kernel always stays. Running kernel unknown (updated, not restarted): all stay. The

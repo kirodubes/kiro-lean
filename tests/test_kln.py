@@ -30,7 +30,7 @@ class Lists(unittest.TestCase):
         self.assertTrue(set(kp.lean_names()) <= kp.offered())
 
     def test_never_offered(self):
-        self.assertFalse(kp.offered() & {"archlinux-logout", "kiro-keybindings", "variety", "adw-gtk-theme",
+        self.assertFalse(kp.offered() & {"archlinux-logout", "kiro-keybindings", "variety", "kiro-atelier-wallpapers", "adw-gtk-theme",
                                          "kiro-lean", "linux-cachyos", "pacman", "sddm-git"})
 
     def test_titles_are_translatable(self):
