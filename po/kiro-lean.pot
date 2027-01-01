@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:29+0100\n"
+"POT-Creation-Date: 2027-01-01 11:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -80,7 +80,7 @@ msgstr ""
 msgid "Size: {size}."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:171 usr/share/kiro-lean/kln_gui.py:365
+#: usr/share/kiro-lean/kln_gui.py:171 usr/share/kiro-lean/kln_gui.py:376
 msgid "Cancel"
 msgstr ""
 
@@ -88,23 +88,23 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:201
+#: usr/share/kiro-lean/kln_gui.py:202
 msgid "Lean"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:202
+#: usr/share/kiro-lean/kln_gui.py:203
 msgid "Customize"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:203 usr/share/kiro-lean/kln_gui.py:262
+#: usr/share/kiro-lean/kln_gui.py:204 usr/share/kiro-lean/kln_gui.py:262
 msgid "Put back"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:216
+#: usr/share/kiro-lean/kln_gui.py:217
 msgid "Looking at your system…"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:220
+#: usr/share/kiro-lean/kln_gui.py:221
 msgid "Make Kiro lean"
 msgstr ""
 
@@ -128,11 +128,11 @@ msgstr ""
 msgid "Lean choice"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:242 usr/share/kiro-lean/kln_gui.py:414
+#: usr/share/kiro-lean/kln_gui.py:242 usr/share/kiro-lean/kln_gui.py:425
 msgid "Import a choice"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:243 usr/share/kiro-lean/kln_gui.py:393
+#: usr/share/kiro-lean/kln_gui.py:243 usr/share/kiro-lean/kln_gui.py:404
 msgid "Save my choice"
 msgstr ""
 
@@ -164,148 +164,154 @@ msgstr ""
 msgid "Nothing to put back: no app was removed with Kiro Lean."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:319
+#: usr/share/kiro-lean/kln_gui.py:325
+msgid "Checking your system…"
+msgstr ""
+
+#: usr/share/kiro-lean/kln_gui.py:331
 msgid ""
 "Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:322
+#: usr/share/kiro-lean/kln_gui.py:334
 msgid "Kiro Lean cannot work out what to remove"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:325
+#: usr/share/kiro-lean/kln_gui.py:337
 #, python-brace-format
 msgid "Free {size} with one click"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:327
+#: usr/share/kiro-lean/kln_gui.py:339
 #, python-brace-format
 msgid "{count} extra app goes."
 msgid_plural "{count} extra apps go."
 msgstr[0] ""
 msgstr[1] ""
 
-#: usr/share/kiro-lean/kln_gui.py:328
+#: usr/share/kiro-lean/kln_gui.py:340
 msgid "You see the list first, and you can put it all back."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:330
+#: usr/share/kiro-lean/kln_gui.py:342
 msgid "This system is lean"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:331
-msgid "The extra apps are gone, there is nothing left to do here."
+#: usr/share/kiro-lean/kln_gui.py:342
+msgid "Yes, this system is lean now"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:333
-#, python-brace-format
-msgid "{count} app was removed and can come back."
-msgid_plural "{count} apps were removed and can come back."
-msgstr[0] ""
-msgstr[1] ""
+#: usr/share/kiro-lean/kln_gui.py:343
+msgid "All extra apps were removed."
+msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:389
+#: usr/share/kiro-lean/kln_gui.py:345
+#, python-brace-format
+msgid "All extra apps were removed, except what other apps need: {apps}."
+msgstr ""
+
+#: usr/share/kiro-lean/kln_gui.py:400
 #, python-brace-format
 msgid "Not saved: {error}"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:391
+#: usr/share/kiro-lean/kln_gui.py:402
 #, python-brace-format
 msgid ""
 "Saved in {path}. Keep a copy on another disk for your next installation."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:393
+#: usr/share/kiro-lean/kln_gui.py:404
 msgid "Save"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:400
+#: usr/share/kiro-lean/kln_gui.py:411
 #, python-brace-format
 msgid "Cannot read this file: {error}"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:404
+#: usr/share/kiro-lean/kln_gui.py:415
 msgid "Nothing in this file can be removed here."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:406
+#: usr/share/kiro-lean/kln_gui.py:417
 #, python-brace-format
 msgid ""
 "Your choice is in the list: {apps} to remove. Press Remove when it looks "
 "right."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:409
+#: usr/share/kiro-lean/kln_gui.py:420
 #, python-brace-format
 msgid "{count} name skipped: not installed, or not offered here."
 msgid_plural "{count} names skipped: not installed, or not offered here."
 msgstr[0] ""
 msgstr[1] ""
 
-#: usr/share/kiro-lean/kln_gui.py:414
+#: usr/share/kiro-lean/kln_gui.py:425
 msgid "Open"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:427
+#: usr/share/kiro-lean/kln_gui.py:438
 msgid ""
 "Another program is installing or removing software. Try again when it is "
 "ready."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:446
+#: usr/share/kiro-lean/kln_gui.py:457
 msgid "These apps stay:"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:459
+#: usr/share/kiro-lean/kln_gui.py:470
 #, python-brace-format
 msgid "Done: {size} freed."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:465
+#: usr/share/kiro-lean/kln_gui.py:476
 #, python-brace-format
 msgid "Your settings are in {folder}."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:467
+#: usr/share/kiro-lean/kln_gui.py:478
 #, python-brace-format
 msgid ""
 "Settings left in place, the app was still open or a file could not be moved: "
 "{apps}."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:471
+#: usr/share/kiro-lean/kln_gui.py:482
 msgid "Removing the apps…"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:480
+#: usr/share/kiro-lean/kln_gui.py:491
 #, python-brace-format
 msgid "Done: {apps} back."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:483
+#: usr/share/kiro-lean/kln_gui.py:494
 #, python-brace-format
 msgid "Your own settings are back too: {apps}."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:485
+#: usr/share/kiro-lean/kln_gui.py:496
 #, python-brace-format
 msgid "Not found in your repositories: {apps}."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:488
+#: usr/share/kiro-lean/kln_gui.py:499
 msgid "Putting the apps back…"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:510
+#: usr/share/kiro-lean/kln_gui.py:521
 msgid "Cancelled: nothing was changed."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:512
+#: usr/share/kiro-lean/kln_gui.py:523
 msgid ""
 "No connection to the repositories: nothing was changed. Try again later."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_gui.py:515
+#: usr/share/kiro-lean/kln_gui.py:526
 msgid "Stopped: see the details."
 msgstr ""
 

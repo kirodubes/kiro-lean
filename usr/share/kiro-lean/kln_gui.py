@@ -193,6 +193,7 @@ class Body(Gtk.Box):
         self._window = window
         self._database, self._lean_plan, self._kernels = {}, None, {}
         self._total = self._done = 0
+        self._asked = False
         self.append(kln_header.build_header(window))
         self._stack = Gtk.Stack(vexpand=True)
         switcher = _margins(Gtk.StackSwitcher(stack=self._stack, halign=Gtk.Align.CENTER), 10)
@@ -217,11 +218,10 @@ class Body(Gtk.Box):
         self._lean_title.set_xalign(0.5)
         self._lean_text = _label("", max_width_chars=60, justify=Gtk.Justification.CENTER)
         self._lean_text.set_xalign(0.5)
-        self._lean_button = _button(_("Make Kiro lean"), lambda: self._confirm(self._lean_plan), "suggested-action")
+        self._lean_button = _button(_("Make Kiro lean"), self._make_lean, "suggested-action")
         self._lean_button.add_css_class("kln-go")
         self._lean_button.set_halign(Gtk.Align.CENTER)
         self._lean_button.set_sensitive(False)
-        # Instead of a dead button once there is nothing left to remove
         self._lean_back = _button(_("Put apps back"), lambda: self._stack.set_visible_child_name("back"))
         self._lean_back.set_halign(Gtk.Align.CENTER)
         self._lean_back.set_visible(False)
@@ -315,6 +315,18 @@ class Body(Gtk.Box):
         self._show_lean(plan, len(gone))
         log.log_timing("Lists shown")
 
+    def _make_lean(self):
+        if self._lean_plan and self._lean_plan.remove:
+            self._confirm(self._lean_plan)
+            return
+        # Nothing to remove as far as we know: look again and say so, a click always gets an answer
+        self._asked = True
+        self._lean_button.set_sensitive(False)
+        self._lean_title.set_label(_("Checking your system…"))
+        self._lean_text.set_label("")
+        # Long enough to see that something happens
+        GLib.timeout_add(900, lambda: self.refresh() or False)
+
     def _show_lean(self, plan, gone):
         stays = _("Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay.")
         self._lean_plan = None if isinstance(plan, str) else plan
@@ -327,16 +339,15 @@ class Body(Gtk.Box):
                 "{count} extra app goes.", "{count} extra apps go.", len(plan.remove)).format(
                     count=len(plan.remove)) + " " + stays + " " + _("You see the list first, and you can put it all back."))
         else:
-            self._lean_title.set_label(_("This system is lean"))
-            text = _("The extra apps are gone, there is nothing left to do here.")
-            if gone:
-                text += " " + ngettext("{count} app was removed and can come back.",
-                                       "{count} apps were removed and can come back.", gone).format(count=gone)
+            self._lean_title.set_label(_("Yes, this system is lean now") if self._asked else _("This system is lean"))
+            text = _("All extra apps were removed.")
+            if plan.kept:
+                text = _("All extra apps were removed, except what other apps need: {apps}.").format(
+                    apps=", ".join(sorted(plan.kept)))
             self._lean_text.set_label(text)
-        todo = self._lean_plan is None or bool(plan.remove)
-        self._lean_button.set_visible(todo)
-        self._lean_button.set_sensitive(self._lean_plan is not None and todo)
-        self._lean_back.set_visible(not todo and gone > 0)
+        self._asked = False
+        self._lean_button.set_sensitive(True)
+        self._lean_back.set_visible(gone > 0 and not (self._lean_plan and plan.remove))
 
     def _count_choice(self):
         names = self._apps.names(False)
