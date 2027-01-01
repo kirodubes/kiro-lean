@@ -7,6 +7,8 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
   Builder's `LEAN_KEEP`: change it there.
 - **Never offered:** a package that is TIER 1 or 2 on any ISO, unless the KiroTux installer page lists it. Also never
   `archlinux-logout` and `kiro-keybindings`: the window manager editions bind keys to them.
+- **Premium apps are never removed** (Erik, 2027-01-01), not offered and not along with something else: `PREMIUM` in
+  `kln_packages.py` and in the helper.
 - **The Lean button** removes only what the builder's Lean removes. Kiro's tweak tools, kernels and a desktop's own apps go
   through Customize only.
 - **Root work:** only `usr/lib/kiro-lean/kln-helper` (`remove`, `install`). It repeats the checks of `kln_packages.py`; change

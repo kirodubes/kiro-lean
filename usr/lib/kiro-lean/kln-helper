@@ -66,6 +66,8 @@ STATE_DIR="/var/lib/kiro-lean"
 STATE_FILE="${STATE_DIR}/removed"
 # kiro-audit reads this file: an app listed here was the user's choice, not a broken install
 AUDIT_RECORD="/etc/kiro-extras-removed"
+# Never removed, not even along with something else; the same rule as PREMIUM in kln_packages.py
+PREMIUM='^(.+-premium|kirotux-wallpapers.*|kiro-atelier)$'
 CURSOR_PACKAGE="bibata-cursor-theme"
 CURSOR_FALLBACK="capitaine-cursors"
 CURSOR_FILES=(
@@ -163,8 +165,9 @@ remove_pkgs() {
     hit="$(printf '%s\n' "${gone[@]}" | grep -xFf <(grep -v '^#' "${DATA_DIR}/protected.txt") || true)"
     # A chosen kernel is on the protected list too, and may go
     for pkg in "${kernels[@]}"; do hit="$(grep -vxF -- "${pkg}" <<< "${hit}" || true)"; done
+    hit+="$(printf '%s\n' "${gone[@]}" | grep -E "${PREMIUM}" || true)"
     if [[ -n "${hit}" ]]; then
-        log_error "Refused, these belong to the core of the system: ${hit//$'\n'/ }"
+        log_error "Refused, these belong to the core of the system or are premium: ${hit//$'\n'/ }"
         exit 3
     fi
 
@@ -190,7 +193,7 @@ remove_pkgs() {
 install_pkgs() {
     check_allowed recorded "$@"
     local found=() missing=() pkg unit
-    pacman -Sy
+    if ! pacman -Sy; then log_error "No connection to the repositories: nothing was changed"; exit 5; fi
     for pkg in "$@"; do
         if pacman -Si -- "${pkg}" >/dev/null 2>&1; then found+=("${pkg}"); else missing+=("${pkg}"); fi
     done

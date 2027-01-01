@@ -30,6 +30,9 @@ LIMINE = ("/boot/limine/limine.conf", "/boot/limine.conf", "/limine/limine.conf"
 # What belongs to one kernel and goes with it
 KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
 
+# What people got with a donation: never removed, not even along with something else (Erik, 2027-01-01)
+PREMIUM = re.compile(r"^(.+-premium|kirotux-wallpapers.*|kiro-atelier)$")
+
 _NAME = re.compile(r"^[a-z0-9@._+-]+$")
 _BREAKS = re.compile(r"removing (\S+) breaks dependency .* required by (\S+)")
 
@@ -69,7 +72,7 @@ def categories():
 
 def offered():
     """Every package name the app may remove or put back."""
-    return {p for _title, pkgs in categories() for p in pkgs}
+    return {p for _title, pkgs in categories() for p in pkgs if not PREMIUM.match(p)}
 
 
 def protected():
@@ -161,6 +164,7 @@ def make_plan(names, database=None):
             plan.remove = [n for n in plan.remove if n not in needed]
             continue
         closure = [line for line in out.split() if line in database]
+        core.update(p for p in closure if PREMIUM.match(p))
         if not core.intersection(closure):
             plan.along = sorted(set(closure) - set(plan.remove))
             plan.size = sum(database[p][0] for p in set(closure))

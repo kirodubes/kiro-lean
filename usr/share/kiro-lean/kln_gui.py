@@ -19,6 +19,8 @@ HELPER = "/usr/lib/kiro-lean/kln-helper"
 CURSOR = "bibata-cursor-theme"
 # pkexec's own exit codes: the password window was closed, or the password was wrong
 CANCELLED = (126, 127)
+# kln-helper's own exit code
+NO_CONNECTION = 5
 
 
 def _label(text="", css=None, **props):
@@ -286,7 +288,8 @@ class Body(Gtk.Box):
         _in_thread(look, lambda result: self._show(*result))
 
     def _show(self, database, plan, gone):
-        ticks = {p: check.get_active() for p, check in self._apps.checks.items()}
+        ticks, back_ticks = ({p: check.get_active() for p, check in page.checks.items()}
+                             for page in (self._apps, self._back))
         self._database = database
         self._kernels = kln_packages.kernels(database)
         groups = [(title, [p for p in pkgs if p in database]) for title, pkgs in kln_packages.categories()]
@@ -295,7 +298,7 @@ class Body(Gtk.Box):
         self._count_choice()
         back = [(title, [p for p in pkgs if p in gone]) for title, pkgs in kln_packages.categories()]
         back.insert(0, (_("Kernels"), [p for p in gone if p not in kln_packages.offered()]))
-        self._back.fill([(title, pkgs) for title, pkgs in back if pkgs], database)
+        self._back.fill([(title, pkgs) for title, pkgs in back if pkgs], database, back_ticks)
         self._back_text.set_label(_("Tick the apps you want again.") if gone else
                                   _("Nothing to put back: no app was removed with Kiro Lean."))
         self._count_back()
@@ -486,7 +489,10 @@ class Body(Gtk.Box):
             code = process.wait()
             if code in CANCELLED:
                 return _("Cancelled: nothing was changed.")
+            if code == NO_CONNECTION:
+                return _("No connection to the repositories: nothing was changed. Try again later.")
             if code != 0:
+                to_window(self._details.set_active, True)
                 return _("Stopped: see the details.")
             return after()
 

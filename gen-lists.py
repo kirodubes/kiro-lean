@@ -123,7 +123,7 @@ def build():
 
     def offer(title, pkgs):
         for pkg in pkgs:
-            if pkg not in seen:
+            if pkg not in seen and not pkg.endswith("-premium"):
                 seen.add(pkg)
                 offered.setdefault(title, []).append(pkg)
 

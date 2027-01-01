@@ -68,6 +68,14 @@ class Plans(unittest.TestCase):
         self.assertEqual(plan.remove, ["gimp"])
         self.assertIn("peek", plan.kept)
 
+    def test_premium_never_goes(self):
+        names = {"gimp": 1, "thunar": 1, "kirotux-xfce-premium": 1}
+        plan = self.plan(["gimp", "kirotux-xfce-premium"],
+                         [(0, "gimp\nkirotux-xfce-premium\n", ""), (0, "gimp\nkirotux-xfce-premium\n", "")], names)
+        self.assertEqual(plan.remove, [])
+        self.assertIn("gimp", plan.kept)
+        self.assertFalse([p for p in kp.offered() if kp.PREMIUM.match(p)])
+
     def test_unknown_name_is_ignored(self):
         self.assertEqual(self.plan(["pacman", "sddm-git"], [], {"pacman": 1, "sddm-git": 1}).remove, [])
 
@@ -153,7 +161,7 @@ class Helper(unittest.TestCase):
 
     def test_refuses(self):
         for args in (("remove", "pacman"), ("remove", "gimp", "sddm-git"), ("remove", "--root=/tmp"), ("remove",),
-                     ("install", "pacman"), ("upgrade",), (), ("remove", "### Fonts"),
+                     ("install", "pacman"), ("remove", "kirotux-xfce-premium"), ("upgrade",), (), ("remove", "### Fonts"),
                      ("remove", (Path("/usr/lib/modules") / os.uname().release / "pkgbase").read_text().strip())):
             with self.subTest(args=args):
                 self.refuses(*args)
