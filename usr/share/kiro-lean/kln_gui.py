@@ -362,8 +362,7 @@ class Body(Gtk.Box):
         page.set_valign(Gtk.Align.CENTER)
         self._lean = Level("kiro-lean", _("Make Kiro lean"), lambda: self._make(self._lean, self._with_spare))
         self._ultra = Level("kiro-lean-ultra", _("Make Kiro ultra lean"), lambda: self._make(self._ultra, hide=True))
-        page.append(_label(_("Kiro comes with many apps. Remove the ones you do not need, and put them back whenever you "
-                             "like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
+        page.append(_label(_("Found your favorite apps? Remove the rest, and put them back whenever you like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
         levels.append(self._ultra)

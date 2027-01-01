@@ -11,8 +11,10 @@ from kln_i18n import _
 def _questions():
     return (
         (_("What does this app do?"),
-         _("Kiro comes with many apps, so that everybody finds what they need. Kiro Lean removes the ones you do not "
-           "need. That frees disk space and gives you a shorter menu. You can put everything back later.")),
+         _("Linux has a wealth of great, free apps, and Kiro is our showcase for them: install it and discover what is out "
+           "there. KiroTux starts with a smaller selection, and its installer lets you leave out even more.") + "\n\n" +
+         _("Kiro Lean does the same on a system that is already installed. Found your favorites? Remove the rest, and you "
+           "get more free disk space and a shorter menu. Changed your mind? Put everything back.")),
         (_("What is the difference between Lean and Ultra lean?"),
          _("Lean removes the extra apps and keeps what most people use: Firefox, VLC, printing, Bluetooth and the basic "
            "tools.") + "\n" +
