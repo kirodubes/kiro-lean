@@ -21,7 +21,7 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
   user's own `~/.local/share/applications`, never system-wide. Put back deletes only files with that mark.
 - **Busy pacman:** the helper waits up to 60 s before it touches a service; `pamac-tray` locks pacman right after login.
 - **Every click gets a clear answer** (Erik, 2027-01-01): nothing left to remove opens the `AlreadyDone` window. Put back is one list
-  for all removals; "Full Kiro" and "Back to lean" only set its ticks.
+  for all removals; "Everything" and "Back to lean" only set its ticks.
 - **Root work:** only `usr/lib/kiro-lean/kln-helper` (`remove`, `install`). It repeats the checks of `kln_packages.py`; change
   both together.
 - **Kernels:** the running kernel always stays. Running kernel unknown (updated, not restarted): all stay. The
@@ -29,6 +29,6 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
 - **Home folder:** never delete anything there. `kln_home.SETTINGS` is hand-made; `~/.claude` is left out on purpose.
 - `kln_packages.py` and `kln_home.py` import no GTK, so they can be tested.
 - Removed apps are also written to `/etc/kiro-extras-removed`, which kiro-audit reads.
-- Wording: "lean", never "bloat".
+- Wording: "lean", never "bloat". The texts are for Kiro and KiroTux alike: no "Make Kiro lean" (Erik, 2027-01-01).
 - After changing a visible text: `po/make-mo.sh`, then translate the new entries.
 - **Tests:** `python3 -m unittest discover tests`, `ruff check .`

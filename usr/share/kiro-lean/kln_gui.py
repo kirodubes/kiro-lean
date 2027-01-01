@@ -360,8 +360,8 @@ class Body(Gtk.Box):
     def _lean_page(self):
         page = _margins(_vbox(26), 24)
         page.set_valign(Gtk.Align.CENTER)
-        self._lean = Level("kiro-lean", _("Make Kiro lean"), lambda: self._make(self._lean, self._with_spare))
-        self._ultra = Level("kiro-lean-ultra", _("Make Kiro ultra lean"), lambda: self._make(self._ultra, hide=True))
+        self._lean = Level("kiro-lean", _("Make it lean"), lambda: self._make(self._lean, self._with_spare))
+        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), lambda: self._make(self._ultra, hide=True))
         page.append(_label(_("Found your favorite apps? Remove the rest, and put them back whenever you like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
@@ -407,8 +407,8 @@ class Body(Gtk.Box):
         self._back = AppList(self._count_back, False)
         page.append(_scrolled(self._back))
         row = _hbox()
-        full = _button(_("Full Kiro"), self._select_back)
-        full.set_tooltip_text(_("Tick everything that was removed"))
+        full = _button(_("Everything"), self._select_back)
+        full.set_tooltip_text(_("Tick the whole list"))
         row.append(full)
         self._to_lean = _button(_("Back to lean"), lambda: self._select_back(lean=True))
         self._to_lean.set_tooltip_text(_("Tick only what Ultra lean removed on top of Lean"))
@@ -492,7 +492,7 @@ class Body(Gtk.Box):
         self._to_lean.set_visible(both)
         explain = _("This is everything that was removed, by Lean, Ultra lean or yourself. Tick what you want again.")
         if gone:
-            explain += "\n" + _("Full Kiro ticks everything: your system as it was.")
+            explain += "\n" + _("Everything ticks the whole list.")
         if both:
             explain += " " + _("Back to lean ticks only what Ultra lean removed on top of Lean.")
         self._back_text.set_label(explain if gone or kln_home.hidden_entries() else

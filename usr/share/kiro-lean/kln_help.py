@@ -29,14 +29,16 @@ def _questions():
          _("Your files stay. Your own settings of an app stay too, so an app that you put back works as before. Only its "
            "system-wide settings in /etc go.")),
         (_("How do I get my apps back?"),
-         _("Open Put back. It lists everything that was removed. Full Kiro ticks it all. Back to lean ticks only what Ultra "
-           "lean removed on top of Lean. You need an internet connection, and your system is updated at the same time.")),
+         _("Open Put back. It lists everything that was removed. Everything ticks the whole list. Back to lean ticks only "
+           "what Ultra lean removed on top of Lean. You need an internet connection, and your system is updated at the same "
+           "time.") + "\n" +
+         _("On KiroTux the list also shows the apps that you left out in the installer, so you can still add them.")),
         (_("Why does an app stay that I wanted to remove?"),
          _("Another app needs it. The list tells you which one.")),
         (_("What is the spare kernel?"),
-         _("The kernel is the heart of the system. Kiro has a second one, so that you can still start your computer when an "
+         _("The kernel is the heart of the system. Kiro and KiroTux have a second one, so that you can still start your computer when an "
            "update breaks the first. Without it you have a shorter start menu, but no way back in.")),
-        (_("I am going to install Kiro again. Can I keep my choice?"),
+        (_("I am going to install Kiro or KiroTux again. Can I keep my choice?"),
          _("Yes. Press Save my choice on Customize and keep the file on another disk. After the installation, press Import a "
            "choice.")),
     )

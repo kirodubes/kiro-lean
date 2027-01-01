@@ -21,7 +21,7 @@
 - A Help page with the questions people ask, and the first page says in one sentence what the app is for.
 - The status line shows which app is being downloaded, removed or installed, and that the last part can take minutes.
 - Ultra lean also hides "YAD settings" and "Icon Browser".
-- Put back says what it lists, and has two quick choices: Full Kiro ticks everything, Back to lean only what Ultra lean took.
+- Put back says what it lists, and has two quick choices: Everything ticks the whole list, Back to lean only what Ultra lean took.
 - Put back first checks that the needed repositories are active in `/etc/pacman.conf`, and says which one is missing.
 - A warning before the last web browser goes. Browsers from the AUR and Flatpak count too.
 - Optional: move the settings of well-known apps to `~/.config/kiro-lean/backup/`.

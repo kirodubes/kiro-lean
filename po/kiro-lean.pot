@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:21+0100\n"
+"POT-Creation-Date: 2027-01-01 13:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -210,11 +210,11 @@ msgid "Help"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:363
-msgid "Make Kiro lean"
+msgid "Make it lean"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:364
-msgid "Make Kiro ultra lean"
+msgid "Make it ultra lean"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:365
@@ -260,11 +260,11 @@ msgid "Show the hidden menu entries again"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:410
-msgid "Full Kiro"
+msgid "Everything"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:411
-msgid "Tick everything that was removed"
+msgid "Tick the whole list"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:413
@@ -305,7 +305,7 @@ msgid ""
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:495
-msgid "Full Kiro ticks everything: your system as it was."
+msgid "Everything ticks the whole list."
 msgstr ""
 
 #: usr/share/kiro-lean/kln_gui.py:497
@@ -628,35 +628,41 @@ msgstr ""
 
 #: usr/share/kiro-lean/kln_help.py:32
 msgid ""
-"Open Put back. It lists everything that was removed. Full Kiro ticks it all. "
-"Back to lean ticks only what Ultra lean removed on top of Lean. You need an "
-"internet connection, and your system is updated at the same time."
-msgstr ""
-
-#: usr/share/kiro-lean/kln_help.py:34
-msgid "Why does an app stay that I wanted to remove?"
+"Open Put back. It lists everything that was removed. Everything ticks the "
+"whole list. Back to lean ticks only what Ultra lean removed on top of Lean. "
+"You need an internet connection, and your system is updated at the same time."
 msgstr ""
 
 #: usr/share/kiro-lean/kln_help.py:35
-msgid "Another app needs it. The list tells you which one."
+msgid ""
+"On KiroTux the list also shows the apps that you left out in the installer, "
+"so you can still add them."
 msgstr ""
 
 #: usr/share/kiro-lean/kln_help.py:36
-msgid "What is the spare kernel?"
+msgid "Why does an app stay that I wanted to remove?"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_help.py:37
-msgid ""
-"The kernel is the heart of the system. Kiro has a second one, so that you "
-"can still start your computer when an update breaks the first. Without it "
-"you have a shorter start menu, but no way back in."
+msgid "Another app needs it. The list tells you which one."
+msgstr ""
+
+#: usr/share/kiro-lean/kln_help.py:38
+msgid "What is the spare kernel?"
 msgstr ""
 
 #: usr/share/kiro-lean/kln_help.py:39
-msgid "I am going to install Kiro again. Can I keep my choice?"
+msgid ""
+"The kernel is the heart of the system. Kiro and KiroTux have a second one, "
+"so that you can still start your computer when an update breaks the first. "
+"Without it you have a shorter start menu, but no way back in."
 msgstr ""
 
-#: usr/share/kiro-lean/kln_help.py:40
+#: usr/share/kiro-lean/kln_help.py:41
+msgid "I am going to install Kiro or KiroTux again. Can I keep my choice?"
+msgstr ""
+
+#: usr/share/kiro-lean/kln_help.py:42
 msgid ""
 "Yes. Press Save my choice on Customize and keep the file on another disk. "
 "After the installation, press Import a choice."
@@ -770,7 +776,7 @@ msgid "Remove apps you do not need"
 msgstr ""
 
 #: po/kiro-lean.desktop.in:4
-msgid "Make Kiro lean with one click, or choose which apps stay"
+msgid "Make your system lean with one click, or choose which apps stay"
 msgstr ""
 
 #: po/kiro-lean.desktop.in:10
