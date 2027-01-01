@@ -17,7 +17,8 @@
 - Put back reinstalls what was removed and turns its services on again.
 - An extra kernel can go together with its headers; the boot menu follows with systemd-boot, GRUB and Limine.
 - Premium apps are never removed, not even along with another app.
-- On a lean system the button checks again and answers that it is lean, and the page offers to put apps back.
+- On a lean system the button checks again, and a window says that everything was cleaned already.
+- Put back says what it lists, and has two quick choices: Full Kiro ticks everything, Back to lean only what Ultra lean took.
 - Put back first checks that the needed repositories are active in `/etc/pacman.conf`, and says which one is missing.
 - A warning before the last web browser goes. Browsers from the AUR and Flatpak count too.
 - Optional: move the settings of well-known apps to `~/.config/kiro-lean/backup/`.

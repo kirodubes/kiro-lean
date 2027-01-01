@@ -252,12 +252,39 @@ class MissingRepos(Gtk.Window):
         self.close()
 
 
+class AlreadyDone(Gtk.Window):
+    """A click with nothing left to remove gets an answer that cannot be missed."""
+
+    def __init__(self, parent, icon, title, lines, on_back):
+        super().__init__(title=_("Nothing left to remove"), transient_for=parent, modal=True, default_width=480)
+        box = _margins(_vbox(14), 24)
+        self.set_child(box)
+        picture = Gtk.Image.new_from_icon_name(icon)
+        picture.set_pixel_size(72)
+        box.append(picture)
+        for text, css in [(title, "kln-big"), *((line, None) for line in lines)]:
+            label = _label(text, css, justify=Gtk.Justification.CENTER, max_width_chars=44)
+            label.set_xalign(0.5)
+            box.append(label)
+        buttons = _hbox()
+        buttons.set_halign(Gtk.Align.CENTER)
+        if on_back:
+            buttons.append(_button(_("Put apps back"), lambda: (self.close(), on_back())))
+        close = _button(_("OK"), self.close, "suggested-action")
+        buttons.append(close)
+        box.append(buttons)
+        self.set_default_widget(close)
+        close.grab_focus()
+
+
 class Level(Gtk.Box):
     """One feather on the first page: what it frees, its button, and a clear answer once it is done."""
 
     def __init__(self, icon, button, clicked):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=14, hexpand=True, valign=Gtk.Align.START)
-        self.plan, self.asked = None, False
+        self.icon, self.plan, self.asked = icon, None, False
+        # The lines for the answer window, set by a click that found nothing to remove
+        self.answer = None
         picture = Gtk.Image.new_from_icon_name(icon)
         picture.set_pixel_size(96)
         self._title = self._centred("kln-big")
@@ -371,7 +398,12 @@ class Body(Gtk.Box):
         self._back = AppList(self._count_back, False)
         page.append(_scrolled(self._back))
         row = _hbox()
-        row.append(_button(_("Select all"), self._select_back))
+        full = _button(_("Full Kiro"), self._select_back)
+        full.set_tooltip_text(_("Tick everything that was removed"))
+        row.append(full)
+        self._to_lean = _button(_("Back to lean"), lambda: self._select_back(lean=True))
+        self._to_lean.set_tooltip_text(_("Tick only what Ultra lean removed on top of Lean"))
+        row.append(self._to_lean)
         row.append(_label(_("Putting apps back also updates your system."), "info-label", hexpand=True))
         self._back_button = _button(_("Put back"), self._put_back, "suggested-action")
         row.append(self._back_button)
@@ -423,10 +455,17 @@ class Body(Gtk.Box):
             log.log_error(str(error))
             return str(error)
 
-    def _say_hidden(self, names):
-        if names:
-            self._say(ngettext("{count} menu entry hidden: {names}.", "{count} menu entries hidden: {names}.",
-                               len(names)).format(count=len(names), names=", ".join(dict.fromkeys(names))))
+    def _answer(self, level, title, gone):
+        """After a click that had nothing to remove: say so in a window of its own."""
+        lines, level.answer = level.answer, None
+        # The second look found something after all: the page shows it, with a working button
+        if not lines or not level.plan or level.plan.remove:
+            return
+        if gone:
+            lines.insert(1, ngettext("{count} app is gone and can come back.", "{count} apps are gone and can come back.",
+                                     gone).format(count=gone))
+        back = (lambda: self._stack.set_visible_child_name("back")) if gone or kln_home.hidden_entries() else None
+        AlreadyDone(self._window, level.icon, title, lines, back).present()
 
     def _show(self, database, lean, with_spare, ultra, gone):
         ticks, back_ticks = ({p: check.get_active() for p, check in page.checks.items()}
@@ -440,7 +479,14 @@ class Body(Gtk.Box):
         back = [(title, [p for p in pkgs if p in gone]) for title, pkgs in kln_packages.categories()]
         back.insert(0, (_("Kernels"), [p for p in gone if p not in kln_packages.offered()]))
         self._back.fill([(title, pkgs) for title, pkgs in back if pkgs], database, back_ticks)
-        self._back_text.set_label(_("Tick what you want again.") if gone or kln_home.hidden_entries() else
+        both = bool(self._beyond_lean()) and len(self._beyond_lean()) < len(gone)
+        self._to_lean.set_visible(both)
+        explain = _("This is everything that was removed, by Lean, Ultra lean or yourself. Tick what you want again.")
+        if gone:
+            explain += "\n" + _("Full Kiro ticks everything: your system as it was.")
+        if both:
+            explain += " " + _("Back to lean ticks only what Ultra lean removed on top of Lean.")
+        self._back_text.set_label(explain if gone or kln_home.hidden_entries() else
                                   _("Nothing to put back: no app was removed with Kiro Lean."))
         hidden = bool(kln_home.hidden_entries())
         self._entries.set_visible(hidden)
@@ -453,14 +499,20 @@ class Body(Gtk.Box):
         self._ultra.show_plan(ultra, _("Only your desktop and the core of the system stay. No browser, no Bluetooth."),
                               _("This system is ultra lean"), _("Yes, this system is ultra lean now"))
         self._lean_back.set_visible(bool(gone) or hidden)
+        self._answer(self._lean, _("This system is lean"), len(gone))
+        self._answer(self._ultra, _("This system is ultra lean"), len(gone))
         log.log_timing("Lists shown")
 
     def _make(self, level, with_spare=None, hide=False):
         if level.plan and level.plan.remove:
             self._confirm(level.plan, with_spare, list(kln_home.menu_entries().values()) if hide else ())
             return
-        if hide:
-            self._say_hidden(kln_home.hide_entries())
+        level.answer = [_("Everything was cleaned already.")]
+        hidden = kln_home.hide_entries() if hide else []
+        if hidden:
+            level.answer.append(ngettext("{count} menu entry is hidden now: {names}.",
+                                         "{count} menu entries are hidden now: {names}.", len(hidden)).format(
+                                             count=len(hidden), names=", ".join(dict.fromkeys(hidden))))
         # Nothing to remove as far as we know: look again and say so, a click always gets an answer
         level.asked = True
         level.wait(_("Checking your system…"))
@@ -479,11 +531,16 @@ class Body(Gtk.Box):
         # Not the kernels: the next computer may run on the one that was removed here
         return [p for p in self._apps.names(True) + list(self._back.checks) if p in kln_packages.offered()]
 
+    def _beyond_lean(self):
+        """What is gone and Lean alone would not have removed."""
+        return set(self._back.checks) - set(kln_packages.lean_names())
+
     def _count_back(self):
         self._back_button.set_sensitive(bool(self._back.names(True)) or self._entries.get_active())
 
-    def _select_back(self):
-        self._back.set_all(True)
+    def _select_back(self, lean=False):
+        self._back.set_all(False)
+        self._back.set_all(True, self._beyond_lean() if lean else None)
         self._entries.set_active(self._entries.get_visible())
 
     def _tick_lean(self):
