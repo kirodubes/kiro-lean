@@ -225,6 +225,22 @@ def removed(database=None):
     return sorted(names - set(database))
 
 
+def missing_repos(names):
+    """{repository: [package, ...]} for names that no repository in pacman.conf can give back."""
+    # pacman-conf reads the file as pacman does, Include lines and comments too
+    try:
+        result = subprocess.run(["pacman-conf", "--repo-list"], capture_output=True, text=True, timeout=20, check=True)
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    active = set(result.stdout.split())
+    out = {}
+    for line in _lines(DATA / "repos.txt"):
+        package, *repos = line.split()
+        if package in names and not active.intersection(repos):
+            out.setdefault(repos[0], []).append(package)
+    return out
+
+
 def busy():
     """Another program is installing or removing packages."""
     return DB_LOCK.exists()

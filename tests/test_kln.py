@@ -151,6 +151,27 @@ class Browsers(unittest.TestCase):
         self.assertFalse(self.last({"sys/gimp.desktop": "[Desktop Entry]\nName=G\n"}, {"gimp": "gimp.desktop"}, ["gimp"]))
 
 
+class Repos(unittest.TestCase):
+    """Put back looks at pacman.conf first."""
+
+    def missing(self, active, names):
+        result = mock.Mock(stdout="\n".join(active))
+        with mock.patch.object(kp.subprocess, "run", return_value=result):
+            return kp.missing_repos(names)
+
+    def test_names_the_missing_repository(self):
+        names = ["gimp", "nomacs", "brave-bin", "flameshot-git"]
+        kiro = ["core", "extra", "nemesis_repo", "chaotic-aur", "cachyos"]
+        self.assertEqual(self.missing(kiro, names), {})
+        self.assertEqual(self.missing(["core", "extra", "nemesis_repo", "cachyos"], names), {"chaotic-aur": ["nomacs"]})
+        self.assertEqual(self.missing(["core", "extra", "chaotic-aur"], names), {"nemesis_repo": ["flameshot-git"]})
+
+    def test_every_app_has_a_repository(self):
+        known = {line.split()[0] for line in kp._lines(kp.DATA / "repos.txt")}
+        self.assertEqual(kp.offered() - known, set())
+        self.assertTrue({"linux-lts", "linux-lts-headers", "linux-cachyos"} <= known)
+
+
 class Files(unittest.TestCase):
     """Choice files and the settings backup."""
 

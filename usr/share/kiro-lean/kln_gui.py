@@ -1,5 +1,6 @@
 """The window body: the Lean, Customize and Put back pages, the confirmation and the progress panel."""
 
+import shutil
 import subprocess
 import threading
 
@@ -16,6 +17,7 @@ from kln_i18n import _, ngettext
 from kln_spinner import Spinner, to_window
 
 HELPER = "/usr/lib/kiro-lean/kln-helper"
+TWEAK_TOOL = "archlinux-tweak-tool"
 CURSOR = "bibata-cursor-theme"
 # pkexec's own exit codes: the password window was closed, or the password was wrong
 CANCELLED = (126, 127)
@@ -183,6 +185,36 @@ class Confirm(Gtk.Window):
             if note:
                 box.append(_label(note, "info-label"))
         content.append(box)
+
+
+class MissingRepos(Gtk.Window):
+    """Which repositories are off in pacman.conf, and which apps wait for them."""
+
+    def __init__(self, parent, missing, others, on_others):
+        super().__init__(title=_("A repository is missing"), transient_for=parent, modal=True, default_width=560)
+        box = _margins(_vbox(12), 18)
+        self.set_child(box)
+        box.append(_label(_("Not every app can come back yet"), "kln-title"))
+        box.append(_label(_("These repositories are not active in /etc/pacman.conf:")))
+        for repo, packages in missing.items():
+            part = _vbox(2)
+            part.append(_label(repo, "kln-section"))
+            part.append(_label(", ".join(sorted(packages))))
+            box.append(part)
+        box.append(_label(_("Turn them on in ArchLinux Tweak Tool, on the Pacman page, and press Put back again.")))
+        buttons = _hbox()
+        buttons.set_halign(Gtk.Align.END)
+        buttons.append(_button(_("Cancel"), self.close))
+        if others:
+            buttons.append(_button(_("Put back the others"), lambda: (self.close(), on_others(others))))
+        if shutil.which(TWEAK_TOOL):
+            buttons.append(_button(_("Open ArchLinux Tweak Tool"), self._open, "suggested-action"))
+        box.append(buttons)
+
+    def _open(self):
+        subprocess.Popen([TWEAK_TOOL], start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL)
+        self.close()
 
 
 class Body(Gtk.Box):
@@ -487,6 +519,14 @@ class Body(Gtk.Box):
         names = self._back.names(True)
         if not self._free():
             return
+        missing = kln_packages.missing_repos(names)
+        if missing:
+            waiting = {p for packages in missing.values() for p in packages}
+            MissingRepos(self._window, missing, [p for p in names if p not in waiting], self._install).present()
+        else:
+            self._install(names)
+
+    def _install(self, names):
 
         def after():
             missing = [p for p in names if p not in kln_packages.installed()]

@@ -11,7 +11,8 @@ Make an installed Kiro or KiroTux system lean with one click, or choose yourself
   systemd-boot, GRUB and Limine.
 - **Save my choice / Import a choice**: a plain text file with one package name per line, for your next installation.
   Streamline profiles from ArchLinux Tweak Tool work too. Kernels are not in the file.
-- **Put back**: reinstalls what you removed and turns its services on again.
+- **Put back**: reinstalls what you removed and turns its services on again. It first checks that the needed
+  repositories are in `/etc/pacman.conf`.
 
 ## What it does not do
 

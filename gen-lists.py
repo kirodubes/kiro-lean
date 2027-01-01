@@ -4,6 +4,7 @@
 optional.txt   what the app offers, per category: the optional part (TIER 3) of every ISO's package list, plus the
                apps the KiroTux installer lets people untick
 lean.txt       what the Lean button removes: the Lean choice of the Kiro ISO Builder, so lean means the same there
+repos.txt      the repositories that carry each of these apps, and the kernels, so that Put back can say which one is off
 protected.txt  the core (TIER 1 and 2) of any ISO: a removal that would take one of these is refused
 
 With a source missing nothing is written: a shorter list would silently drop apps or protection.
@@ -11,6 +12,7 @@ With a source missing nothing is written: a shorter list would silently drop app
 
 import re
 import sys
+import tarfile
 from pathlib import Path
 
 HOME = Path.home()
@@ -20,6 +22,11 @@ TUX_ROOT = HOME / "KIROTUX"
 KIRO_LIST = ISO_ROOT / "kiro-iso/archiso/packages.x86_64"
 EXTRAS = TUX_ROOT / "kirotux-calamares-config/etc/calamares/modules/kiro_extras.conf"
 BUILDER = ISO_ROOT / "kiro-iso-builder/functions.py"
+
+SYNC = Path("/var/lib/pacman/sync")
+# In the order in which the app names them when an app is in more than one
+REPOS = ("core", "extra", "nemesis_repo", "chaotic-aur", "cachyos")
+KERNEL = re.compile(r"^linux(-lts|-zen|-hardened|-cachyos(-[a-z0-9-]+)?)?(-headers)?$")
 
 RULE = re.compile(r"^#{5,}\s*$")
 TIER = re.compile(r"TIER (\d)")
@@ -144,9 +151,21 @@ def build():
     return list(offered.items()), lean, (core | NEVER) - names
 
 
+def carried(names):
+    """{package: [repository, ...]} for names and the kernels, from this computer's pacman databases."""
+    out = {}
+    for repo in REPOS:
+        with tarfile.open(SYNC / f"{repo}.db") as database:
+            for member in database.getnames():
+                package = member.split("/")[0].rsplit("-", 2)[0]
+                if member.endswith("/desc") and (package in names or KERNEL.match(package)):
+                    out.setdefault(package, []).append(repo)
+    return out
+
+
 def main():
-    """Write the three lists, or stop without touching them when a source is missing."""
-    missing = [str(p) for p in (KIRO_LIST, EXTRAS, BUILDER) if not p.is_file()]
+    """Write the lists, or stop without touching them when a source is missing."""
+    missing = [str(p) for p in (KIRO_LIST, EXTRAS, BUILDER, *(SYNC / f"{r}.db" for r in REPOS)) if not p.is_file()]
     if missing or len(iso_lists()) < 20:
         sys.exit(f"[lists] ERROR: sources missing, lists left as they are: {missing or 'KiroTux package lists'}")
     offered, lean, protected = build()
@@ -158,6 +177,9 @@ def main():
         head + "# package, then the editions on which Lean keeps it\n"
         + "".join(" ".join([p, *kept]) + "\n" for p, kept in lean.items()), encoding="utf-8")
     (DATA / "protected.txt").write_text(head + "".join(f"{p}\n" for p in sorted(protected)), encoding="utf-8")
+    repos = carried({p for _title, pkgs in offered for p in pkgs})
+    (DATA / "repos.txt").write_text(
+        head + "".join(f"{p} {' '.join(found)}\n" for p, found in sorted(repos.items())), encoding="utf-8")
     print(f"[lists] {len(iso_lists())} ISO lists: {sum(len(p) for _t, p in offered)} apps offered in "
           f"{len(offered)} categories, {len(lean)} in Lean, {len(protected)} protected")
 
