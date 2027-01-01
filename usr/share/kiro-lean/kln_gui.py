@@ -6,7 +6,7 @@ import threading
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk, Pango
+from gi.repository import Gio, GLib, Gtk, Pango
 
 import kln_header
 import kln_home
@@ -347,6 +347,8 @@ class Body(Gtk.Box):
         dialog = Gtk.FileChooserDialog(title=title, transient_for=self._window, modal=True, action=action)
         dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
         dialog.add_button(accept, Gtk.ResponseType.ACCEPT)
+        # It would open on the empty Recent list
+        dialog.set_current_folder(Gio.File.new_for_path(GLib.get_home_dir()))
         if name:
             dialog.set_current_name(name)
 
