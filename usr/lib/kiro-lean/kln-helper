@@ -134,8 +134,14 @@ enabled_units() {
         done
 }
 
-# systemd-boot and rEFInd follow the installed kernels by themselves, a GRUB menu is a file that must be rewritten
-update_grub() {
+# systemd-boot and rEFInd follow the installed kernels by themselves, GRUB and Limine read a file that must be changed.
+# Limine's own pacman hooks (CachyOS and others) do that themselves.
+update_boot_menu() {
+    local action="$1"
+    shift
+    if ! pacman -Qq limine-mkinitcpio-hook >/dev/null 2>&1 && ! pacman -Qq limine-dracut-support >/dev/null 2>&1; then
+        python3 "${SCRIPT_DIR}/kln-limine" "${action}" "$@" || log_warn "The Limine menu could not be changed"
+    fi
     if command -v grub-mkconfig >/dev/null 2>&1 && [[ -f /boot/grub/grub.cfg ]]; then
         log_section "Updating the GRUB menu"
         grub-mkconfig -o /boot/grub/grub.cfg
@@ -187,12 +193,12 @@ remove_pkgs() {
         if grep -qxF -- "${pkg}" "${DATA_DIR}/optional.txt"; then line_add "${AUDIT_RECORD}" "${pkg}"; fi
         if [[ "${pkg}" == "${CURSOR_PACKAGE}" ]]; then cursor_fallback; fi
     done
-    if [[ ${#kernels[@]} -gt 0 ]]; then update_grub; fi
+    if [[ ${#kernels[@]} -gt 0 ]]; then update_boot_menu remove "${kernels[@]}"; fi
 }
 
 install_pkgs() {
     check_allowed recorded "$@"
-    local found=() missing=() pkg unit
+    local found=() missing=() kernels=() pkg unit
     if ! pacman -Sy; then log_error "No connection to the repositories: nothing was changed"; exit 5; fi
     for pkg in "$@"; do
         if pacman -Si -- "${pkg}" >/dev/null 2>&1; then found+=("${pkg}"); else missing+=("${pkg}"); fi
@@ -207,8 +213,9 @@ install_pkgs() {
         line_del "${AUDIT_RECORD}" "${pkg}"
     done
     for pkg in "${found[@]}"; do
-        if grep -qxF -- "${pkg}" /usr/lib/modules/*/pkgbase; then update_grub; break; fi
+        if grep -qxF -- "${pkg}" /usr/lib/modules/*/pkgbase; then kernels+=("${pkg}"); fi
     done
+    if [[ ${#kernels[@]} -gt 0 ]]; then update_boot_menu add "${kernels[@]}"; fi
     [[ -f "${STATE_FILE}" ]] || return 0
     while read -r unit; do
         if [[ -e "/usr/lib/systemd/system/${unit}" ]]; then

@@ -1,5 +1,6 @@
 """python3 -m unittest discover tests, from the repo folder. Nothing on the system is changed."""
 
+import importlib.machinery
 import importlib.util
 import os
 import subprocess
@@ -98,7 +99,7 @@ class Kernels(unittest.TestCase):
             for name, kernel in installed.items():
                 (Path(tmp) / name).mkdir()
                 (Path(tmp) / name / "pkgbase").write_text(kernel + "\n")
-            with mock.patch.object(kp, "MODULES", Path(tmp)), mock.patch.object(kp, "LIMINE", ()), \
+            with mock.patch.object(kp, "MODULES", Path(tmp)), \
                     mock.patch.object(kp.os, "uname", return_value=mock.Mock(release=release)):
                 return kp.kernels(dict.fromkeys(installed.values()))
 
@@ -149,6 +150,67 @@ class Files(unittest.TestCase):
                     mock.patch.object(kln_home, "BACKUP", home / "backup"), \
                     mock.patch.object(kln_home, "_running", return_value={"chromium"}):
                 self.assertEqual(kln_home.back_up(["chromium"]), (None, ["chromium"]))
+
+
+LIMINE = """timeout: 5
+default_entry: {default}
+
+/+Arch Linux
+    comment: machine
+    //linux
+        protocol: linux
+        path: boot():/vmlinuz-linux
+        module_path: boot():/initramfs-linux.img
+    //linux-lts
+        protocol: linux
+        path: boot():/vmlinuz-linux-lts#{sum}
+        module_path: boot():/initramfs-linux-lts.img
+/Windows
+    protocol: efi
+    path: boot():/EFI/Microsoft/Boot/bootmgfw.efi
+"""
+
+
+class Limine(unittest.TestCase):
+    """The hand-made Limine menu. Entries count from 1, folders too: folder 1, linux 2, lts 3, Windows 4."""
+
+    def setUp(self):
+        path = str(REPO / "usr/lib/kiro-lean/kln-limine")
+        loader = importlib.machinery.SourceFileLoader("limine", path)
+        spec = importlib.util.spec_from_loader("limine", loader)
+        self.lim = importlib.util.module_from_spec(spec)
+        sys.dont_write_bytecode = True
+        loader.exec_module(self.lim)
+
+    def menu(self, default):
+        return LIMINE.format(default=default, sum="a" * 128)
+
+    def test_default_moves_along(self):
+        for before, after in (("2", "2"), ("3", "2"), ("4", "3"), ("Arch Linux/linux-lts", "2"), ("Windows", "Windows")):
+            text, removed = self.lim.remove(self.menu(before), "linux-lts", "linux")
+            self.assertEqual(len(removed), 1)
+            self.assertIn(f"default_entry: {after}\n", text)
+            self.assertNotIn("linux-lts", text)
+            self.assertIn("vmlinuz-linux\n", text)
+
+    def test_linux_is_not_linux_lts(self):
+        text, _removed = self.lim.remove(self.menu("3"), "linux", "linux-lts")
+        self.assertIn("vmlinuz-linux-lts", text)
+        self.assertNotIn("vmlinuz-linux\n", text)
+        self.assertIn("default_entry: 2\n", text)
+
+    def test_unknown_running_kernel_changes_nothing(self):
+        self.assertEqual(self.lim.remove(self.menu("2"), "linux-lts", "linux-zen"), (self.menu("2"), []))
+
+    def test_empty_folder_goes(self):
+        text = self.menu("2") + "/Spare\n    //zen\n        path: boot():/vmlinuz-linux-zen"
+        self.assertNotIn("Spare", self.lim.remove(text, "linux-zen", "linux")[0])
+
+    def test_back_again(self):
+        for default in ("2", "4"):
+            text, removed = self.lim.remove(self.menu(default), "linux-lts", "linux")
+            self.assertEqual(self.lim.add(text, "linux-lts", "linux", removed),
+                             self.menu(default).replace("#" + "a" * 128, "").replace("    //linux-lts", "//linux-lts"))
 
 
 class Helper(unittest.TestCase):

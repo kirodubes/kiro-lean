@@ -26,7 +26,6 @@ TITLES = (
 )
 
 MODULES = Path("/usr/lib/modules")
-LIMINE = ("/boot/limine/limine.conf", "/boot/limine.conf", "/limine/limine.conf", "/limine.conf")
 # What belongs to one kernel and goes with it
 KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
 
@@ -121,9 +120,6 @@ def kernels(database):
     running = _kernel_of(os.uname().release)
     if running not in names:
         return dict.fromkeys(names, _("Restart first: the running kernel was updated"))
-    limine = any(os.path.exists(path) for path in LIMINE)
-    if limine and not {"limine-mkinitcpio-hook", "limine-dracut-support", "limine-entry-tool"}.intersection(database):
-        return dict.fromkeys(names, _("Your Limine boot menu would not be updated"))
     return {n: _("Running now") if n == running else "" for n in names}
 
 

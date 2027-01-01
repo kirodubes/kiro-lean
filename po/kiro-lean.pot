@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:13+0100\n"
+"POT-Creation-Date: 2027-01-01 11:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -434,29 +434,25 @@ msgstr ""
 msgid "KiroTux Plasma settings"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:123
+#: usr/share/kiro-lean/kln_packages.py:122
 msgid "Restart first: the running kernel was updated"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:126
-msgid "Your Limine boot menu would not be updated"
-msgstr ""
-
-#: usr/share/kiro-lean/kln_packages.py:127
+#: usr/share/kiro-lean/kln_packages.py:123
 msgid "Running now"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:163
+#: usr/share/kiro-lean/kln_packages.py:159
 #, python-brace-format
 msgid "{package} needs it"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:179
+#: usr/share/kiro-lean/kln_packages.py:175
 #, python-brace-format
 msgid "This choice would also remove a core part of the system: {packages}"
 msgstr ""
 
-#: usr/share/kiro-lean/kln_packages.py:182
+#: usr/share/kiro-lean/kln_packages.py:178
 #, python-brace-format
 msgid "{package} would go with it"
 msgstr ""

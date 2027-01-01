@@ -13,8 +13,8 @@ GTK4 Python app that makes an **installed** Kiro or KiroTux lean. Free, on every
   through Customize only.
 - **Root work:** only `usr/lib/kiro-lean/kln-helper` (`remove`, `install`). It repeats the checks of `kln_packages.py`; change
   both together.
-- **Kernels:** the running kernel always stays. Running kernel unknown (updated, not restarted): all stay. A Limine menu that
-  does not update by itself: all stay. GRUB's menu is rewritten by the helper.
+- **Kernels:** the running kernel always stays. Running kernel unknown (updated, not restarted): all stay. The
+  helper rewrites GRUB's menu; `kln-limine` edits a hand-made Limine menu and renumbers its default entry.
 - **Home folder:** never delete anything there. `kln_home.SETTINGS` is hand-made; `~/.claude` is left out on purpose.
 - `kln_packages.py` and `kln_home.py` import no GTK, so they can be tested.
 - Removed apps are also written to `/etc/kiro-extras-removed`, which kiro-audit reads.

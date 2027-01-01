@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Take a removed kernel out of a hand-made Limine menu, or put it back. Started as root by kln-helper.
+
+kln-limine remove|add KERNEL [KERNEL ...]
+
+Limine picks its default by number, counting every entry and folder, and stops booting by itself when that number
+names nothing. So the number moves along with the entries, and a folder that lost its last entry goes too.
+"""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+STORE = Path("/var/lib/kiro-lean")
+ROOTS = ("/boot", "/boot/efi", "/efi", "/")
+NAMES = ("EFI/limine/limine.conf", "EFI/BOOT/limine.conf", "limine/limine.conf", "limine.conf")
+DEFAULT = re.compile(r"^(\s*default_entry\s*:\s*)(.*?)\s*$", re.I)
+# A path may carry a checksum of the old file, which no longer fits a newer kernel
+CHECKSUM = re.compile(r"#[0-9a-fA-F]{128}\b")
+
+
+def _level(line):
+    text = line.strip()
+    return len(text) - len(text.lstrip("/"))
+
+
+def _title(line):
+    return line.strip().lstrip("/").lstrip("+").strip()
+
+
+def split(text):
+    """(lines before the first entry, [[lines of one entry], ...])."""
+    head, entries = [], []
+    for line in text.splitlines(keepends=True):
+        if line.strip().startswith("/"):
+            entries.append([line])
+        elif entries:
+            entries[-1].append(line)
+        else:
+            head.append(line)
+    return head, entries
+
+
+def boots(entry, kernel):
+    """True when this entry starts that kernel; linux does not match linux-lts."""
+    return bool(re.search(rf"vmlinuz-{re.escape(kernel)}(?![\w.-])", "".join(entry[1:])))
+
+
+def _renumber(head, change):
+    out = []
+    for line in head:
+        match = DEFAULT.match(line)
+        out.append(f"{match.group(1)}{change(match.group(2))}\n" if match else line)
+    return out
+
+
+def remove(text, kernel, running):
+    """(new text, the removed entries); unchanged when the running kernel would have no entry left."""
+    head, entries = split(text)
+    keep = [not boots(entry, kernel) for entry in entries]
+    if all(keep) or not any(boots(entry, running) for entry, stays in zip(entries, keep) if stays):
+        return text, []
+    removed = [entry for entry, stays in zip(entries, keep) if not stays]
+    folders = [i for i in range(len(entries) - 1) if _level(entries[i + 1][0]) > _level(entries[i][0])]
+    for i in reversed(folders):
+        inside = []
+        for j in range(i + 1, len(entries)):
+            if _level(entries[j][0]) <= _level(entries[i][0]):
+                break
+            inside.append(keep[j])
+        keep[i] = any(inside)
+    fallback = next(i for i, entry in enumerate(entries) if keep[i] and boots(entry, running))
+
+    def change(value):
+        if value.isdigit():
+            old = int(value) - 1
+            if old >= len(entries):
+                return value
+            target = old if keep[old] else fallback
+        elif any(re.split(r"(?<!\\)/", value)[-1] == _title(entry[0]) for entry in removed):
+            target = fallback
+        else:
+            return value
+        return str(sum(keep[:target]) + 1)
+
+    new_head = _renumber(head, change)
+    return "".join(new_head + [line for entry, stays in zip(entries, keep) if stays for line in entry]), removed
+
+
+def add(text, kernel, running, stored):
+    """The text with the stored entries behind the running kernel's entry, unless the kernel is there already."""
+    head, entries = split(text)
+    place = next((i for i, entry in enumerate(entries) if boots(entry, running)), None)
+    if place is None or not stored or any(boots(entry, kernel) for entry in entries):
+        return text
+    level = _level(entries[place][0])
+    if not entries[place][-1].endswith("\n"):
+        entries[place][-1] += "\n"
+    new = []
+    for entry in stored:
+        entry = [CHECKSUM.sub("", line) for line in entry]
+        new.append(["/" * level + entry[0].strip().lstrip("/") + "\n", *entry[1:]])
+        if not new[-1][-1].endswith("\n"):
+            new[-1][-1] += "\n"
+
+    def change(value):
+        return str(int(value) + len(new)) if value.isdigit() and int(value) > place + 1 else value
+
+    entries[place + 1:place + 1] = new
+    return "".join(_renumber(head, change) + [line for entry in entries for line in entry])
+
+
+def _write(path, text):
+    temporary = path.with_name(path.name + ".kiro-lean")
+    temporary.write_text(text, encoding="utf-8")
+    os.sync()
+    temporary.replace(path)
+
+
+def main():
+    """Change every Limine menu on this system."""
+    command, kernels = sys.argv[1], sys.argv[2:]
+    running = Path("/usr/lib/modules", os.uname().release, "pkgbase").read_text(encoding="utf-8").strip()
+    menus = {path.resolve() for path in (Path(root, name) for root in ROOTS for name in NAMES) if path.is_file()}
+    for path in sorted(menus):
+        text = path.read_text(encoding="utf-8")
+        for kernel in kernels:
+            store = STORE / f"limine-{kernel}.json"
+            saved = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+            if command == "remove":
+                text, entries = remove(text, kernel, running)
+                if entries:
+                    saved[str(path)] = entries
+                    store.write_text(json.dumps(saved), encoding="utf-8")
+            else:
+                text = add(text, kernel, running, saved.get(str(path), []))
+        if text != path.read_text(encoding="utf-8"):
+            _write(path, text)
+            print(f"Limine menu updated: {path}")
+
+
+if __name__ == "__main__":
+    main()
