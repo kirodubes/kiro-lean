@@ -91,6 +91,16 @@ class Plans(unittest.TestCase):
         self.assertEqual(plan.remove, ["linux-cachyos", "linux-cachyos-headers"])
 
 
+class UltraLean(unittest.TestCase):
+    """Ultra lean is everything Customize offers and the spare kernels."""
+
+    def test_ultra(self):
+        with mock.patch.object(kp, "kernels", return_value={"linux": "Running now", "linux-lts": ""}):
+            names = set(kp.ultra_names({}))
+        self.assertEqual(names, (kp.offered() | {"linux-lts"}) - set(kp.ULTRA_KEEP))
+        self.assertFalse(names & kp.protected())
+
+
 class Kernels(unittest.TestCase):
     """Which kernels may go."""
 

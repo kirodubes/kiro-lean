@@ -32,6 +32,9 @@ KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
 # What people got with a donation: never removed, not even along with something else (Erik, 2027-01-01)
 PREMIUM = re.compile(r"^(.+-premium|kirotux-wallpapers.*|kiro-atelier)$")
 
+# Kiro's shells have PAGER=most: without it man and git log stop working
+ULTRA_KEEP = ("most",)
+
 _NAME = re.compile(r"^[a-z0-9@._+-]+$")
 _BREAKS = re.compile(r"removing (\S+) breaks dependency .* required by (\S+)")
 
@@ -132,7 +135,7 @@ def kernel_parts(kernel, database):
 def ultra_names(database):
     """What Ultra lean removes here: everything that Customize offers, and the kernels that are not running."""
     spare = [name for name, stays in kernels(database).items() if not stays]
-    return spare + [name for _title, packages in categories() for name in packages]
+    return spare + [name for _title, packages in categories() for name in packages if name not in ULTRA_KEEP]
 
 
 def _menu_folders():
