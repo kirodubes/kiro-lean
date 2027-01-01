@@ -24,8 +24,9 @@ TITLES = (
     N_("Desktop extras"), N_("AI tools"), N_("Kiro tools"), N_("KiroTux Plasma settings"), N_("Apps of your desktop"),
 )
 
-# A choice file with a fixed place; made with Ctrl + click on Save my choice
+# A choice file with a fixed place, made with Ctrl + click on Save my choice; without it the list that comes with the app
 PERSONAL = Path.home() / ".config/kiro-lean/my-choice.txt"
+PERSONAL_SHIPPED = DATA / "my-choice.txt"
 MODULES = Path("/usr/lib/modules")
 # What belongs to one kernel and goes with it
 KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
@@ -294,7 +295,7 @@ def read_choice(path, database=None):
 
 def read_personal(database):
     """What the personal list (Ctrl + click on Ultra lean) removes here, or None without such a list."""
-    lines = _lines(PERSONAL)
+    lines = _lines(PERSONAL) or _lines(PERSONAL_SHIPPED)
     if not lines:
         return None
     spare = {name for name, stays in kernels(database).items() if not stays}

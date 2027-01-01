@@ -138,8 +138,11 @@ class Personal(unittest.TestCase):
         database = dict.fromkeys(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium"], (1, ""))
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.object(kp, "PERSONAL", Path(tmp) / "mine.txt"), \
+                mock.patch.object(kp, "PERSONAL_SHIPPED", Path(tmp) / "shipped.txt"), \
                 mock.patch.object(kp, "kernels", return_value={"linux": "Running now", "linux-lts": ""}):
             self.assertIsNone(kp.read_personal(database))
+            kp.PERSONAL_SHIPPED.write_text("linux-lts\n")
+            self.assertEqual(kp.read_personal(database), ["linux-lts"])
             kp.PERSONAL.write_text(kp.choice_text(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium", "peek"]))
             self.assertEqual(kp.read_personal(database), ["gimp", "linux-lts"])
 
