@@ -21,6 +21,7 @@
 - A summary after every removal and every Put back: a web page with what went or came back, the space it freed and what
   stayed and why. "Last summary" on the first page opens it again. Without a web browser the app offers
   to install one: Firefox, Brave, Chromium or Vivaldi.
+- In 14 languages.
 - Every job has its own folder in `~/.config/kiro-lean/logs/` with the complete output, also when it failed or was
   cancelled.
 - A Help page with the questions people ask, and the first page says in one sentence what the app is for.

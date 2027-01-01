@@ -324,7 +324,7 @@ class Level(Gtk.Box):
     """One feather on the first page: what it frees, its button, and a clear answer once it is done."""
 
     def __init__(self, icon, button, clicked):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=14, hexpand=True, valign=Gtk.Align.START)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=14, hexpand=True)
         self.icon, self.plan, self.asked = icon, None, False
         # The lines for the answer window, set by a click that found nothing to remove
         self.answer = None
@@ -332,6 +332,9 @@ class Level(Gtk.Box):
         picture.set_pixel_size(96)
         self._title = self._centred("kln-big")
         self._text = self._centred(None)
+        # The text takes the room that is left, so the buttons of both levels stand on one line
+        self._text.set_vexpand(True)
+        self._text.set_valign(Gtk.Align.START)
         self._button = _button(button, clicked, "suggested-action")
         self._button.add_css_class("kln-go")
         self._button.set_halign(Gtk.Align.CENTER)
