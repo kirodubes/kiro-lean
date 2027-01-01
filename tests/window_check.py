@@ -76,6 +76,8 @@ def check(what, good):
 
 window = Gtk.Window(default_width=900, default_height=760)
 window.working = False
+kln_home.SYSTEM_MENU = Path(tempfile.mkdtemp())
+(kln_home.SYSTEM_MENU / "vkcube.desktop").write_text("[Desktop Entry]\nName=Vulkan Cube\nExec=vkcube\n")
 body = kln_gui.Body(window)
 window.set_child(body)
 window.present()
@@ -91,7 +93,7 @@ body._make(body._lean, body._with_spare)
 settle()
 check("no Lean confirmation", len(windows()) == 1)
 close_all()
-body._make(body._ultra, hide=True)
+body._make(body._ultra)
 settle()
 check("no Ultra lean confirmation", len(windows()) == 1)
 close_all()
@@ -147,8 +149,13 @@ settle(0.2)
 check("no list of summaries", len(windows()) == 1 and len(kln_summary.everything()) == 1)
 close_all()
 
+check("Lean did not hide the menu entry", len(kln_home.hidden_entries()) == 1)
+
 # Put back: a missing repository, then the real thing
+body._select_back(lean=True)
+check("Back to lean shows the menu entries again", not body._entries.get_active())
 body._select_back()
+check("Everything leaves the menu entries hidden", body._entries.get_active())
 state["repos"] = {"chaotic-aur": ["gimp"]}
 body._put_back()
 settle(0.2)

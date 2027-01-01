@@ -7,8 +7,8 @@
 - First version: make an installed Kiro or KiroTux lean with one click, or choose which apps stay.
 - Ultra lean, the second feather: everything that Customize offers (6.9 GB on a new Kiro). The confirmation says what you
   would miss, and "Change this choice" opens Customize with the same ticks.
-- Ultra lean hides up to twelve entries in your own menu: Vulkan Cube (2), Qt V4L2 (2), Software Token (2), and Qt Assistant,
-  Designer, Linguist and D-Bus Viewer. Other apps need their packages. Put back shows them again.
+- Lean and Ultra lean hide up to twelve entries in your own menu: Vulkan Cube (2), Qt V4L2 (2), Software Token (2), and Qt Assistant,
+  Designer, Linguist and D-Bus Viewer, "YAD settings" and "Icon Browser". Other apps need their packages. Put back shows them again.
 - Kiro Lean waits up to a minute when another program uses pacman, such as the update check right after login.
 - On Customize a tick means "remove this".
 - The Lean confirmation asks about the spare kernel (off by default).
@@ -27,7 +27,6 @@
   cancelled.
 - A Help page with the questions people ask, and the first page says in one sentence what the app is for.
 - The status line shows which app is being downloaded, removed or installed, and that the last part can take minutes.
-- Ultra lean also hides "YAD settings" and "Icon Browser".
 - Put back says what it lists, and has two quick choices: Everything ticks the whole list, Back to lean only what Ultra lean took.
 - Put back first checks that the needed repositories are active in `/etc/pacman.conf`, and says which one is missing.
 - A warning before the last web browser goes. Browsers from the AUR and Flatpak count too.

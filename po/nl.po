@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-lean\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:01+0100\n"
+"POT-Creation-Date: 2027-01-01 14:35+0100\n"
 "PO-Revision-Date: 2027-01-01 14:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: none\n"
@@ -85,7 +85,7 @@ msgid "Size: {size}."
 msgstr "Grootte: {size}."
 
 #: usr/share/kiro-lean/kln_gui.py:195 usr/share/kiro-lean/kln_gui.py:251
-#: usr/share/kiro-lean/kln_gui.py:632
+#: usr/share/kiro-lean/kln_gui.py:633
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -205,7 +205,7 @@ msgstr "Overzichten"
 msgid "What Kiro Lean did on this system"
 msgstr "Wat Kiro Lean op dit systeem heeft gedaan"
 
-#: usr/share/kiro-lean/kln_gui.py:310 usr/share/kiro-lean/kln_gui.py:681
+#: usr/share/kiro-lean/kln_gui.py:310 usr/share/kiro-lean/kln_gui.py:682
 msgid "Open"
 msgstr "Openen"
 
@@ -308,11 +308,11 @@ msgstr "Wissen"
 msgid "Lean choice"
 msgstr "Compacte keuze"
 
-#: usr/share/kiro-lean/kln_gui.py:452 usr/share/kiro-lean/kln_gui.py:681
+#: usr/share/kiro-lean/kln_gui.py:452 usr/share/kiro-lean/kln_gui.py:682
 msgid "Import a choice"
 msgstr "Keuze importeren"
 
-#: usr/share/kiro-lean/kln_gui.py:453 usr/share/kiro-lean/kln_gui.py:660
+#: usr/share/kiro-lean/kln_gui.py:453 usr/share/kiro-lean/kln_gui.py:661
 msgid "Save my choice"
 msgstr "Mijn keuze opslaan"
 
@@ -345,7 +345,7 @@ msgstr "Als je apps terugzet, wordt je systeem ook bijgewerkt."
 msgid "Details"
 msgstr "Details"
 
-#: usr/share/kiro-lean/kln_gui.py:491 usr/share/kiro-lean/kln_gui.py:854
+#: usr/share/kiro-lean/kln_gui.py:491 usr/share/kiro-lean/kln_gui.py:856
 msgid "Open summary"
 msgstr "Overzicht openen"
 
@@ -432,12 +432,12 @@ msgstr[1] "{count} menu-items zijn nu verborgen: {names}."
 msgid "Checking your system…"
 msgstr "Je systeem controleren…"
 
-#: usr/share/kiro-lean/kln_gui.py:656
+#: usr/share/kiro-lean/kln_gui.py:657
 #, python-brace-format
 msgid "Not saved: {error}"
 msgstr "Niet opgeslagen: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:658
+#: usr/share/kiro-lean/kln_gui.py:659
 #, python-brace-format
 msgid ""
 "Saved in {path}. Keep a copy on another disk for your next installation."
@@ -445,20 +445,20 @@ msgstr ""
 "Opgeslagen in {path}. Bewaar een kopie op een andere schijf voor je volgende "
 "installatie."
 
-#: usr/share/kiro-lean/kln_gui.py:660
+#: usr/share/kiro-lean/kln_gui.py:661
 msgid "Save"
 msgstr "Opslaan"
 
-#: usr/share/kiro-lean/kln_gui.py:667
+#: usr/share/kiro-lean/kln_gui.py:668
 #, python-brace-format
 msgid "Cannot read this file: {error}"
 msgstr "Dit bestand kan niet worden gelezen: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:671
+#: usr/share/kiro-lean/kln_gui.py:672
 msgid "Nothing in this file can be removed here."
 msgstr "Er kan niets uit dit bestand worden verwijderd."
 
-#: usr/share/kiro-lean/kln_gui.py:673
+#: usr/share/kiro-lean/kln_gui.py:674
 #, python-brace-format
 msgid ""
 "Your choice is in the list: {apps} to remove. Press Remove when it looks "
@@ -467,7 +467,7 @@ msgstr ""
 "Je keuze staat in de lijst: {apps} om te verwijderen. Druk op ‘Verwijderen’ "
 "als alles er goed uitziet."
 
-#: usr/share/kiro-lean/kln_gui.py:676
+#: usr/share/kiro-lean/kln_gui.py:677
 #, python-brace-format
 msgid "{count} name skipped: not installed, or not offered here."
 msgid_plural "{count} names skipped: not installed, or not offered here."
@@ -476,28 +476,28 @@ msgstr[0] ""
 msgstr[1] ""
 "{count} namen overgeslagen: niet geïnstalleerd of hier niet beschikbaar."
 
-#: usr/share/kiro-lean/kln_gui.py:720
+#: usr/share/kiro-lean/kln_gui.py:721
 msgid "These apps stay:"
 msgstr "Deze apps blijven:"
 
-#: usr/share/kiro-lean/kln_gui.py:738
+#: usr/share/kiro-lean/kln_gui.py:739
 #, python-brace-format
 msgid "Done: {size} freed."
 msgstr "Klaar: {size} vrijgemaakt."
 
-#: usr/share/kiro-lean/kln_gui.py:745
+#: usr/share/kiro-lean/kln_gui.py:746
 #, python-brace-format
 msgid "{count} menu entry hidden."
 msgid_plural "{count} menu entries hidden."
 msgstr[0] "{count} menu-item verborgen."
 msgstr[1] "{count} menu-items verborgen."
 
-#: usr/share/kiro-lean/kln_gui.py:751
+#: usr/share/kiro-lean/kln_gui.py:752
 #, python-brace-format
 msgid "Your settings are in {folder}."
 msgstr "Je instellingen staan in {folder}."
 
-#: usr/share/kiro-lean/kln_gui.py:753
+#: usr/share/kiro-lean/kln_gui.py:754
 #, python-brace-format
 msgid ""
 "Settings left in place, the app was still open or a file could not be moved: "
@@ -506,41 +506,41 @@ msgstr ""
 "Instellingen behouden: de app stond nog open of een bestand kon niet worden "
 "verplaatst: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:760
+#: usr/share/kiro-lean/kln_gui.py:761
 msgid "Removing the apps…"
 msgstr "Apps verwijderen…"
 
-#: usr/share/kiro-lean/kln_gui.py:766
+#: usr/share/kiro-lean/kln_gui.py:768
 #, python-brace-format
 msgid "{count} menu entry is back."
 msgid_plural "{count} menu entries are back."
 msgstr[0] "{count} menu-item is terug."
 msgstr[1] "{count} menu-items zijn terug."
 
-#: usr/share/kiro-lean/kln_gui.py:788
+#: usr/share/kiro-lean/kln_gui.py:790
 #, python-brace-format
 msgid "Done: {apps} back."
 msgstr "Klaar: {apps} teruggezet."
 
-#: usr/share/kiro-lean/kln_gui.py:791
+#: usr/share/kiro-lean/kln_gui.py:793
 #, python-brace-format
 msgid "Your own settings are back too: {apps}."
 msgstr "Ook je eigen instellingen zijn teruggezet: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:793
+#: usr/share/kiro-lean/kln_gui.py:795
 #, python-brace-format
 msgid "Not found in your repositories: {apps}."
 msgstr "Niet gevonden in je repositories: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:801
+#: usr/share/kiro-lean/kln_gui.py:803
 msgid "Putting the apps back…"
 msgstr "Apps terugzetten…"
 
-#: usr/share/kiro-lean/kln_gui.py:836
+#: usr/share/kiro-lean/kln_gui.py:838
 msgid "Cancelled: nothing was changed."
 msgstr "Geannuleerd: er is niets gewijzigd."
 
-#: usr/share/kiro-lean/kln_gui.py:838
+#: usr/share/kiro-lean/kln_gui.py:840
 msgid ""
 "Another program is installing or removing software. Try again when it is "
 "ready."
@@ -548,24 +548,24 @@ msgstr ""
 "Een ander programma is software aan het installeren of verwijderen. Probeer "
 "het opnieuw zodra dat klaar is."
 
-#: usr/share/kiro-lean/kln_gui.py:840
+#: usr/share/kiro-lean/kln_gui.py:842
 msgid ""
 "No connection to the repositories: nothing was changed. Try again later."
 msgstr ""
 "Geen verbinding met de repositories: er is niets gewijzigd. Probeer het "
 "later opnieuw."
 
-#: usr/share/kiro-lean/kln_gui.py:843
+#: usr/share/kiro-lean/kln_gui.py:845
 #, python-brace-format
 msgid "Stopped: see the details. They are saved in {path}."
 msgstr "Gestopt: bekijk de details. Ze zijn opgeslagen in {path}."
 
-#: usr/share/kiro-lean/kln_gui.py:866
+#: usr/share/kiro-lean/kln_gui.py:868
 #, python-brace-format
 msgid "Downloading {package}…"
 msgstr "{package} downloaden…"
 
-#: usr/share/kiro-lean/kln_gui.py:870
+#: usr/share/kiro-lean/kln_gui.py:872
 msgid ""
 "Almost done: finishing the system. This can take some minutes, do not turn "
 "off your computer."

@@ -422,7 +422,7 @@ class Body(Gtk.Box):
         page = _margins(_vbox(26), 24)
         page.set_valign(Gtk.Align.CENTER)
         self._lean = Level("kiro-lean", _("Make it lean"), lambda: self._make(self._lean, self._with_spare))
-        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), lambda: self._make(self._ultra, hide=True))
+        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), lambda: self._make(self._ultra))
         page.append(_label(_("Found your favorite apps? Remove the rest, and put them back whenever you like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
@@ -580,12 +580,12 @@ class Body(Gtk.Box):
         self._answer(self._ultra, _("This system is ultra lean"), len(gone))
         log.log_timing("Lists shown")
 
-    def _make(self, level, with_spare=None, hide=False):
+    def _make(self, level, with_spare=None):
         if level.plan and level.plan.remove:
-            self._confirm(level.plan, with_spare, list(kln_home.menu_entries().values()) if hide else ())
+            self._confirm(level.plan, with_spare, list(kln_home.menu_entries().values()))
             return
         level.answer = [_("Everything was cleaned already.")]
-        hidden = kln_home.hide_entries() if hide else []
+        hidden = kln_home.hide_entries()
         if hidden:
             level.answer.append(ngettext("{count} menu entry is hidden now: {names}.",
                                          "{count} menu entries are hidden now: {names}.", len(hidden)).format(
@@ -618,7 +618,8 @@ class Body(Gtk.Box):
     def _select_back(self, lean=False):
         self._back.set_all(False)
         self._back.set_all(True, self._beyond_lean() if lean else None)
-        self._entries.set_active(self._entries.get_visible())
+        # Lean hides them too, so back to lean leaves them hidden
+        self._entries.set_active(self._entries.get_visible() and not lean)
 
     def _tick_lean(self):
         self._apps.set_all(False)
@@ -757,7 +758,8 @@ class Body(Gtk.Box):
 
         before = self._database
 
-        self._run("remove", plan.remove, len(plan.remove) + len(plan.along), _("Removing the apps…"), after, ultra=hide)
+        self._run("remove", plan.remove, len(plan.remove) + len(plan.along), _("Removing the apps…"), after,
+                  ultra=plan is self._ultra.plan)
 
     def _put_back(self):
         names = self._back.names(True)

@@ -6,10 +6,10 @@ Make an installed Kiro or KiroTux system lean with one click, or choose yourself
 
 - **Lean**: one button. Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay, the extra apps go.
   It is the same choice as *Lean* in the Kiro ISO Builder.
+  Lean and Ultra lean also hide menu entries of test and developer programs that other apps need, such as Vulkan Cube and
+  Qt Designer. Put back shows them again.
 - **Ultra lean**: everything that Customize offers, the spare kernel, browsers and Bluetooth included. Only your desktop
   and the core of the system stay. You see what you would miss first, and can change the choice there.
-  It also hides menu entries of test and developer programs that other apps need, such as Vulkan Cube and Qt Designer;
-  Put back shows them again.
 - **Customize**: every optional app with its description and size. Tick what you want to remove. Kernels are in the list
   too: an extra kernel goes together with its headers. The kernel that is running always stays. The boot menu follows:
   systemd-boot, GRUB and Limine.

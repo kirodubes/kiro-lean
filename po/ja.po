@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-lean\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:01+0100\n"
+"POT-Creation-Date: 2027-01-01 14:35+0100\n"
 "PO-Revision-Date: 2027-01-01 14:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: none\n"
@@ -79,7 +79,7 @@ msgid "Size: {size}."
 msgstr "サイズ: {size}。"
 
 #: usr/share/kiro-lean/kln_gui.py:195 usr/share/kiro-lean/kln_gui.py:251
-#: usr/share/kiro-lean/kln_gui.py:632
+#: usr/share/kiro-lean/kln_gui.py:633
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -197,7 +197,7 @@ msgstr "概要"
 msgid "What Kiro Lean did on this system"
 msgstr "このシステムでKiro Leanが行ったこと"
 
-#: usr/share/kiro-lean/kln_gui.py:310 usr/share/kiro-lean/kln_gui.py:681
+#: usr/share/kiro-lean/kln_gui.py:310 usr/share/kiro-lean/kln_gui.py:682
 msgid "Open"
 msgstr "開く"
 
@@ -301,11 +301,11 @@ msgstr "選択を解除"
 msgid "Lean choice"
 msgstr "軽量版の選択"
 
-#: usr/share/kiro-lean/kln_gui.py:452 usr/share/kiro-lean/kln_gui.py:681
+#: usr/share/kiro-lean/kln_gui.py:452 usr/share/kiro-lean/kln_gui.py:682
 msgid "Import a choice"
 msgstr "選択を読み込む"
 
-#: usr/share/kiro-lean/kln_gui.py:453 usr/share/kiro-lean/kln_gui.py:660
+#: usr/share/kiro-lean/kln_gui.py:453 usr/share/kiro-lean/kln_gui.py:661
 msgid "Save my choice"
 msgstr "選択を保存"
 
@@ -337,7 +337,7 @@ msgstr "アプリを戻すと、システムも更新されます。"
 msgid "Details"
 msgstr "詳細"
 
-#: usr/share/kiro-lean/kln_gui.py:491 usr/share/kiro-lean/kln_gui.py:854
+#: usr/share/kiro-lean/kln_gui.py:491 usr/share/kiro-lean/kln_gui.py:856
 msgid "Open summary"
 msgstr "概要を開く"
 
@@ -422,12 +422,12 @@ msgstr[0] "メニュー項目を{count}個非表示にしました: {names}。"
 msgid "Checking your system…"
 msgstr "システムを確認しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:656
+#: usr/share/kiro-lean/kln_gui.py:657
 #, python-brace-format
 msgid "Not saved: {error}"
 msgstr "保存されませんでした: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:658
+#: usr/share/kiro-lean/kln_gui.py:659
 #, python-brace-format
 msgid ""
 "Saved in {path}. Keep a copy on another disk for your next installation."
@@ -435,20 +435,20 @@ msgstr ""
 "{path} に保存しました。次回のインストールに備えて、別のディスクにもコピーを保"
 "存してください。"
 
-#: usr/share/kiro-lean/kln_gui.py:660
+#: usr/share/kiro-lean/kln_gui.py:661
 msgid "Save"
 msgstr "保存"
 
-#: usr/share/kiro-lean/kln_gui.py:667
+#: usr/share/kiro-lean/kln_gui.py:668
 #, python-brace-format
 msgid "Cannot read this file: {error}"
 msgstr "このファイルを読み込めません: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:671
+#: usr/share/kiro-lean/kln_gui.py:672
 msgid "Nothing in this file can be removed here."
 msgstr "このファイルには、ここで削除できるものがありません。"
 
-#: usr/share/kiro-lean/kln_gui.py:673
+#: usr/share/kiro-lean/kln_gui.py:674
 #, python-brace-format
 msgid ""
 "Your choice is in the list: {apps} to remove. Press Remove when it looks "
@@ -457,7 +457,7 @@ msgstr ""
 "選択内容を一覧に反映しました。削除するもの: {apps}。内容を確認して「削除」を"
 "押してください。"
 
-#: usr/share/kiro-lean/kln_gui.py:676
+#: usr/share/kiro-lean/kln_gui.py:677
 #, python-brace-format
 msgid "{count} name skipped: not installed, or not offered here."
 msgid_plural "{count} names skipped: not installed, or not offered here."
@@ -465,27 +465,27 @@ msgstr[0] ""
 "{count}個の名前をスキップしました。インストールされていないか、ここでは選択で"
 "きません。"
 
-#: usr/share/kiro-lean/kln_gui.py:720
+#: usr/share/kiro-lean/kln_gui.py:721
 msgid "These apps stay:"
 msgstr "次のアプリは残ります:"
 
-#: usr/share/kiro-lean/kln_gui.py:738
+#: usr/share/kiro-lean/kln_gui.py:739
 #, python-brace-format
 msgid "Done: {size} freed."
 msgstr "完了しました: {size}の空き容量が増えました。"
 
-#: usr/share/kiro-lean/kln_gui.py:745
+#: usr/share/kiro-lean/kln_gui.py:746
 #, python-brace-format
 msgid "{count} menu entry hidden."
 msgid_plural "{count} menu entries hidden."
 msgstr[0] "メニュー項目を{count}個非表示にしました。"
 
-#: usr/share/kiro-lean/kln_gui.py:751
+#: usr/share/kiro-lean/kln_gui.py:752
 #, python-brace-format
 msgid "Your settings are in {folder}."
 msgstr "設定は {folder} にあります。"
 
-#: usr/share/kiro-lean/kln_gui.py:753
+#: usr/share/kiro-lean/kln_gui.py:754
 #, python-brace-format
 msgid ""
 "Settings left in place, the app was still open or a file could not be moved: "
@@ -494,40 +494,40 @@ msgstr ""
 "設定はそのまま残しました。アプリが起動中だったか、ファイルを移動できませんで"
 "した: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:760
+#: usr/share/kiro-lean/kln_gui.py:761
 msgid "Removing the apps…"
 msgstr "アプリを削除しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:766
+#: usr/share/kiro-lean/kln_gui.py:768
 #, python-brace-format
 msgid "{count} menu entry is back."
 msgid_plural "{count} menu entries are back."
 msgstr[0] "メニュー項目が{count}個再表示されました。"
 
-#: usr/share/kiro-lean/kln_gui.py:788
+#: usr/share/kiro-lean/kln_gui.py:790
 #, python-brace-format
 msgid "Done: {apps} back."
 msgstr "完了しました: {apps} が戻りました。"
 
-#: usr/share/kiro-lean/kln_gui.py:791
+#: usr/share/kiro-lean/kln_gui.py:793
 #, python-brace-format
 msgid "Your own settings are back too: {apps}."
 msgstr "個人設定も戻りました: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:793
+#: usr/share/kiro-lean/kln_gui.py:795
 #, python-brace-format
 msgid "Not found in your repositories: {apps}."
 msgstr "リポジトリに見つかりません: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:801
+#: usr/share/kiro-lean/kln_gui.py:803
 msgid "Putting the apps back…"
 msgstr "アプリを戻しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:836
+#: usr/share/kiro-lean/kln_gui.py:838
 msgid "Cancelled: nothing was changed."
 msgstr "キャンセルしました。変更はありません。"
 
-#: usr/share/kiro-lean/kln_gui.py:838
+#: usr/share/kiro-lean/kln_gui.py:840
 msgid ""
 "Another program is installing or removing software. Try again when it is "
 "ready."
@@ -535,26 +535,26 @@ msgstr ""
 "別のプログラムがソフトウェアをインストールまたは削除しています。完了してか"
 "ら、もう一度お試しください。"
 
-#: usr/share/kiro-lean/kln_gui.py:840
+#: usr/share/kiro-lean/kln_gui.py:842
 msgid ""
 "No connection to the repositories: nothing was changed. Try again later."
 msgstr ""
 "リポジトリに接続できませんでした。変更はありません。あとでもう一度お試しくだ"
 "さい。"
 
-#: usr/share/kiro-lean/kln_gui.py:843
+#: usr/share/kiro-lean/kln_gui.py:845
 #, python-brace-format
 msgid "Stopped: see the details. They are saved in {path}."
 msgstr ""
 "処理を停止しました。詳細を確認してください。詳細は {path} に保存されていま"
 "す。"
 
-#: usr/share/kiro-lean/kln_gui.py:866
+#: usr/share/kiro-lean/kln_gui.py:868
 #, python-brace-format
 msgid "Downloading {package}…"
 msgstr "{package}をダウンロードしています…"
 
-#: usr/share/kiro-lean/kln_gui.py:870
+#: usr/share/kiro-lean/kln_gui.py:872
 msgid ""
 "Almost done: finishing the system. This can take some minutes, do not turn "
 "off your computer."

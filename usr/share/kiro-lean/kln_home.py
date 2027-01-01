@@ -37,13 +37,14 @@ SETTINGS = {
     "timeshift": ((), (".config/timeshift",)),
 }
 
-# Test programs, a VPN helper and Qt's developer tools (they come with VirtualBox), whose packages other apps need: Ultra
-# lean takes them out of this user's menu only
+# Test programs, a VPN helper and Qt's developer tools (they come with VirtualBox), whose packages other apps need: Lean
+# and Ultra lean take them out of this user's menu only
 MENU_ENTRIES = ("vkcube", "vkcubepp", "qv4l2", "qvidcap", "stoken-gui", "stoken-gui-small",
                 "assistant", "designer", "linguist", "qdbusviewer", "yad-settings", "yad-icon-browser")
 SYSTEM_MENU = Path("/usr/share/applications")
 USER_MENU = HOME / ".local/share/applications"
-_MARK = "# Hidden by Kiro Lean (Ultra lean). Put back in Kiro Lean shows it again, or delete this file."
+# Files of the first versions have more text after these words
+_MARK = "# Hidden by Kiro Lean"
 
 _CURSOR = re.compile(r"Bibata-[A-Za-z-]+")
 _CURSOR_FALLBACK = "capitaine-cursors"
@@ -77,7 +78,7 @@ def size(packages):
 
 
 def menu_entries():
-    """{entry: its name in the menu} of what Ultra lean would hide here; a user's own file is left alone."""
+    """{entry: its name in the menu} of what Lean and Ultra lean would hide here; a user's own file is left alone."""
     out = {}
     for entry in MENU_ENTRIES:
         try:
@@ -110,7 +111,7 @@ def hide_entries():
         try:
             USER_MENU.mkdir(parents=True, exist_ok=True)
             (USER_MENU / f"{entry}.desktop").write_text(
-                f"[Desktop Entry]\n{_MARK}\nType=Application\nName={name}\nNoDisplay=true\nHidden=true\n", encoding="utf-8")
+                f"[Desktop Entry]\n{_MARK}. Put back in Kiro Lean shows it again, or delete this file.\nType=Application\nName={name}\nNoDisplay=true\nHidden=true\n", encoding="utf-8")
         except OSError:
             continue
         done.append(name)
