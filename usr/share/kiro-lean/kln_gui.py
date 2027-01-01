@@ -647,6 +647,7 @@ class Body(Gtk.Box):
 
     def _save(self):
         names = self._choice()
+
         def write(path):
             try:
                 with open(path, "w", encoding="utf-8") as file:
