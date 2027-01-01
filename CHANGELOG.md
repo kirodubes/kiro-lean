@@ -10,6 +10,7 @@
 - Put back reinstalls what was removed and turns its services on again.
 - An extra kernel can go together with its headers; the boot menu follows with systemd-boot, GRUB and Limine.
 - Premium apps are never removed, not even along with another app.
+- A lean system says so, and offers to put apps back instead of a greyed-out button.
 - A warning before the last web browser goes. Browsers from the AUR and Flatpak count too.
 - Optional: move the settings of well-known apps to `~/.config/kiro-lean/backup/`.
 

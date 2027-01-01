@@ -221,9 +221,13 @@ class Body(Gtk.Box):
         self._lean_button.add_css_class("kln-go")
         self._lean_button.set_halign(Gtk.Align.CENTER)
         self._lean_button.set_sensitive(False)
+        # Instead of a dead button once there is nothing left to remove
+        self._lean_back = _button(_("Put apps back"), lambda: self._stack.set_visible_child_name("back"))
+        self._lean_back.set_halign(Gtk.Align.CENTER)
+        self._lean_back.set_visible(False)
         own = _button(_("Choose yourself"), lambda: self._stack.set_visible_child_name("customize"), "flat")
         own.set_halign(Gtk.Align.CENTER)
-        for widget in (self._lean_title, self._lean_text, self._lean_button, own):
+        for widget in (self._lean_title, self._lean_text, self._lean_button, self._lean_back, own):
             page.append(widget)
         return _scrolled(page)
 
@@ -308,10 +312,10 @@ class Body(Gtk.Box):
         self._back_text.set_label(_("Tick the apps you want again.") if gone else
                                   _("Nothing to put back: no app was removed with Kiro Lean."))
         self._count_back()
-        self._show_lean(plan)
+        self._show_lean(plan, len(gone))
         log.log_timing("Lists shown")
 
-    def _show_lean(self, plan):
+    def _show_lean(self, plan, gone):
         stays = _("Your desktop, Firefox, VLC, printing, Bluetooth and the basic tools stay.")
         self._lean_plan = None if isinstance(plan, str) else plan
         if self._lean_plan is None:
@@ -324,8 +328,15 @@ class Body(Gtk.Box):
                     count=len(plan.remove)) + " " + stays + " " + _("You see the list first, and you can put it all back."))
         else:
             self._lean_title.set_label(_("This system is lean"))
-            self._lean_text.set_label(stays)
-        self._lean_button.set_sensitive(bool(self._lean_plan and plan.remove))
+            text = _("The extra apps are gone, there is nothing left to do here.")
+            if gone:
+                text += " " + ngettext("{count} app was removed and can come back.",
+                                       "{count} apps were removed and can come back.", gone).format(count=gone)
+            self._lean_text.set_label(text)
+        todo = self._lean_plan is None or bool(plan.remove)
+        self._lean_button.set_visible(todo)
+        self._lean_button.set_sensitive(self._lean_plan is not None and todo)
+        self._lean_back.set_visible(not todo and gone > 0)
 
     def _count_choice(self):
         names = self._apps.names(False)
