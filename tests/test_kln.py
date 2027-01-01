@@ -99,6 +99,7 @@ class UltraLean(unittest.TestCase):
             names = set(kp.ultra_names({}))
         self.assertEqual(names, (kp.offered() | {"linux-lts"}) - set(kp.ULTRA_KEEP))
         self.assertFalse(names & kp.protected())
+        self.assertTrue(set(kp.ULTRA_KEEP) <= kp.offered())
 
 
 class Kernels(unittest.TestCase):

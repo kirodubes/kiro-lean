@@ -32,10 +32,20 @@ KERNEL_PARTS = ("-headers", "-nvidia", "-nvidia-open", "-zfs")
 # What people got with a donation: never removed, not even along with something else (Erik, 2027-01-01)
 PREMIUM = re.compile(r"^(.+-premium|kirotux-wallpapers.*|kiro-atelier)$")
 
-# Kiro's shells have PAGER=most: without it man and git log stop working. The others are the look of KiroTux Plasma, and
-# Ultra lean promises that the desktop stays; Customize still offers all of them
-ULTRA_KEEP = ("most", "kiro-plasma-system-settings", "kiro-plasma-window-management", "kiro-plasma-keybindings",
-              "kiro-plasma-dolphin", "kiro-plasma-konsole", "kiro-plasma-servicemenus")
+# What Ultra lean leaves alone because Kiro itself uses it; Customize still offers all of them. Found by comparing every
+# command of the 402 packages that went on a real computer with Kiro's own scripts (2027-01-01)
+ULTRA_KEEP = (
+    "most",  # PAGER in Kiro's shells: man and git log
+    "rate-mirrors",  # kiro-fix-mirrors, which Put back may need
+    "pacman-contrib",  # kiro-audit
+    "7zip", "unrar", "unzip",  # the extract function of the shells
+    "lshw",  # its menu entry in kiro-system-files does not hide itself
+    "lsb-release", "python-pywal16",  # window manager themes
+    "yad", "zenity",  # windows of Kiro's scripts
+    # the look of KiroTux Plasma: Ultra lean promises that the desktop stays
+    "kiro-plasma-system-settings", "kiro-plasma-window-management", "kiro-plasma-keybindings",
+    "kiro-plasma-dolphin", "kiro-plasma-konsole", "kiro-plasma-servicemenus",
+)
 
 _NAME = re.compile(r"^[a-z0-9@._+-]+$")
 _BREAKS = re.compile(r"removing (\S+) breaks dependency .* required by (\S+)")
