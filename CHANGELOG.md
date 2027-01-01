@@ -7,6 +7,9 @@
 - First version: make an installed Kiro or KiroTux lean with one click, or choose which apps stay.
 - Ultra lean, the second feather: everything that Customize offers (6.9 GB on a new Kiro). The confirmation says what you
   would miss, and "Change this choice" opens Customize with the same ticks.
+- Ultra lean hides up to ten entries in your own menu: Vulkan Cube (2), Qt V4L2 (2), Software Token (2), and Qt Assistant,
+  Designer, Linguist and D-Bus Viewer. Other apps need their packages. Put back shows them again.
+- Kiro Lean waits up to a minute when another program uses pacman, such as the update check right after login.
 - On Customize a tick means "remove this".
 - The Lean confirmation asks about the spare kernel (off by default).
 - Customize page with every optional app, its description and size, and the kernels that are not running.

@@ -68,6 +68,7 @@ STATE_FILE="${STATE_DIR}/removed"
 AUDIT_RECORD="/etc/kiro-extras-removed"
 # Never removed, not even along with something else; the same rule as PREMIUM in kln_packages.py
 PREMIUM='^(.+-premium|kirotux-wallpapers.*|kiro-atelier)$'
+DB_LOCK="/var/lib/pacman/db.lck"
 CURSOR_PACKAGE="bibata-cursor-theme"
 CURSOR_FALLBACK="capitaine-cursors"
 CURSOR_FILES=(
@@ -78,6 +79,28 @@ CURSOR_FILES=(
     /etc/sddm.conf.d/kde_settings.conf
     /usr/share/icons/default/index.theme
 )
+
+# An update check (pamac-tray does one right after login) locks pacman for some seconds
+wait_for_pacman() {
+    local seconds
+    for ((seconds = 0; seconds < 60; seconds++)); do
+        [[ -e "${DB_LOCK}" ]] || return 0
+        if [[ ${seconds} -eq 0 ]]; then log_info "Another program uses pacman: waiting for it"; fi
+        sleep 1
+    done
+    log_error "Another program still uses pacman: nothing was changed"
+    exit 6
+}
+
+# pacman with up to three tries, for a lock that came between the wait and the start
+run_pacman() {
+    local try
+    for try in 1 2 3; do
+        if pacman "$@"; then return 0; fi
+        [[ -e "${DB_LOCK}" && ${try} -lt 3 ]] || return 1
+        wait_for_pacman
+    done
+}
 
 line_add() {
     local file="$1" line="$2"
@@ -168,8 +191,13 @@ remove_pkgs() {
     done
     [[ ${#present[@]} -gt 0 ]] || { log_info "Nothing to remove"; return 0; }
 
-    mapfile -t gone < <(pacman -Rs --print --print-format '%n' -- "${present[@]}")
-    [[ ${#gone[@]} -gt 0 ]] || { log_error "pacman cannot remove this choice"; exit 3; }
+    local list
+    if ! list="$(pacman -Rs --print --print-format '%n' -- "${present[@]}" 2>&1)"; then
+        echo "${list}"
+        log_error "pacman cannot remove this choice: nothing was changed"
+        exit 3
+    fi
+    mapfile -t gone <<< "${list}"
     hit="$(printf '%s\n' "${gone[@]}" | grep -xFf <(grep -v '^#' "${DATA_DIR}/protected.txt") || true)"
     # A chosen kernel is on the protected list too, and may go
     for pkg in "${kernels[@]}"; do hit="$(grep -vxF -- "${pkg}" <<< "${hit}" || true)"; done
@@ -179,13 +207,14 @@ remove_pkgs() {
         exit 3
     fi
 
+    wait_for_pacman
     # Running without being enabled: a timer its package starts itself (plocate) stayed behind as "failed"
     mapfile -t units < <(units_of is-enabled enabled "${gone[@]}")
     mapfile -t running < <(units_of is-active active "${gone[@]}")
     for unit in "${units[@]}"; do systemctl disable "${unit}" || true; done
     for unit in "${units[@]}" "${running[@]}"; do systemctl stop "${unit}" || true; done
     log_section "Removing ${CYAN}${#gone[@]}${RESET} packages"
-    if ! pacman -Rns --noconfirm -- "${present[@]}"; then
+    if ! run_pacman -Rns --noconfirm -- "${present[@]}"; then
         for unit in "${units[@]}"; do systemctl enable "${unit}" || true; done
         for unit in "${running[@]}"; do systemctl start "${unit}" || true; done
         log_error "pacman stopped: nothing was removed"
@@ -205,7 +234,8 @@ remove_pkgs() {
 install_pkgs() {
     check_allowed recorded "$@"
     local found=() missing=() kernels=() pkg unit
-    if ! pacman -Sy; then log_error "No connection to the repositories: nothing was changed"; exit 5; fi
+    wait_for_pacman
+    if ! run_pacman -Sy; then log_error "No connection to the repositories: nothing was changed"; exit 5; fi
     for pkg in "$@"; do
         if pacman -Si -- "${pkg}" >/dev/null 2>&1; then found+=("${pkg}"); else missing+=("${pkg}"); fi
     done
@@ -213,7 +243,7 @@ install_pkgs() {
     [[ ${#found[@]} -gt 0 ]] || { log_error "Nothing to install"; exit 4; }
     # Together with the system update: Arch does not support installing against newer databases without it
     log_section "Installing ${CYAN}${#found[@]}${RESET} packages"
-    pacman -Su --needed --noconfirm -- "${found[@]}"
+    run_pacman -Su --needed --noconfirm -- "${found[@]}"
     for pkg in "${found[@]}"; do
         line_del "${STATE_FILE}" "pkg:${pkg}"
         line_del "${AUDIT_RECORD}" "${pkg}"

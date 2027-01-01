@@ -11,7 +11,6 @@ from kln_i18n import N_, _
 
 DATA = Path(__file__).resolve().parent / "data"
 LOCAL_DB = Path("/var/lib/pacman/local")
-DB_LOCK = Path("/var/lib/pacman/db.lck")
 SESSIONS = Path("/usr/share/xsessions")
 STATE = Path("/var/lib/kiro-lean/removed")
 # The KiroTux installer writes the apps that were unticked there, in the same one-name-per-line form
@@ -260,11 +259,6 @@ def missing_repos(names):
         if package in names and not active.intersection(repos):
             out.setdefault(repos[0], []).append(package)
     return out
-
-
-def busy():
-    """Another program is installing or removing packages."""
-    return DB_LOCK.exists()
 
 
 def choice_text(names):

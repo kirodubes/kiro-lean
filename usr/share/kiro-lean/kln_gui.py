@@ -21,8 +21,9 @@ TWEAK_TOOL = "archlinux-tweak-tool"
 CURSOR = "bibata-cursor-theme"
 # pkexec's own exit codes: the password window was closed, or the password was wrong
 CANCELLED = (126, 127)
-# kln-helper's own exit code
+# kln-helper's own exit codes
 NO_CONNECTION = 5
+PACMAN_BUSY = 6
 
 
 def _label(text="", css=None, **props):
@@ -130,7 +131,7 @@ class AppList(Gtk.Box):
 class Confirm(Gtk.Window):
     """Everything that will go, before anything goes."""
 
-    def __init__(self, parent, plan, database, kernels, on_yes, on_change, with_spare=None):
+    def __init__(self, parent, plan, database, kernels, on_yes, on_change, with_spare=None, entries=()):
         super().__init__(title=_("Remove these apps?"), transient_for=parent, modal=True,
                          default_width=620, default_height=620)
         box = _margins(_vbox(12), 18)
@@ -159,6 +160,7 @@ class Confirm(Gtk.Window):
         self._part(content, _("Your choice"), [(p, database[p][1]) for p in plan.remove])
         self._part(content, _("Goes along, nothing else uses it"), [(p, database[p][1]) for p in plan.along])
         self._part(content, _("Stays"), sorted(plan.kept.items()))
+        self._part(content, _("Hidden from your menu, other apps need them"), [(name, "") for name in entries])
         box.append(_scrolled(content))
         box.append(_label(_("Your files and your own settings in your home folder stay. System-wide settings of these "
                             "apps in /etc go. You can put the apps back later."), "info-label"))
@@ -179,7 +181,7 @@ class Confirm(Gtk.Window):
         def yes():
             backup = known if self._backup and self._backup.get_active() else []
             self.close()
-            on_yes(with_spare if extra and extra.get_active() else plan, backup)
+            on_yes(with_spare if extra and extra.get_active() else plan, backup, bool(entries))
 
         buttons.append(_button(_("Cancel"), self.close))
         buttons.append(_button(_("Change this choice"), lambda: (self.close(), on_change(plan))))
@@ -325,7 +327,7 @@ class Body(Gtk.Box):
         page = _margins(_vbox(26), 24)
         page.set_valign(Gtk.Align.CENTER)
         self._lean = Level("kiro-lean", _("Make Kiro lean"), lambda: self._make(self._lean, self._with_spare))
-        self._ultra = Level("kiro-lean-ultra", _("Make Kiro ultra lean"), lambda: self._make(self._ultra))
+        self._ultra = Level("kiro-lean-ultra", _("Make Kiro ultra lean"), lambda: self._make(self._ultra, hide=True))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
         levels.append(self._ultra)
@@ -363,10 +365,13 @@ class Body(Gtk.Box):
         page = _margins(_vbox(10), 14)
         self._back_text = _label()
         page.append(self._back_text)
+        self._entries = Gtk.CheckButton(label=_("Show the hidden menu entries again"), visible=False)
+        self._entries.connect("toggled", lambda _widget: self._count_back())
+        page.append(self._entries)
         self._back = AppList(self._count_back, False)
         page.append(_scrolled(self._back))
         row = _hbox()
-        row.append(_button(_("Select all"), lambda: self._back.set_all(True)))
+        row.append(_button(_("Select all"), self._select_back))
         row.append(_label(_("Putting apps back also updates your system."), "info-label", hexpand=True))
         self._back_button = _button(_("Put back"), self._put_back, "suggested-action")
         row.append(self._back_button)
@@ -418,6 +423,11 @@ class Body(Gtk.Box):
             log.log_error(str(error))
             return str(error)
 
+    def _say_hidden(self, names):
+        if names:
+            self._say(ngettext("{count} menu entry hidden: {names}.", "{count} menu entries hidden: {names}.",
+                               len(names)).format(count=len(names), names=", ".join(dict.fromkeys(names))))
+
     def _show(self, database, lean, with_spare, ultra, gone):
         ticks, back_ticks = ({p: check.get_active() for p, check in page.checks.items()}
                              for page in (self._apps, self._back))
@@ -430,21 +440,27 @@ class Body(Gtk.Box):
         back = [(title, [p for p in pkgs if p in gone]) for title, pkgs in kln_packages.categories()]
         back.insert(0, (_("Kernels"), [p for p in gone if p not in kln_packages.offered()]))
         self._back.fill([(title, pkgs) for title, pkgs in back if pkgs], database, back_ticks)
-        self._back_text.set_label(_("Tick the apps you want again.") if gone else
+        self._back_text.set_label(_("Tick what you want again.") if gone or kln_home.hidden_entries() else
                                   _("Nothing to put back: no app was removed with Kiro Lean."))
+        hidden = bool(kln_home.hidden_entries())
+        self._entries.set_visible(hidden)
+        if not hidden:
+            self._entries.set_active(False)
         self._count_back()
         self._with_spare = with_spare
         self._lean.show_plan(lean, _("Firefox, VLC, printing, Bluetooth and the basic tools stay."), _("This system is lean"),
                              _("Yes, this system is lean now"))
         self._ultra.show_plan(ultra, _("Only your desktop and the core of the system stay. No browser, no Bluetooth."),
                               _("This system is ultra lean"), _("Yes, this system is ultra lean now"))
-        self._lean_back.set_visible(bool(gone))
+        self._lean_back.set_visible(bool(gone) or hidden)
         log.log_timing("Lists shown")
 
-    def _make(self, level, with_spare=None):
+    def _make(self, level, with_spare=None, hide=False):
         if level.plan and level.plan.remove:
-            self._confirm(level.plan, with_spare)
+            self._confirm(level.plan, with_spare, list(kln_home.menu_entries().values()) if hide else ())
             return
+        if hide:
+            self._say_hidden(kln_home.hide_entries())
         # Nothing to remove as far as we know: look again and say so, a click always gets an answer
         level.asked = True
         level.wait(_("Checking your system…"))
@@ -464,7 +480,11 @@ class Body(Gtk.Box):
         return [p for p in self._apps.names(True) + list(self._back.checks) if p in kln_packages.offered()]
 
     def _count_back(self):
-        self._back_button.set_sensitive(bool(self._back.names(True)))
+        self._back_button.set_sensitive(bool(self._back.names(True)) or self._entries.get_active())
+
+    def _select_back(self):
+        self._back.set_all(True)
+        self._entries.set_active(self._entries.get_visible())
 
     def _tick_lean(self):
         self._apps.set_all(False)
@@ -535,12 +555,6 @@ class Body(Gtk.Box):
         self._status.set_label(text)
         self._details.set_visible(self._output.get_buffer().get_char_count() > 0)
 
-    def _free(self):
-        if kln_packages.busy():
-            self._say(_("Another program is installing or removing software. Try again when it is ready."))
-            return False
-        return True
-
     def _remove_choice(self):
         names = self._apps.names(True)
         self._remove_button.set_sensitive(False)
@@ -562,17 +576,16 @@ class Body(Gtk.Box):
 
         _in_thread(work, done)
 
-    def _confirm(self, plan, with_spare=None):
-        if self._free():
-            Confirm(self._window, plan, self._database, self._kernels, self._remove, self._change,
-                    with_spare).present()
+    def _confirm(self, plan, with_spare=None, entries=()):
+        Confirm(self._window, plan, self._database, self._kernels, self._remove, self._change,
+                with_spare, entries).present()
 
     def _change(self, plan):
         self._apps.set_all(False)
         self._apps.set_all(True, set(plan.remove))
         self._stack.set_visible_child_name("customize")
 
-    def _remove(self, plan, backup):
+    def _remove(self, plan, backup, hide):
         def after():
             """Runs off the GTK thread once the apps are gone."""
             notes = [_("Done: {size} freed.").format(size=kln_packages.human(plan.size))]
@@ -580,6 +593,11 @@ class Body(Gtk.Box):
             self._lean.asked = self._ultra.asked = True
             if CURSOR in plan.remove:
                 kln_home.cursor_fallback()
+            if hide:
+                hidden = len(kln_home.hide_entries())
+                if hidden:
+                    notes.append(ngettext("{count} menu entry hidden.", "{count} menu entries hidden.",
+                                          hidden).format(count=hidden))
             if backup:
                 folder, left = kln_home.back_up(backup)
                 if folder:
@@ -593,8 +611,14 @@ class Body(Gtk.Box):
 
     def _put_back(self):
         names = self._back.names(True)
-        if not self._free():
-            return
+        if self._entries.get_active():
+            shown = kln_home.show_entries()
+            self._say(ngettext("{count} menu entry is back.", "{count} menu entries are back.", shown).format(count=shown))
+            self._entries.set_visible(False)
+            self._entries.set_active(False)
+            if not names:
+                self.refresh()
+                return
         missing = kln_packages.missing_repos(names)
         if missing:
             waiting = {p for packages in missing.values() for p in packages}
@@ -637,6 +661,8 @@ class Body(Gtk.Box):
             code = process.wait()
             if code in CANCELLED:
                 return _("Cancelled: nothing was changed.")
+            if code == PACMAN_BUSY:
+                return _("Another program is installing or removing software. Try again when it is ready.")
             if code == NO_CONNECTION:
                 return _("No connection to the repositories: nothing was changed. Try again later.")
             if code != 0:

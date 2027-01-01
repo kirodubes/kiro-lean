@@ -213,6 +213,21 @@ class Files(unittest.TestCase):
                 self.assertEqual((home / ".config/GIMP/3.0/gimprc").read_text(), "mine")
                 self.assertFalse(folder.exists())
 
+    def test_menu_entries_hide_and_come_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            system, user = Path(tmp) / "system", Path(tmp) / "user"
+            system.mkdir()
+            user.mkdir()
+            for entry in ("vkcube", "qv4l2"):
+                (system / f"{entry}.desktop").write_text(f"[Desktop Entry]\nName={entry} name\nExec={entry}\n")
+            (user / "qv4l2.desktop").write_text("[Desktop Entry]\nName=my own\n")
+            with mock.patch.object(kln_home, "SYSTEM_MENU", system), mock.patch.object(kln_home, "USER_MENU", user):
+                self.assertEqual(kln_home.hide_entries(), ["vkcube name"])
+                self.assertIn("NoDisplay=true", (user / "vkcube.desktop").read_text())
+                self.assertEqual(kln_home.hide_entries(), [])
+                self.assertEqual(kln_home.show_entries(), 1)
+                self.assertEqual([p.name for p in user.iterdir()], ["qv4l2.desktop"])
+
     def test_open_app_keeps_its_settings(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)

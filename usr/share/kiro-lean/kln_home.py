@@ -37,6 +37,14 @@ SETTINGS = {
     "timeshift": ((), (".config/timeshift",)),
 }
 
+# Test programs, a VPN helper and Qt's developer tools (they come with VirtualBox), whose packages other apps need: Ultra
+# lean takes them out of this user's menu only
+MENU_ENTRIES = ("vkcube", "vkcubepp", "qv4l2", "qvidcap", "stoken-gui", "stoken-gui-small",
+                "assistant", "designer", "linguist", "qdbusviewer")
+SYSTEM_MENU = Path("/usr/share/applications")
+USER_MENU = HOME / ".local/share/applications"
+_MARK = "# Hidden by Kiro Lean (Ultra lean). Put back in Kiro Lean shows it again, or delete this file."
+
 _CURSOR = re.compile(r"Bibata-[A-Za-z-]+")
 _CURSOR_FALLBACK = "capitaine-cursors"
 _CURSOR_FILES = (".config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml", ".config/gtk-3.0/settings.ini",
@@ -66,6 +74,55 @@ def size(packages):
                     except OSError:
                         continue
     return total
+
+
+def menu_entries():
+    """{entry: its name in the menu} of what Ultra lean would hide here; a user's own file is left alone."""
+    out = {}
+    for entry in MENU_ENTRIES:
+        try:
+            text = (SYSTEM_MENU / f"{entry}.desktop").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if not (USER_MENU / f"{entry}.desktop").exists():
+            name = re.search(r"^Name=(.*)$", text, re.M)
+            out[entry] = name.group(1).strip() if name else entry
+    return out
+
+
+def hidden_entries():
+    """The files with which this app hides menu entries."""
+    out = []
+    for entry in MENU_ENTRIES:
+        path = USER_MENU / f"{entry}.desktop"
+        try:
+            if _MARK in path.read_text(encoding="utf-8", errors="replace"):
+                out.append(path)
+        except OSError:
+            continue
+    return out
+
+
+def hide_entries():
+    """Hide the menu entries; return the names that are gone from the menu."""
+    done = []
+    for entry, name in menu_entries().items():
+        try:
+            USER_MENU.mkdir(parents=True, exist_ok=True)
+            (USER_MENU / f"{entry}.desktop").write_text(
+                f"[Desktop Entry]\n{_MARK}\nType=Application\nName={name}\nNoDisplay=true\nHidden=true\n", encoding="utf-8")
+        except OSError:
+            continue
+        done.append(name)
+    return done
+
+
+def show_entries():
+    """Show the hidden menu entries again; return how many."""
+    paths = hidden_entries()
+    for path in paths:
+        path.unlink(missing_ok=True)
+    return len(paths)
 
 
 def _running():
