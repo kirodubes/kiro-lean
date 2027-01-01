@@ -468,6 +468,8 @@ class Body(Gtk.Box):
         def after():
             """Runs off the GTK thread once the apps are gone."""
             notes = [_("Done: {size} freed.").format(size=kln_packages.human(plan.size))]
+            # The page gives the answer in big letters as well, when nothing extra is left
+            self._asked = True
             if CURSOR in plan.remove:
                 kln_home.cursor_fallback()
             if backup:
