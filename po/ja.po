@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-lean\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:58+0100\n"
+"POT-Creation-Date: 2027-01-01 13:59+0100\n"
 "PO-Revision-Date: 2027-01-01 14:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: none\n"
@@ -17,42 +17,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/share/kiro-lean/kln_gui.py:83
+#: usr/share/kiro-lean/kln_gui.py:77
 #, python-brace-format
 msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count}個のアプリ"
 
-#: usr/share/kiro-lean/kln_gui.py:150
+#: usr/share/kiro-lean/kln_gui.py:144
 msgid "Remove these apps?"
 msgstr "これらのアプリを削除しますか？"
 
-#: usr/share/kiro-lean/kln_gui.py:156
+#: usr/share/kiro-lean/kln_gui.py:150
 msgid "It is your way back in when an update breaks the kernel you use now."
 msgstr "今使っているカーネルの更新で問題が起きたとき、元に戻すために使えます。"
 
-#: usr/share/kiro-lean/kln_gui.py:160
+#: usr/share/kiro-lean/kln_gui.py:154
 #, python-brace-format
 msgid "Also remove the spare kernel {kernels} ({size})"
 msgstr "予備のカーネル {kernels}（{size}）も削除する"
 
-#: usr/share/kiro-lean/kln_gui.py:175
+#: usr/share/kiro-lean/kln_gui.py:169
 msgid "Your choice"
 msgstr "選択内容"
 
-#: usr/share/kiro-lean/kln_gui.py:176
+#: usr/share/kiro-lean/kln_gui.py:170
 msgid "Goes along, nothing else uses it"
 msgstr "一緒に削除されます。ほかのアプリでは使われていません"
 
-#: usr/share/kiro-lean/kln_gui.py:177
+#: usr/share/kiro-lean/kln_gui.py:171
 msgid "Stays"
 msgstr "残ります"
 
-#: usr/share/kiro-lean/kln_gui.py:178
+#: usr/share/kiro-lean/kln_gui.py:172
 msgid "Hidden from your menu, other apps need them"
 msgstr "メニューには表示されませんが、ほかのアプリが必要としています"
 
-#: usr/share/kiro-lean/kln_gui.py:180
+#: usr/share/kiro-lean/kln_gui.py:174
 msgid ""
 "Your files and your own settings in your home folder stay. System-wide "
 "settings of these apps in /etc go. You can put the apps back later."
@@ -60,12 +60,12 @@ msgstr ""
 "ホームフォルダー内のファイルと個人設定は残ります。/etc にあるアプリのシステム"
 "全体の設定は削除されます。アプリはあとから戻せます。"
 
-#: usr/share/kiro-lean/kln_gui.py:186
+#: usr/share/kiro-lean/kln_gui.py:180
 #, python-brace-format
 msgid "Also move your own settings of these apps to a backup folder: {apps}"
 msgstr "これらのアプリの個人設定もバックアップフォルダーに移動する: {apps}"
 
-#: usr/share/kiro-lean/kln_gui.py:188
+#: usr/share/kiro-lean/kln_gui.py:182
 msgid ""
 "They go to ~/.config/kiro-lean/backup and come back when you put the app "
 "back. Close these apps first."
@@ -73,29 +73,29 @@ msgstr ""
 "設定は ~/.config/kiro-lean/backup に移動し、アプリの復元時に戻ります。先にア"
 "プリを終了してください。"
 
-#: usr/share/kiro-lean/kln_gui.py:192
+#: usr/share/kiro-lean/kln_gui.py:186
 #, python-brace-format
 msgid "Size: {size}."
 msgstr "サイズ: {size}。"
 
-#: usr/share/kiro-lean/kln_gui.py:201 usr/share/kiro-lean/kln_gui.py:257
-#: usr/share/kiro-lean/kln_gui.py:658
+#: usr/share/kiro-lean/kln_gui.py:195 usr/share/kiro-lean/kln_gui.py:251
+#: usr/share/kiro-lean/kln_gui.py:632
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: usr/share/kiro-lean/kln_gui.py:202
+#: usr/share/kiro-lean/kln_gui.py:196
 msgid "Change this choice"
 msgstr "この選択を変更"
 
-#: usr/share/kiro-lean/kln_gui.py:203 usr/share/kiro-lean/kln_gui.py:464
+#: usr/share/kiro-lean/kln_gui.py:197 usr/share/kiro-lean/kln_gui.py:458
 msgid "Remove"
 msgstr "削除"
 
-#: usr/share/kiro-lean/kln_gui.py:211
+#: usr/share/kiro-lean/kln_gui.py:205
 msgid "No web browser will be left on this system."
 msgstr "このシステムにはウェブブラウザーが残りません。"
 
-#: usr/share/kiro-lean/kln_gui.py:212
+#: usr/share/kiro-lean/kln_gui.py:206
 msgid ""
 "Keep one if you want to go online. You can also put one back later with Kiro "
 "Lean."
@@ -103,45 +103,45 @@ msgstr ""
 "インターネットを使う場合は、1つ残してください。Kiro Lean であとから復元するこ"
 "ともできます。"
 
-#: usr/share/kiro-lean/kln_gui.py:214
+#: usr/share/kiro-lean/kln_gui.py:208
 msgid "A Bluetooth mouse, keyboard or headset stops working."
 msgstr "Bluetooth マウス、キーボード、ヘッドセットが使えなくなります。"
 
-#: usr/share/kiro-lean/kln_gui.py:214
+#: usr/share/kiro-lean/kln_gui.py:208
 msgid "Bluetooth goes."
 msgstr "Bluetooth 機能が削除されます。"
 
-#: usr/share/kiro-lean/kln_gui.py:216
+#: usr/share/kiro-lean/kln_gui.py:210
 msgid "Nothing filters connections to this computer any more."
 msgstr "このコンピューターへの接続を制限するものがなくなります。"
 
-#: usr/share/kiro-lean/kln_gui.py:216
+#: usr/share/kiro-lean/kln_gui.py:210
 msgid "The firewall goes."
 msgstr "ファイアウォールが削除されます。"
 
-#: usr/share/kiro-lean/kln_gui.py:218
+#: usr/share/kiro-lean/kln_gui.py:212
 msgid "The spare kernel goes."
 msgstr "予備のカーネルが削除されます。"
 
-#: usr/share/kiro-lean/kln_gui.py:224
+#: usr/share/kiro-lean/kln_gui.py:218
 #, python-brace-format
 msgid "{count} package goes and frees {size}"
 msgid_plural "{count} packages go and free {size}"
 msgstr[0] "{count}個のパッケージを削除して、{size}の空き容量を増やします"
 
-#: usr/share/kiro-lean/kln_gui.py:244
+#: usr/share/kiro-lean/kln_gui.py:238
 msgid "A repository is missing"
 msgstr "リポジトリが見つかりません"
 
-#: usr/share/kiro-lean/kln_gui.py:247
+#: usr/share/kiro-lean/kln_gui.py:241
 msgid "Not every app can come back yet"
 msgstr "まだ復元できないアプリがあります"
 
-#: usr/share/kiro-lean/kln_gui.py:248
+#: usr/share/kiro-lean/kln_gui.py:242
 msgid "These repositories are not active in /etc/pacman.conf:"
 msgstr "次のリポジトリは /etc/pacman.conf で有効になっていません:"
 
-#: usr/share/kiro-lean/kln_gui.py:254
+#: usr/share/kiro-lean/kln_gui.py:248
 msgid ""
 "Turn them on in ArchLinux Tweak Tool, on the Pacman page, and press Put back "
 "again."
@@ -149,23 +149,23 @@ msgstr ""
 "ArchLinux Tweak Tool の Pacman ページで有効にしてから、もう一度「戻す」を押し"
 "てください。"
 
-#: usr/share/kiro-lean/kln_gui.py:259
+#: usr/share/kiro-lean/kln_gui.py:253
 msgid "Put back the others"
 msgstr "ほかのアプリを戻す"
 
-#: usr/share/kiro-lean/kln_gui.py:261
+#: usr/share/kiro-lean/kln_gui.py:255
 msgid "Open ArchLinux Tweak Tool"
 msgstr "ArchLinux Tweak Tool を開く"
 
-#: usr/share/kiro-lean/kln_gui.py:274
+#: usr/share/kiro-lean/kln_gui.py:268
 msgid "No web browser"
 msgstr "ウェブブラウザーがありません"
 
-#: usr/share/kiro-lean/kln_gui.py:277
+#: usr/share/kiro-lean/kln_gui.py:271
 msgid "Which web browser do you want?"
 msgstr "どのウェブブラウザーを使いますか？"
 
-#: usr/share/kiro-lean/kln_gui.py:278
+#: usr/share/kiro-lean/kln_gui.py:272
 msgid ""
 "The summary is a web page, like the pages you visit on the internet. Only a "
 "web browser can show it, and there is none left on this system."
@@ -173,7 +173,7 @@ msgstr ""
 "概要は、インターネットで見るページのようなウェブページです。表示にはウェブブ"
 "ラウザーが必要ですが、このシステムにはもう残っていません。"
 
-#: usr/share/kiro-lean/kln_gui.py:280
+#: usr/share/kiro-lean/kln_gui.py:274
 msgid ""
 "Choose one and Kiro Lean installs it. The summary then opens by itself. You "
 "can remove the browser again later."
@@ -181,89 +181,89 @@ msgstr ""
 "どれかを選ぶと、Kiro Leanがインストールし、概要が自動で開きます。あとでブラウ"
 "ザーを削除することもできます。"
 
-#: usr/share/kiro-lean/kln_gui.py:295
+#: usr/share/kiro-lean/kln_gui.py:289
 msgid "Not now"
 msgstr "今はしない"
 
-#: usr/share/kiro-lean/kln_gui.py:296
+#: usr/share/kiro-lean/kln_gui.py:290
 msgid "Install"
 msgstr "インストール"
 
-#: usr/share/kiro-lean/kln_gui.py:304 usr/share/kiro-lean/kln_gui.py:444
+#: usr/share/kiro-lean/kln_gui.py:298 usr/share/kiro-lean/kln_gui.py:438
 msgid "Summaries"
 msgstr "概要"
 
-#: usr/share/kiro-lean/kln_gui.py:307
+#: usr/share/kiro-lean/kln_gui.py:301
 msgid "What Kiro Lean did on this system"
 msgstr "このシステムでKiro Leanが行ったこと"
 
-#: usr/share/kiro-lean/kln_gui.py:316 usr/share/kiro-lean/kln_gui.py:714
+#: usr/share/kiro-lean/kln_gui.py:310 usr/share/kiro-lean/kln_gui.py:680
 msgid "Open"
 msgstr "開く"
 
-#: usr/share/kiro-lean/kln_gui.py:319 usr/share/kiro-lean/kln_header.py:129
+#: usr/share/kiro-lean/kln_gui.py:313 usr/share/kiro-lean/kln_header.py:129
 msgid "Close"
 msgstr "閉じる"
 
-#: usr/share/kiro-lean/kln_gui.py:343
+#: usr/share/kiro-lean/kln_gui.py:337
 msgid "OK"
 msgstr "OK"
 
-#: usr/share/kiro-lean/kln_gui.py:370
+#: usr/share/kiro-lean/kln_gui.py:364
 msgid "Looking at your system…"
 msgstr "システムを確認しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:388
+#: usr/share/kiro-lean/kln_gui.py:382
 msgid "Kiro Lean cannot work out what to remove"
 msgstr "Kiro Lean で削除するものを特定できません"
 
-#: usr/share/kiro-lean/kln_gui.py:390
+#: usr/share/kiro-lean/kln_gui.py:384
 #, python-brace-format
 msgid "Free {size}"
 msgstr "空き容量を {size} 増やす"
 
-#: usr/share/kiro-lean/kln_gui.py:391
+#: usr/share/kiro-lean/kln_gui.py:385
 #, python-brace-format
 msgid "{count} app goes."
 msgid_plural "{count} apps go."
 msgstr[0] "{count}個のアプリを削除します。"
 
-#: usr/share/kiro-lean/kln_gui.py:395
+#: usr/share/kiro-lean/kln_gui.py:389
 msgid "Everything extra was removed."
 msgstr "余分なものはすべて削除されました。"
 
-#: usr/share/kiro-lean/kln_gui.py:397
+#: usr/share/kiro-lean/kln_gui.py:391
 #, python-brace-format
 msgid "Everything extra was removed, except what other apps need: {apps}."
 msgstr ""
 "余分なものはすべて削除されました。ほかのアプリが必要とするものは残っていま"
 "す: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:418
+#: usr/share/kiro-lean/kln_gui.py:412
 msgid "Lean"
 msgstr "軽量版"
 
-#: usr/share/kiro-lean/kln_gui.py:419
+#: usr/share/kiro-lean/kln_gui.py:413
 msgid "Customize"
 msgstr "カスタマイズ"
 
-#: usr/share/kiro-lean/kln_gui.py:420 usr/share/kiro-lean/kln_gui.py:486
+#: usr/share/kiro-lean/kln_gui.py:414 usr/share/kiro-lean/kln_gui.py:480
 msgid "Put back"
 msgstr "戻す"
 
-#: usr/share/kiro-lean/kln_gui.py:421
+#: usr/share/kiro-lean/kln_gui.py:415
 msgid "Help"
 msgstr "ヘルプ"
 
-#: usr/share/kiro-lean/kln_gui.py:430
+#: usr/share/kiro-lean/kln_gui.py:424
 msgid "Make it lean"
 msgstr "軽量化する"
 
-#: usr/share/kiro-lean/kln_gui.py:431
+#: usr/share/kiro-lean/kln_gui.py:425
 msgid "Make it ultra lean"
 msgstr "超軽量化する"
 
-#: usr/share/kiro-lean/kln_gui.py:432
+#: usr/share/kiro-lean/kln_gui.py:426
 msgid ""
 "Found your favorite apps? Remove the rest, and put them back whenever you "
 "like."
@@ -271,95 +271,95 @@ msgstr ""
 "お気に入りのアプリが見つかったら、ほかを削除しましょう。必要になったらいつで"
 "も戻せます。"
 
-#: usr/share/kiro-lean/kln_gui.py:437
+#: usr/share/kiro-lean/kln_gui.py:431
 msgid "You see the full list first, and you can put everything back."
 msgstr "まず一覧全体を確認できます。削除したものはすべて戻せます。"
 
-#: usr/share/kiro-lean/kln_gui.py:440 usr/share/kiro-lean/kln_gui.py:548
+#: usr/share/kiro-lean/kln_gui.py:434 usr/share/kiro-lean/kln_gui.py:542
 msgid "Put apps back"
 msgstr "アプリを戻す"
 
-#: usr/share/kiro-lean/kln_gui.py:443
+#: usr/share/kiro-lean/kln_gui.py:437
 msgid "Choose yourself"
 msgstr "自分で選ぶ"
 
-#: usr/share/kiro-lean/kln_gui.py:446
+#: usr/share/kiro-lean/kln_gui.py:440
 msgid "How does it work?"
 msgstr "どのように動作しますか？"
 
-#: usr/share/kiro-lean/kln_gui.py:452
+#: usr/share/kiro-lean/kln_gui.py:446
 msgid "These apps are still on your system. Tick what you want to remove."
 msgstr ""
 "これらのアプリはまだシステムにあります。削除するものにチェックを入れてくださ"
 "い。"
 
-#: usr/share/kiro-lean/kln_gui.py:456
+#: usr/share/kiro-lean/kln_gui.py:450
 msgid "Clear"
 msgstr "選択を解除"
 
-#: usr/share/kiro-lean/kln_gui.py:457
+#: usr/share/kiro-lean/kln_gui.py:451
 msgid "Lean choice"
 msgstr "軽量版の選択"
 
-#: usr/share/kiro-lean/kln_gui.py:458 usr/share/kiro-lean/kln_gui.py:714
+#: usr/share/kiro-lean/kln_gui.py:452 usr/share/kiro-lean/kln_gui.py:680
 msgid "Import a choice"
 msgstr "選択を読み込む"
 
-#: usr/share/kiro-lean/kln_gui.py:459 usr/share/kiro-lean/kln_gui.py:693
+#: usr/share/kiro-lean/kln_gui.py:453 usr/share/kiro-lean/kln_gui.py:659
 msgid "Save my choice"
 msgstr "選択を保存"
 
-#: usr/share/kiro-lean/kln_gui.py:473
+#: usr/share/kiro-lean/kln_gui.py:467
 msgid "Show the hidden menu entries again"
 msgstr "非表示のメニュー項目を再表示"
 
-#: usr/share/kiro-lean/kln_gui.py:479
+#: usr/share/kiro-lean/kln_gui.py:473
 msgid "Everything"
 msgstr "すべて"
 
-#: usr/share/kiro-lean/kln_gui.py:480
+#: usr/share/kiro-lean/kln_gui.py:474
 msgid "Tick the whole list"
 msgstr "すべてにチェック"
 
-#: usr/share/kiro-lean/kln_gui.py:482
+#: usr/share/kiro-lean/kln_gui.py:476
 msgid "Back to lean"
 msgstr "軽量版に戻す"
 
-#: usr/share/kiro-lean/kln_gui.py:483
+#: usr/share/kiro-lean/kln_gui.py:477
 msgid "Tick only what Ultra lean removed on top of Lean"
 msgstr "軽量版に加えて超軽量版で削除されるものだけにチェック"
 
-#: usr/share/kiro-lean/kln_gui.py:485
+#: usr/share/kiro-lean/kln_gui.py:479
 msgid "Putting apps back also updates your system."
 msgstr "アプリを戻すと、システムも更新されます。"
 
-#: usr/share/kiro-lean/kln_gui.py:496
+#: usr/share/kiro-lean/kln_gui.py:490
 msgid "Details"
 msgstr "詳細"
 
-#: usr/share/kiro-lean/kln_gui.py:497 usr/share/kiro-lean/kln_gui.py:887
+#: usr/share/kiro-lean/kln_gui.py:491 usr/share/kiro-lean/kln_gui.py:853
 msgid "Open summary"
 msgstr "概要を開く"
 
-#: usr/share/kiro-lean/kln_gui.py:546
+#: usr/share/kiro-lean/kln_gui.py:540
 #, python-brace-format
 msgid "{count} app is gone and can come back."
 msgid_plural "{count} apps are gone and can come back."
 msgstr[0] "{count}個のアプリが削除されており、戻せます。"
 
-#: usr/share/kiro-lean/kln_gui.py:550 usr/share/kiro-lean/kln_gui.py:603
+#: usr/share/kiro-lean/kln_gui.py:544
 msgid "Nothing left to remove"
 msgstr "削除するものはありません"
 
-#: usr/share/kiro-lean/kln_gui.py:558
+#: usr/share/kiro-lean/kln_gui.py:552
 msgid "Kernels, each with its headers"
 msgstr "カーネルと、それぞれのヘッダー"
 
-#: usr/share/kiro-lean/kln_gui.py:562
+#: usr/share/kiro-lean/kln_gui.py:556
 msgid "Kernels"
 msgstr "カーネル"
 
-#: usr/share/kiro-lean/kln_gui.py:566
+#: usr/share/kiro-lean/kln_gui.py:560
 msgid ""
 "This is everything that was removed, by Lean, Ultra lean or yourself. Tick "
 "what you want again."
@@ -367,62 +367,67 @@ msgstr ""
 "軽量版、超軽量版、または自分で削除したものすべてです。戻したいものにチェック"
 "を入れてください。"
 
-#: usr/share/kiro-lean/kln_gui.py:568
+#: usr/share/kiro-lean/kln_gui.py:562
 msgid "Everything ticks the whole list."
 msgstr "「すべて」を押すと、一覧全体にチェックが入ります。"
 
-#: usr/share/kiro-lean/kln_gui.py:570
+#: usr/share/kiro-lean/kln_gui.py:564
 msgid "Back to lean ticks only what Ultra lean removed on top of Lean."
 msgstr ""
 "「軽量版に戻す」を押すと、軽量版に加えて超軽量版で削除したものだけにチェック"
 "が入ります。"
 
-#: usr/share/kiro-lean/kln_gui.py:572
+#: usr/share/kiro-lean/kln_gui.py:566
 msgid "Nothing to put back: no app was removed with Kiro Lean."
 msgstr "戻すものはありません。Kiro Lean で削除されたアプリはありません。"
 
-#: usr/share/kiro-lean/kln_gui.py:579
+#: usr/share/kiro-lean/kln_gui.py:573
 msgid "Firefox, VLC, printing, Bluetooth and the basic tools stay."
 msgstr "Firefox、VLC、印刷機能、Bluetooth、基本ツールは残ります。"
 
-#: usr/share/kiro-lean/kln_gui.py:579 usr/share/kiro-lean/kln_gui.py:585
+#: usr/share/kiro-lean/kln_gui.py:573 usr/share/kiro-lean/kln_gui.py:579
 msgid "This system is lean"
 msgstr "このシステムは軽量版です"
 
-#: usr/share/kiro-lean/kln_gui.py:580
+#: usr/share/kiro-lean/kln_gui.py:574
 msgid "Yes, this system is lean now"
 msgstr "はい、このシステムは軽量版になりました"
 
-#: usr/share/kiro-lean/kln_gui.py:581
+#: usr/share/kiro-lean/kln_gui.py:575
 msgid ""
 "Only your desktop and the core of the system stay. No browser, no Bluetooth."
 msgstr ""
 "デスクトップ環境とシステムの基本部分だけが残ります。ブラウザーとBluetoothはあ"
 "りません。"
 
-#: usr/share/kiro-lean/kln_gui.py:582 usr/share/kiro-lean/kln_gui.py:586
+#: usr/share/kiro-lean/kln_gui.py:576 usr/share/kiro-lean/kln_gui.py:580
 msgid "This system is ultra lean"
 msgstr "このシステムは超軽量版です"
 
-#: usr/share/kiro-lean/kln_gui.py:582
+#: usr/share/kiro-lean/kln_gui.py:576
 msgid "Yes, this system is ultra lean now"
 msgstr "はい、このシステムは超軽量版になりました"
 
-#: usr/share/kiro-lean/kln_gui.py:604 usr/share/kiro-lean/kln_gui.py:613
+#: usr/share/kiro-lean/kln_gui.py:587
 msgid "Everything was cleaned already."
 msgstr "すでにすべて整理されています。"
 
-#: usr/share/kiro-lean/kln_gui.py:616
+#: usr/share/kiro-lean/kln_gui.py:590
 #, python-brace-format
 msgid "{count} menu entry is hidden now: {names}."
 msgid_plural "{count} menu entries are hidden now: {names}."
 msgstr[0] "メニュー項目を{count}個非表示にしました: {names}。"
 
-#: usr/share/kiro-lean/kln_gui.py:621
+#: usr/share/kiro-lean/kln_gui.py:595
 msgid "Checking your system…"
 msgstr "システムを確認しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:680 usr/share/kiro-lean/kln_gui.py:691
+#: usr/share/kiro-lean/kln_gui.py:655
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "保存されませんでした: {error}"
+
+#: usr/share/kiro-lean/kln_gui.py:657
 #, python-brace-format
 msgid ""
 "Saved in {path}. Keep a copy on another disk for your next installation."
@@ -430,25 +435,20 @@ msgstr ""
 "{path} に保存しました。次回のインストールに備えて、別のディスクにもコピーを保"
 "存してください。"
 
-#: usr/share/kiro-lean/kln_gui.py:689
-#, python-brace-format
-msgid "Not saved: {error}"
-msgstr "保存されませんでした: {error}"
-
-#: usr/share/kiro-lean/kln_gui.py:693
+#: usr/share/kiro-lean/kln_gui.py:659
 msgid "Save"
 msgstr "保存"
 
-#: usr/share/kiro-lean/kln_gui.py:700
+#: usr/share/kiro-lean/kln_gui.py:666
 #, python-brace-format
 msgid "Cannot read this file: {error}"
 msgstr "このファイルを読み込めません: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:704
+#: usr/share/kiro-lean/kln_gui.py:670
 msgid "Nothing in this file can be removed here."
 msgstr "このファイルには、ここで削除できるものがありません。"
 
-#: usr/share/kiro-lean/kln_gui.py:706
+#: usr/share/kiro-lean/kln_gui.py:672
 #, python-brace-format
 msgid ""
 "Your choice is in the list: {apps} to remove. Press Remove when it looks "
@@ -457,7 +457,7 @@ msgstr ""
 "選択内容を一覧に反映しました。削除するもの: {apps}。内容を確認して「削除」を"
 "押してください。"
 
-#: usr/share/kiro-lean/kln_gui.py:709
+#: usr/share/kiro-lean/kln_gui.py:675
 #, python-brace-format
 msgid "{count} name skipped: not installed, or not offered here."
 msgid_plural "{count} names skipped: not installed, or not offered here."
@@ -465,27 +465,27 @@ msgstr[0] ""
 "{count}個の名前をスキップしました。インストールされていないか、ここでは選択で"
 "きません。"
 
-#: usr/share/kiro-lean/kln_gui.py:753
+#: usr/share/kiro-lean/kln_gui.py:719
 msgid "These apps stay:"
 msgstr "次のアプリは残ります:"
 
-#: usr/share/kiro-lean/kln_gui.py:771
+#: usr/share/kiro-lean/kln_gui.py:737
 #, python-brace-format
 msgid "Done: {size} freed."
 msgstr "完了しました: {size}の空き容量が増えました。"
 
-#: usr/share/kiro-lean/kln_gui.py:778
+#: usr/share/kiro-lean/kln_gui.py:744
 #, python-brace-format
 msgid "{count} menu entry hidden."
 msgid_plural "{count} menu entries hidden."
 msgstr[0] "メニュー項目を{count}個非表示にしました。"
 
-#: usr/share/kiro-lean/kln_gui.py:784
+#: usr/share/kiro-lean/kln_gui.py:750
 #, python-brace-format
 msgid "Your settings are in {folder}."
 msgstr "設定は {folder} にあります。"
 
-#: usr/share/kiro-lean/kln_gui.py:786
+#: usr/share/kiro-lean/kln_gui.py:752
 #, python-brace-format
 msgid ""
 "Settings left in place, the app was still open or a file could not be moved: "
@@ -494,40 +494,40 @@ msgstr ""
 "設定はそのまま残しました。アプリが起動中だったか、ファイルを移動できませんで"
 "した: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:793
+#: usr/share/kiro-lean/kln_gui.py:759
 msgid "Removing the apps…"
 msgstr "アプリを削除しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:799
+#: usr/share/kiro-lean/kln_gui.py:765
 #, python-brace-format
 msgid "{count} menu entry is back."
 msgid_plural "{count} menu entries are back."
 msgstr[0] "メニュー項目が{count}個再表示されました。"
 
-#: usr/share/kiro-lean/kln_gui.py:821
+#: usr/share/kiro-lean/kln_gui.py:787
 #, python-brace-format
 msgid "Done: {apps} back."
 msgstr "完了しました: {apps} が戻りました。"
 
-#: usr/share/kiro-lean/kln_gui.py:824
+#: usr/share/kiro-lean/kln_gui.py:790
 #, python-brace-format
 msgid "Your own settings are back too: {apps}."
 msgstr "個人設定も戻りました: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:826
+#: usr/share/kiro-lean/kln_gui.py:792
 #, python-brace-format
 msgid "Not found in your repositories: {apps}."
 msgstr "リポジトリに見つかりません: {apps}。"
 
-#: usr/share/kiro-lean/kln_gui.py:834
+#: usr/share/kiro-lean/kln_gui.py:800
 msgid "Putting the apps back…"
 msgstr "アプリを戻しています…"
 
-#: usr/share/kiro-lean/kln_gui.py:869
+#: usr/share/kiro-lean/kln_gui.py:835
 msgid "Cancelled: nothing was changed."
 msgstr "キャンセルしました。変更はありません。"
 
-#: usr/share/kiro-lean/kln_gui.py:871
+#: usr/share/kiro-lean/kln_gui.py:837
 msgid ""
 "Another program is installing or removing software. Try again when it is "
 "ready."
@@ -535,26 +535,26 @@ msgstr ""
 "別のプログラムがソフトウェアをインストールまたは削除しています。完了してか"
 "ら、もう一度お試しください。"
 
-#: usr/share/kiro-lean/kln_gui.py:873
+#: usr/share/kiro-lean/kln_gui.py:839
 msgid ""
 "No connection to the repositories: nothing was changed. Try again later."
 msgstr ""
 "リポジトリに接続できませんでした。変更はありません。あとでもう一度お試しくだ"
 "さい。"
 
-#: usr/share/kiro-lean/kln_gui.py:876
+#: usr/share/kiro-lean/kln_gui.py:842
 #, python-brace-format
 msgid "Stopped: see the details. They are saved in {path}."
 msgstr ""
 "処理を停止しました。詳細を確認してください。詳細は {path} に保存されていま"
 "す。"
 
-#: usr/share/kiro-lean/kln_gui.py:899
+#: usr/share/kiro-lean/kln_gui.py:865
 #, python-brace-format
 msgid "Downloading {package}…"
 msgstr "{package}をダウンロードしています…"
 
-#: usr/share/kiro-lean/kln_gui.py:903
+#: usr/share/kiro-lean/kln_gui.py:869
 msgid ""
 "Almost done: finishing the system. This can take some minutes, do not turn "
 "off your computer."
@@ -851,25 +851,25 @@ msgstr "Kiro ツール"
 msgid "KiroTux Plasma settings"
 msgstr "KiroTux Plasma の設定"
 
-#: usr/share/kiro-lean/kln_packages.py:139
+#: usr/share/kiro-lean/kln_packages.py:137
 msgid "Restart first: the running kernel was updated"
 msgstr "先に再起動してください。使用中のカーネルが更新されました"
 
-#: usr/share/kiro-lean/kln_packages.py:140
+#: usr/share/kiro-lean/kln_packages.py:138
 msgid "Running now, stays"
 msgstr "現在使用中のため残ります"
 
-#: usr/share/kiro-lean/kln_packages.py:225
+#: usr/share/kiro-lean/kln_packages.py:223
 #, python-brace-format
 msgid "{package} needs it"
 msgstr "{package}が必要としています"
 
-#: usr/share/kiro-lean/kln_packages.py:242
+#: usr/share/kiro-lean/kln_packages.py:240
 #, python-brace-format
 msgid "This choice would also remove a core part of the system: {packages}"
 msgstr "この選択では、システムの重要な部分も削除されます: {packages}"
 
-#: usr/share/kiro-lean/kln_packages.py:245
+#: usr/share/kiro-lean/kln_packages.py:243
 #, python-brace-format
 msgid "{package} would go with it"
 msgstr "{package}も一緒に削除されます"

@@ -8,7 +8,7 @@ import threading
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gdk, Gio, GLib, Gtk, Pango
+from gi.repository import Gio, GLib, Gtk, Pango
 
 import kln_header
 import kln_help
@@ -71,12 +71,6 @@ def _scrolled(child):
 def _clear(box):
     while box.get_first_child():
         box.remove(box.get_first_child())
-
-
-def _ctrl(widget):
-    """Ctrl is held down."""
-    state = widget.get_display().get_default_seat().get_keyboard().get_modifier_state()
-    return bool(state & Gdk.ModifierType.CONTROL_MASK)
 
 
 def _apps(count):
@@ -428,7 +422,7 @@ class Body(Gtk.Box):
         page = _margins(_vbox(26), 24)
         page.set_valign(Gtk.Align.CENTER)
         self._lean = Level("kiro-lean", _("Make it lean"), lambda: self._make(self._lean, self._with_spare))
-        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), self._make_ultra)
+        self._ultra = Level("kiro-lean-ultra", _("Make it ultra lean"), lambda: self._make(self._ultra, hide=True))
         page.append(_label(_("Found your favorite apps? Remove the rest, and put them back whenever you like."), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, max_width_chars=70))
         levels = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=24, homogeneous=True)
         levels.append(self._lean)
@@ -586,26 +580,6 @@ class Body(Gtk.Box):
         self._answer(self._ultra, _("This system is ultra lean"), len(gone))
         log.log_timing("Lists shown")
 
-    def _make_ultra(self):
-        names = kln_packages.read_personal(self._database) if _ctrl(self) else None
-        if names is None:
-            self._make(self._ultra, hide=True)
-            return
-
-        def done(plan):
-            entries = list(kln_home.menu_entries().values())
-            if isinstance(plan, str):
-                self._say(plan)
-            elif plan.remove:
-                self._confirm(plan, entries=entries)
-            else:
-                kln_home.hide_entries()
-                Answer(self._window, self._ultra.icon, _("Nothing left to remove"),
-                       [_("Everything was cleaned already.")]).present()
-                self.refresh()
-
-        _in_thread(lambda: self._plan(names, self._database), done)
-
     def _make(self, level, with_spare=None, hide=False):
         if level.plan and level.plan.remove:
             self._confirm(level.plan, with_spare, list(kln_home.menu_entries().values()) if hide else ())
@@ -673,14 +647,6 @@ class Body(Gtk.Box):
 
     def _save(self):
         names = self._choice()
-        if _ctrl(self):
-            kernels = [p for p in self._apps.names(True) + list(self._back.checks) if p not in kln_packages.offered()]
-            kln_packages.PERSONAL.parent.mkdir(parents=True, exist_ok=True)
-            kln_packages.PERSONAL.write_text(kln_packages.choice_text(names + kernels), encoding="utf-8")
-            self._say(_("Saved in {path}. Keep a copy on another disk for your next installation.").format(
-                path=kln_packages.PERSONAL))
-            return
-
         def write(path):
             try:
                 with open(path, "w", encoding="utf-8") as file:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-lean\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:58+0100\n"
+"POT-Creation-Date: 2027-01-01 13:59+0100\n"
 "PO-Revision-Date: 2027-01-01 14:00+0100\n"
 "Last-Translator: Kiro\n"
 "Language-Team: none\n"
@@ -17,45 +17,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/share/kiro-lean/kln_gui.py:83
+#: usr/share/kiro-lean/kln_gui.py:77
 #, python-brace-format
 msgid "{count} app"
 msgid_plural "{count} apps"
 msgstr[0] "{count} alkalmazás"
 msgstr[1] "{count} alkalmazás"
 
-#: usr/share/kiro-lean/kln_gui.py:150
+#: usr/share/kiro-lean/kln_gui.py:144
 msgid "Remove these apps?"
 msgstr "Eltávolítja ezeket az alkalmazásokat?"
 
-#: usr/share/kiro-lean/kln_gui.py:156
+#: usr/share/kiro-lean/kln_gui.py:150
 msgid "It is your way back in when an update breaks the kernel you use now."
 msgstr ""
 "Ez lesz a visszaút, ha egy frissítés miatt nem indul a jelenleg használt "
 "kernel."
 
-#: usr/share/kiro-lean/kln_gui.py:160
+#: usr/share/kiro-lean/kln_gui.py:154
 #, python-brace-format
 msgid "Also remove the spare kernel {kernels} ({size})"
 msgstr "A tartalékkernel ({kernels}, {size}) eltávolítása is?"
 
-#: usr/share/kiro-lean/kln_gui.py:175
+#: usr/share/kiro-lean/kln_gui.py:169
 msgid "Your choice"
 msgstr "A választása"
 
-#: usr/share/kiro-lean/kln_gui.py:176
+#: usr/share/kiro-lean/kln_gui.py:170
 msgid "Goes along, nothing else uses it"
 msgstr "Ezzel együtt eltávolítjuk, másnak nincs rá szüksége"
 
-#: usr/share/kiro-lean/kln_gui.py:177
+#: usr/share/kiro-lean/kln_gui.py:171
 msgid "Stays"
 msgstr "Marad"
 
-#: usr/share/kiro-lean/kln_gui.py:178
+#: usr/share/kiro-lean/kln_gui.py:172
 msgid "Hidden from your menu, other apps need them"
 msgstr "Elrejtjük a menüből, más alkalmazásoknak szükségük van rájuk"
 
-#: usr/share/kiro-lean/kln_gui.py:180
+#: usr/share/kiro-lean/kln_gui.py:174
 msgid ""
 "Your files and your own settings in your home folder stay. System-wide "
 "settings of these apps in /etc go. You can put the apps back later."
@@ -64,14 +64,14 @@ msgstr ""
 "alkalmazások rendszerszintű beállításai törlődnek az /etc mappából. Később "
 "visszateheti az alkalmazásokat."
 
-#: usr/share/kiro-lean/kln_gui.py:186
+#: usr/share/kiro-lean/kln_gui.py:180
 #, python-brace-format
 msgid "Also move your own settings of these apps to a backup folder: {apps}"
 msgstr ""
 "Az alkalmazások saját beállításai is kerüljenek egy biztonsági mappába: "
 "{apps}"
 
-#: usr/share/kiro-lean/kln_gui.py:188
+#: usr/share/kiro-lean/kln_gui.py:182
 msgid ""
 "They go to ~/.config/kiro-lean/backup and come back when you put the app "
 "back. Close these apps first."
@@ -79,29 +79,29 @@ msgstr ""
 "A ~/.config/kiro-lean/backup mappába kerülnek, és az alkalmazás "
 "visszaállításakor visszakerülnek. Előbb zárja be ezeket az alkalmazásokat."
 
-#: usr/share/kiro-lean/kln_gui.py:192
+#: usr/share/kiro-lean/kln_gui.py:186
 #, python-brace-format
 msgid "Size: {size}."
 msgstr "Méret: {size}."
 
-#: usr/share/kiro-lean/kln_gui.py:201 usr/share/kiro-lean/kln_gui.py:257
-#: usr/share/kiro-lean/kln_gui.py:658
+#: usr/share/kiro-lean/kln_gui.py:195 usr/share/kiro-lean/kln_gui.py:251
+#: usr/share/kiro-lean/kln_gui.py:632
 msgid "Cancel"
 msgstr "Mégse"
 
-#: usr/share/kiro-lean/kln_gui.py:202
+#: usr/share/kiro-lean/kln_gui.py:196
 msgid "Change this choice"
 msgstr "Választás módosítása"
 
-#: usr/share/kiro-lean/kln_gui.py:203 usr/share/kiro-lean/kln_gui.py:464
+#: usr/share/kiro-lean/kln_gui.py:197 usr/share/kiro-lean/kln_gui.py:458
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#: usr/share/kiro-lean/kln_gui.py:211
+#: usr/share/kiro-lean/kln_gui.py:205
 msgid "No web browser will be left on this system."
 msgstr "Nem marad böngésző a rendszeren."
 
-#: usr/share/kiro-lean/kln_gui.py:212
+#: usr/share/kiro-lean/kln_gui.py:206
 msgid ""
 "Keep one if you want to go online. You can also put one back later with Kiro "
 "Lean."
@@ -109,46 +109,46 @@ msgstr ""
 "Hagyjon meg egyet, ha szeretne internetezni. Később a Kiro Lean segítségével "
 "is visszatehet egyet."
 
-#: usr/share/kiro-lean/kln_gui.py:214
+#: usr/share/kiro-lean/kln_gui.py:208
 msgid "A Bluetooth mouse, keyboard or headset stops working."
 msgstr "A Bluetooth-egér, -billentyűzet vagy -fülhallgató nem fog működni."
 
-#: usr/share/kiro-lean/kln_gui.py:214
+#: usr/share/kiro-lean/kln_gui.py:208
 msgid "Bluetooth goes."
 msgstr "A Bluetooth-támogatás is megszűnik."
 
-#: usr/share/kiro-lean/kln_gui.py:216
+#: usr/share/kiro-lean/kln_gui.py:210
 msgid "Nothing filters connections to this computer any more."
 msgstr "Ezután semmi sem szűri a számítógép felé érkező kapcsolatokat."
 
-#: usr/share/kiro-lean/kln_gui.py:216
+#: usr/share/kiro-lean/kln_gui.py:210
 msgid "The firewall goes."
 msgstr "A tűzfal is megszűnik."
 
-#: usr/share/kiro-lean/kln_gui.py:218
+#: usr/share/kiro-lean/kln_gui.py:212
 msgid "The spare kernel goes."
 msgstr "A tartalékkernel is eltűnik."
 
-#: usr/share/kiro-lean/kln_gui.py:224
+#: usr/share/kiro-lean/kln_gui.py:218
 #, python-brace-format
 msgid "{count} package goes and frees {size}"
 msgid_plural "{count} packages go and free {size}"
 msgstr[0] "{count} csomag törlődik, {size} szabadul fel"
 msgstr[1] "{count} csomag törlődik, {size} szabadul fel"
 
-#: usr/share/kiro-lean/kln_gui.py:244
+#: usr/share/kiro-lean/kln_gui.py:238
 msgid "A repository is missing"
 msgstr "Hiányzik egy tároló"
 
-#: usr/share/kiro-lean/kln_gui.py:247
+#: usr/share/kiro-lean/kln_gui.py:241
 msgid "Not every app can come back yet"
 msgstr "Egyelőre nem tehető vissza minden alkalmazás"
 
-#: usr/share/kiro-lean/kln_gui.py:248
+#: usr/share/kiro-lean/kln_gui.py:242
 msgid "These repositories are not active in /etc/pacman.conf:"
 msgstr "Ezek a tárolók nincsenek engedélyezve az /etc/pacman.conf fájlban:"
 
-#: usr/share/kiro-lean/kln_gui.py:254
+#: usr/share/kiro-lean/kln_gui.py:248
 msgid ""
 "Turn them on in ArchLinux Tweak Tool, on the Pacman page, and press Put back "
 "again."
@@ -156,23 +156,23 @@ msgstr ""
 "Engedélyezze őket az ArchLinux Tweak Tool „Pacman” oldalán, majd nyomja meg "
 "újra a „Visszaállítás” gombot."
 
-#: usr/share/kiro-lean/kln_gui.py:259
+#: usr/share/kiro-lean/kln_gui.py:253
 msgid "Put back the others"
 msgstr "A többi visszaállítása"
 
-#: usr/share/kiro-lean/kln_gui.py:261
+#: usr/share/kiro-lean/kln_gui.py:255
 msgid "Open ArchLinux Tweak Tool"
 msgstr "ArchLinux Tweak Tool megnyitása"
 
-#: usr/share/kiro-lean/kln_gui.py:274
+#: usr/share/kiro-lean/kln_gui.py:268
 msgid "No web browser"
 msgstr "Nincs böngésző"
 
-#: usr/share/kiro-lean/kln_gui.py:277
+#: usr/share/kiro-lean/kln_gui.py:271
 msgid "Which web browser do you want?"
 msgstr "Melyik böngészőt szeretné?"
 
-#: usr/share/kiro-lean/kln_gui.py:278
+#: usr/share/kiro-lean/kln_gui.py:272
 msgid ""
 "The summary is a web page, like the pages you visit on the internet. Only a "
 "web browser can show it, and there is none left on this system."
@@ -180,7 +180,7 @@ msgstr ""
 "Az összefoglaló egy weboldal, mint amilyeneket az interneten is felkeres. "
 "Csak böngészőben nyitható meg, de ezen a rendszeren már nincs böngésző."
 
-#: usr/share/kiro-lean/kln_gui.py:280
+#: usr/share/kiro-lean/kln_gui.py:274
 msgid ""
 "Choose one and Kiro Lean installs it. The summary then opens by itself. You "
 "can remove the browser again later."
@@ -188,90 +188,90 @@ msgstr ""
 "Válasszon egyet, a Kiro Lean pedig telepíti. Az összefoglaló ezután magától "
 "megnyílik. Később újra eltávolíthatja a böngészőt."
 
-#: usr/share/kiro-lean/kln_gui.py:295
+#: usr/share/kiro-lean/kln_gui.py:289
 msgid "Not now"
 msgstr "Most nem"
 
-#: usr/share/kiro-lean/kln_gui.py:296
+#: usr/share/kiro-lean/kln_gui.py:290
 msgid "Install"
 msgstr "Telepítés"
 
-#: usr/share/kiro-lean/kln_gui.py:304 usr/share/kiro-lean/kln_gui.py:444
+#: usr/share/kiro-lean/kln_gui.py:298 usr/share/kiro-lean/kln_gui.py:438
 msgid "Summaries"
 msgstr "Összefoglalók"
 
-#: usr/share/kiro-lean/kln_gui.py:307
+#: usr/share/kiro-lean/kln_gui.py:301
 msgid "What Kiro Lean did on this system"
 msgstr "A Kiro Lean tevékenysége ezen a rendszeren"
 
-#: usr/share/kiro-lean/kln_gui.py:316 usr/share/kiro-lean/kln_gui.py:714
+#: usr/share/kiro-lean/kln_gui.py:310 usr/share/kiro-lean/kln_gui.py:680
 msgid "Open"
 msgstr "Megnyitás"
 
-#: usr/share/kiro-lean/kln_gui.py:319 usr/share/kiro-lean/kln_header.py:129
+#: usr/share/kiro-lean/kln_gui.py:313 usr/share/kiro-lean/kln_header.py:129
 msgid "Close"
 msgstr "Bezárás"
 
-#: usr/share/kiro-lean/kln_gui.py:343
+#: usr/share/kiro-lean/kln_gui.py:337
 msgid "OK"
 msgstr "OK"
 
-#: usr/share/kiro-lean/kln_gui.py:370
+#: usr/share/kiro-lean/kln_gui.py:364
 msgid "Looking at your system…"
 msgstr "A rendszer vizsgálata…"
 
-#: usr/share/kiro-lean/kln_gui.py:388
+#: usr/share/kiro-lean/kln_gui.py:382
 msgid "Kiro Lean cannot work out what to remove"
 msgstr "A Kiro Lean nem tudja megállapítani, mit távolítson el"
 
-#: usr/share/kiro-lean/kln_gui.py:390
+#: usr/share/kiro-lean/kln_gui.py:384
 #, python-brace-format
 msgid "Free {size}"
 msgstr "{size} szabadul fel"
 
-#: usr/share/kiro-lean/kln_gui.py:391
+#: usr/share/kiro-lean/kln_gui.py:385
 #, python-brace-format
 msgid "{count} app goes."
 msgid_plural "{count} apps go."
 msgstr[0] "{count} alkalmazás törlődik."
 msgstr[1] "{count} alkalmazás törlődik."
 
-#: usr/share/kiro-lean/kln_gui.py:395
+#: usr/share/kiro-lean/kln_gui.py:389
 msgid "Everything extra was removed."
 msgstr "Minden felesleges elem eltávolítva."
 
-#: usr/share/kiro-lean/kln_gui.py:397
+#: usr/share/kiro-lean/kln_gui.py:391
 #, python-brace-format
 msgid "Everything extra was removed, except what other apps need: {apps}."
 msgstr ""
 "Minden felesleges elem eltávolítva, kivéve, amire más alkalmazásoknak "
 "szükségük van: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:418
+#: usr/share/kiro-lean/kln_gui.py:412
 msgid "Lean"
 msgstr "Karcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:419
+#: usr/share/kiro-lean/kln_gui.py:413
 msgid "Customize"
 msgstr "Testreszabás"
 
-#: usr/share/kiro-lean/kln_gui.py:420 usr/share/kiro-lean/kln_gui.py:486
+#: usr/share/kiro-lean/kln_gui.py:414 usr/share/kiro-lean/kln_gui.py:480
 msgid "Put back"
 msgstr "Visszaállítás"
 
-#: usr/share/kiro-lean/kln_gui.py:421
+#: usr/share/kiro-lean/kln_gui.py:415
 msgid "Help"
 msgstr "Súgó"
 
-#: usr/share/kiro-lean/kln_gui.py:430
+#: usr/share/kiro-lean/kln_gui.py:424
 msgid "Make it lean"
 msgstr "Legyen karcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:431
+#: usr/share/kiro-lean/kln_gui.py:425
 msgid "Make it ultra lean"
 msgstr "Legyen ultrakarcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:432
+#: usr/share/kiro-lean/kln_gui.py:426
 msgid ""
 "Found your favorite apps? Remove the rest, and put them back whenever you "
 "like."
@@ -279,98 +279,98 @@ msgstr ""
 "Megtalálta a kedvenc alkalmazásait? Távolítsa el a többit, és bármikor "
 "visszateheti őket."
 
-#: usr/share/kiro-lean/kln_gui.py:437
+#: usr/share/kiro-lean/kln_gui.py:431
 msgid "You see the full list first, and you can put everything back."
 msgstr "Először a teljes listát látja, és mindent visszaállíthat."
 
-#: usr/share/kiro-lean/kln_gui.py:440 usr/share/kiro-lean/kln_gui.py:548
+#: usr/share/kiro-lean/kln_gui.py:434 usr/share/kiro-lean/kln_gui.py:542
 msgid "Put apps back"
 msgstr "Alkalmazások visszaállítása"
 
-#: usr/share/kiro-lean/kln_gui.py:443
+#: usr/share/kiro-lean/kln_gui.py:437
 msgid "Choose yourself"
 msgstr "Egyéni választás"
 
-#: usr/share/kiro-lean/kln_gui.py:446
+#: usr/share/kiro-lean/kln_gui.py:440
 msgid "How does it work?"
 msgstr "Hogyan működik?"
 
-#: usr/share/kiro-lean/kln_gui.py:452
+#: usr/share/kiro-lean/kln_gui.py:446
 msgid "These apps are still on your system. Tick what you want to remove."
 msgstr ""
 "Ezek az alkalmazások még a rendszeren vannak. Jelölje be, mit szeretne "
 "eltávolítani."
 
-#: usr/share/kiro-lean/kln_gui.py:456
+#: usr/share/kiro-lean/kln_gui.py:450
 msgid "Clear"
 msgstr "Törlés"
 
-#: usr/share/kiro-lean/kln_gui.py:457
+#: usr/share/kiro-lean/kln_gui.py:451
 msgid "Lean choice"
 msgstr "Karcsú választás"
 
-#: usr/share/kiro-lean/kln_gui.py:458 usr/share/kiro-lean/kln_gui.py:714
+#: usr/share/kiro-lean/kln_gui.py:452 usr/share/kiro-lean/kln_gui.py:680
 msgid "Import a choice"
 msgstr "Választás importálása"
 
-#: usr/share/kiro-lean/kln_gui.py:459 usr/share/kiro-lean/kln_gui.py:693
+#: usr/share/kiro-lean/kln_gui.py:453 usr/share/kiro-lean/kln_gui.py:659
 msgid "Save my choice"
 msgstr "Választás mentése"
 
-#: usr/share/kiro-lean/kln_gui.py:473
+#: usr/share/kiro-lean/kln_gui.py:467
 msgid "Show the hidden menu entries again"
 msgstr "Rejtett menüpontok újbóli megjelenítése"
 
-#: usr/share/kiro-lean/kln_gui.py:479
+#: usr/share/kiro-lean/kln_gui.py:473
 msgid "Everything"
 msgstr "Minden"
 
-#: usr/share/kiro-lean/kln_gui.py:480
+#: usr/share/kiro-lean/kln_gui.py:474
 msgid "Tick the whole list"
 msgstr "A teljes lista kijelölése"
 
-#: usr/share/kiro-lean/kln_gui.py:482
+#: usr/share/kiro-lean/kln_gui.py:476
 msgid "Back to lean"
 msgstr "Vissza a karcsúhoz"
 
-#: usr/share/kiro-lean/kln_gui.py:483
+#: usr/share/kiro-lean/kln_gui.py:477
 msgid "Tick only what Ultra lean removed on top of Lean"
 msgstr ""
 "Csak azokat jelölje ki, amelyeket az Ultrakarcsú a Karcsúhoz képest "
 "távolított el"
 
-#: usr/share/kiro-lean/kln_gui.py:485
+#: usr/share/kiro-lean/kln_gui.py:479
 msgid "Putting apps back also updates your system."
 msgstr "Az alkalmazások visszaállítása a rendszert is frissíti."
 
-#: usr/share/kiro-lean/kln_gui.py:496
+#: usr/share/kiro-lean/kln_gui.py:490
 msgid "Details"
 msgstr "Részletek"
 
-#: usr/share/kiro-lean/kln_gui.py:497 usr/share/kiro-lean/kln_gui.py:887
+#: usr/share/kiro-lean/kln_gui.py:491 usr/share/kiro-lean/kln_gui.py:853
 msgid "Open summary"
 msgstr "Összefoglaló megnyitása"
 
-#: usr/share/kiro-lean/kln_gui.py:546
+#: usr/share/kiro-lean/kln_gui.py:540
 #, python-brace-format
 msgid "{count} app is gone and can come back."
 msgid_plural "{count} apps are gone and can come back."
 msgstr[0] "{count} alkalmazás eltávolítva, visszaállítható."
 msgstr[1] "{count} alkalmazás eltávolítva, visszaállítható."
 
-#: usr/share/kiro-lean/kln_gui.py:550 usr/share/kiro-lean/kln_gui.py:603
+#: usr/share/kiro-lean/kln_gui.py:544
 msgid "Nothing left to remove"
 msgstr "Nincs több eltávolítható alkalmazás"
 
-#: usr/share/kiro-lean/kln_gui.py:558
+#: usr/share/kiro-lean/kln_gui.py:552
 msgid "Kernels, each with its headers"
 msgstr "Kernelek, mindegyikhez a fejlécfájlokkal"
 
-#: usr/share/kiro-lean/kln_gui.py:562
+#: usr/share/kiro-lean/kln_gui.py:556
 msgid "Kernels"
 msgstr "Kernelek"
 
-#: usr/share/kiro-lean/kln_gui.py:566
+#: usr/share/kiro-lean/kln_gui.py:560
 msgid ""
 "This is everything that was removed, by Lean, Ultra lean or yourself. Tick "
 "what you want again."
@@ -378,65 +378,70 @@ msgstr ""
 "Itt látható minden, amit a Karcsú, az Ultrakarcsú vagy Ön távolított el. "
 "Jelölje be, mit szeretne visszaállítani."
 
-#: usr/share/kiro-lean/kln_gui.py:568
+#: usr/share/kiro-lean/kln_gui.py:562
 msgid "Everything ticks the whole list."
 msgstr "A „Minden” a teljes listát kijelöli."
 
-#: usr/share/kiro-lean/kln_gui.py:570
+#: usr/share/kiro-lean/kln_gui.py:564
 msgid "Back to lean ticks only what Ultra lean removed on top of Lean."
 msgstr ""
 "A „Vissza a karcsúhoz” csak azokat jelöli ki, amelyeket az Ultrakarcsú a "
 "Karcsúhoz képest távolított el."
 
-#: usr/share/kiro-lean/kln_gui.py:572
+#: usr/share/kiro-lean/kln_gui.py:566
 msgid "Nothing to put back: no app was removed with Kiro Lean."
 msgstr "Nincs mit visszaállítani: a Kiro Lean nem távolított el alkalmazást."
 
-#: usr/share/kiro-lean/kln_gui.py:579
+#: usr/share/kiro-lean/kln_gui.py:573
 msgid "Firefox, VLC, printing, Bluetooth and the basic tools stay."
 msgstr ""
 "A Firefox, a VLC, a nyomtatás, a Bluetooth és az alapvető eszközök "
 "megmaradnak."
 
-#: usr/share/kiro-lean/kln_gui.py:579 usr/share/kiro-lean/kln_gui.py:585
+#: usr/share/kiro-lean/kln_gui.py:573 usr/share/kiro-lean/kln_gui.py:579
 msgid "This system is lean"
 msgstr "Ez a rendszer karcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:580
+#: usr/share/kiro-lean/kln_gui.py:574
 msgid "Yes, this system is lean now"
 msgstr "Igen, ez a rendszer most karcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:581
+#: usr/share/kiro-lean/kln_gui.py:575
 msgid ""
 "Only your desktop and the core of the system stay. No browser, no Bluetooth."
 msgstr ""
 "Csak az asztali környezet és a rendszer alapjai maradnak. Böngésző és "
 "Bluetooth nélkül."
 
-#: usr/share/kiro-lean/kln_gui.py:582 usr/share/kiro-lean/kln_gui.py:586
+#: usr/share/kiro-lean/kln_gui.py:576 usr/share/kiro-lean/kln_gui.py:580
 msgid "This system is ultra lean"
 msgstr "Ez a rendszer ultrakarcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:582
+#: usr/share/kiro-lean/kln_gui.py:576
 msgid "Yes, this system is ultra lean now"
 msgstr "Igen, ez a rendszer most ultrakarcsú"
 
-#: usr/share/kiro-lean/kln_gui.py:604 usr/share/kiro-lean/kln_gui.py:613
+#: usr/share/kiro-lean/kln_gui.py:587
 msgid "Everything was cleaned already."
 msgstr "Már minden felesleges elem eltávolítva."
 
-#: usr/share/kiro-lean/kln_gui.py:616
+#: usr/share/kiro-lean/kln_gui.py:590
 #, python-brace-format
 msgid "{count} menu entry is hidden now: {names}."
 msgid_plural "{count} menu entries are hidden now: {names}."
 msgstr[0] "Most {count} menüpont rejtett: {names}."
 msgstr[1] "Most {count} menüpont rejtett: {names}."
 
-#: usr/share/kiro-lean/kln_gui.py:621
+#: usr/share/kiro-lean/kln_gui.py:595
 msgid "Checking your system…"
 msgstr "A rendszer ellenőrzése…"
 
-#: usr/share/kiro-lean/kln_gui.py:680 usr/share/kiro-lean/kln_gui.py:691
+#: usr/share/kiro-lean/kln_gui.py:655
+#, python-brace-format
+msgid "Not saved: {error}"
+msgstr "Nincs mentve: {error}"
+
+#: usr/share/kiro-lean/kln_gui.py:657
 #, python-brace-format
 msgid ""
 "Saved in {path}. Keep a copy on another disk for your next installation."
@@ -444,25 +449,20 @@ msgstr ""
 "Mentve ide: {path}. A következő telepítéshez őrizzen meg egy másolatot egy "
 "másik lemezen."
 
-#: usr/share/kiro-lean/kln_gui.py:689
-#, python-brace-format
-msgid "Not saved: {error}"
-msgstr "Nincs mentve: {error}"
-
-#: usr/share/kiro-lean/kln_gui.py:693
+#: usr/share/kiro-lean/kln_gui.py:659
 msgid "Save"
 msgstr "Mentés"
 
-#: usr/share/kiro-lean/kln_gui.py:700
+#: usr/share/kiro-lean/kln_gui.py:666
 #, python-brace-format
 msgid "Cannot read this file: {error}"
 msgstr "A fájl nem olvasható: {error}"
 
-#: usr/share/kiro-lean/kln_gui.py:704
+#: usr/share/kiro-lean/kln_gui.py:670
 msgid "Nothing in this file can be removed here."
 msgstr "A fájlban nincs itt eltávolítható elem."
 
-#: usr/share/kiro-lean/kln_gui.py:706
+#: usr/share/kiro-lean/kln_gui.py:672
 #, python-brace-format
 msgid ""
 "Your choice is in the list: {apps} to remove. Press Remove when it looks "
@@ -471,35 +471,35 @@ msgstr ""
 "A választása bekerült a listába: {apps} eltávolításra vár. Ha megfelelőnek "
 "tűnik, nyomja meg az „Eltávolítás” gombot."
 
-#: usr/share/kiro-lean/kln_gui.py:709
+#: usr/share/kiro-lean/kln_gui.py:675
 #, python-brace-format
 msgid "{count} name skipped: not installed, or not offered here."
 msgid_plural "{count} names skipped: not installed, or not offered here."
 msgstr[0] "{count} név kihagyva: nincs telepítve, vagy itt nem érhető el."
 msgstr[1] "{count} név kihagyva: nincs telepítve, vagy itt nem érhető el."
 
-#: usr/share/kiro-lean/kln_gui.py:753
+#: usr/share/kiro-lean/kln_gui.py:719
 msgid "These apps stay:"
 msgstr "Ezek az alkalmazások megmaradnak:"
 
-#: usr/share/kiro-lean/kln_gui.py:771
+#: usr/share/kiro-lean/kln_gui.py:737
 #, python-brace-format
 msgid "Done: {size} freed."
 msgstr "Kész: {size} szabadult fel."
 
-#: usr/share/kiro-lean/kln_gui.py:778
+#: usr/share/kiro-lean/kln_gui.py:744
 #, python-brace-format
 msgid "{count} menu entry hidden."
 msgid_plural "{count} menu entries hidden."
 msgstr[0] "{count} menüpont elrejtve."
 msgstr[1] "{count} menüpont elrejtve."
 
-#: usr/share/kiro-lean/kln_gui.py:784
+#: usr/share/kiro-lean/kln_gui.py:750
 #, python-brace-format
 msgid "Your settings are in {folder}."
 msgstr "A beállításai itt találhatók: {folder}."
 
-#: usr/share/kiro-lean/kln_gui.py:786
+#: usr/share/kiro-lean/kln_gui.py:752
 #, python-brace-format
 msgid ""
 "Settings left in place, the app was still open or a file could not be moved: "
@@ -508,41 +508,41 @@ msgstr ""
 "A beállítások a helyükön maradtak, mert az alkalmazás még futott, vagy egy "
 "fájlt nem sikerült áthelyezni: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:793
+#: usr/share/kiro-lean/kln_gui.py:759
 msgid "Removing the apps…"
 msgstr "Alkalmazások eltávolítása…"
 
-#: usr/share/kiro-lean/kln_gui.py:799
+#: usr/share/kiro-lean/kln_gui.py:765
 #, python-brace-format
 msgid "{count} menu entry is back."
 msgid_plural "{count} menu entries are back."
 msgstr[0] "{count} menüpont ismét megjelenik."
 msgstr[1] "{count} menüpont ismét megjelenik."
 
-#: usr/share/kiro-lean/kln_gui.py:821
+#: usr/share/kiro-lean/kln_gui.py:787
 #, python-brace-format
 msgid "Done: {apps} back."
 msgstr "Kész: visszaállítva: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:824
+#: usr/share/kiro-lean/kln_gui.py:790
 #, python-brace-format
 msgid "Your own settings are back too: {apps}."
 msgstr "A saját beállításai is visszakerültek: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:826
+#: usr/share/kiro-lean/kln_gui.py:792
 #, python-brace-format
 msgid "Not found in your repositories: {apps}."
 msgstr "Nem található a tárolókban: {apps}."
 
-#: usr/share/kiro-lean/kln_gui.py:834
+#: usr/share/kiro-lean/kln_gui.py:800
 msgid "Putting the apps back…"
 msgstr "Alkalmazások visszaállítása…"
 
-#: usr/share/kiro-lean/kln_gui.py:869
+#: usr/share/kiro-lean/kln_gui.py:835
 msgid "Cancelled: nothing was changed."
 msgstr "Megszakítva: semmi nem változott."
 
-#: usr/share/kiro-lean/kln_gui.py:871
+#: usr/share/kiro-lean/kln_gui.py:837
 msgid ""
 "Another program is installing or removing software. Try again when it is "
 "ready."
@@ -550,22 +550,22 @@ msgstr ""
 "Egy másik program éppen szoftvert telepít vagy távolít el. Próbálja újra, ha "
 "végzett."
 
-#: usr/share/kiro-lean/kln_gui.py:873
+#: usr/share/kiro-lean/kln_gui.py:839
 msgid ""
 "No connection to the repositories: nothing was changed. Try again later."
 msgstr "Nem érhetők el a tárolók: semmi sem változott. Próbálja újra később."
 
-#: usr/share/kiro-lean/kln_gui.py:876
+#: usr/share/kiro-lean/kln_gui.py:842
 #, python-brace-format
 msgid "Stopped: see the details. They are saved in {path}."
 msgstr "Leállítva. A részleteket itt mentettük: {path}."
 
-#: usr/share/kiro-lean/kln_gui.py:899
+#: usr/share/kiro-lean/kln_gui.py:865
 #, python-brace-format
 msgid "Downloading {package}…"
 msgstr "{package} letöltése…"
 
-#: usr/share/kiro-lean/kln_gui.py:903
+#: usr/share/kiro-lean/kln_gui.py:869
 msgid ""
 "Almost done: finishing the system. This can take some minutes, do not turn "
 "off your computer."
@@ -866,27 +866,27 @@ msgstr "Kiro-eszközök"
 msgid "KiroTux Plasma settings"
 msgstr "KiroTux Plasma-beállítások"
 
-#: usr/share/kiro-lean/kln_packages.py:139
+#: usr/share/kiro-lean/kln_packages.py:137
 msgid "Restart first: the running kernel was updated"
 msgstr "Előbb indítsa újra a rendszert: frissült a futó kernel"
 
-#: usr/share/kiro-lean/kln_packages.py:140
+#: usr/share/kiro-lean/kln_packages.py:138
 msgid "Running now, stays"
 msgstr "Most fut, ezért megmarad"
 
-#: usr/share/kiro-lean/kln_packages.py:225
+#: usr/share/kiro-lean/kln_packages.py:223
 #, python-brace-format
 msgid "{package} needs it"
 msgstr "{package} használja"
 
-#: usr/share/kiro-lean/kln_packages.py:242
+#: usr/share/kiro-lean/kln_packages.py:240
 #, python-brace-format
 msgid "This choice would also remove a core part of the system: {packages}"
 msgstr ""
 "Ezzel a választással a rendszer egyik alapvető része is eltávolításra "
 "kerülne: {packages}"
 
-#: usr/share/kiro-lean/kln_packages.py:245
+#: usr/share/kiro-lean/kln_packages.py:243
 #, python-brace-format
 msgid "{package} would go with it"
 msgstr "{package} is vele együtt eltűnne"

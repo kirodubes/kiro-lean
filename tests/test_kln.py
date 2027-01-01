@@ -131,22 +131,6 @@ class Kernels(unittest.TestCase):
         self.assertTrue(all(self.look("0-old", {"1-lts": "linux-lts", "2": "linux"}).values()))
 
 
-class Personal(unittest.TestCase):
-    """A stored choice keeps to the same rules."""
-
-    def test_only_what_may_go(self):
-        database = dict.fromkeys(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium"], (1, ""))
-        with tempfile.TemporaryDirectory() as tmp, \
-                mock.patch.object(kp, "PERSONAL", Path(tmp) / "mine.txt"), \
-                mock.patch.object(kp, "PERSONAL_SHIPPED", Path(tmp) / "shipped.txt"), \
-                mock.patch.object(kp, "kernels", return_value={"linux": "Running now", "linux-lts": ""}):
-            self.assertIsNone(kp.read_personal(database))
-            kp.PERSONAL_SHIPPED.write_text("linux-lts\n")
-            self.assertEqual(kp.read_personal(database), ["linux-lts"])
-            kp.PERSONAL.write_text(kp.choice_text(["gimp", "linux", "linux-lts", "pacman", "kirotux-xfce-premium", "peek"]))
-            self.assertEqual(kp.read_personal(database), ["gimp", "linux-lts"])
-
-
 class Browsers(unittest.TestCase):
     """The warning before the last web browser goes."""
 
